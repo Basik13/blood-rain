@@ -159,6 +159,7 @@ def manage_positions(state, data_map, btc_now, b24_now, now_ts):
     return unr_total
 def run_cycle():
     state = load_state()
+    state.setdefault("stats_by_side", {"LONG": {"w": 0, "l": 0, "pnl": 0.0}, "BLOOD_SHORT": {"w": 0, "l": 0, "pnl": 0.0}})
     now_ts = int(time.time())
     ex = get_exchange()
     btc_raw = fetch_candles(ex, "BTC/USDT:USDT", limit=220)
@@ -167,8 +168,9 @@ def run_cycle():
     btc_now = float(btc_raw["c"].iloc[-1])
     b24_now = float(btc_raw["ema24"].iloc[-1])
     b72_now = float(btc_raw["ema72"].iloc[-1])
+    btc_diff_72 = (btc_now - b72_now) / b72_now * 100
     btc_bear = btc_now < b72_now
-    state["btc_regime"] = "BEAR (BLOOD SHORT ON)" if btc_bear else "BULL/FLAT (LONG ONLY)"
+    state["btc_regime"] = "🩸 МЕДВЕЖИЙ (ШОРТ АКТИВЕН)" if btc_bear else "🟢 БЫЧИЙ/ФЛЭТ (ТОЛЬКО ЛОНГ)"
 
     universe = build_universe(ex, top_n=60)
     data_map = {}
@@ -180,35 +182,53 @@ def run_cycle():
         except Exception:
             continue
 
+    prev_len = len(state["pnl_history"])
     unr_total = manage_positions(state, data_map, btc_now, b24_now, now_ts)
+    for item in state["pnl_history"][prev_len:]:
+        sd = item.get("side", "LONG")
+        if sd in state["stats_by_side"]:
+            state["stats_by_side"][sd]["pnl"] = round(state["stats_by_side"][sd]["pnl"] + item["pnl"], 2)
+            if item["pnl"] > 0:
+                state["stats_by_side"][sd]["w"] += 1
+            else:
+                state["stats_by_side"][sd]["l"] += 1
 
-    # Расчёт индекса дисперсии рынка (сравнение текущей медианной волатильности с исторической)
     curr_vols = [float(df["vol"].iloc[-1]) for df in data_map.values() if not np.isnan(df["vol"].iloc[-1])]
     hist_vols = [float(df["vol"].iloc[-60:-1].median()) for df in data_map.values() if not np.isnan(df["vol"].iloc[-60:-1].median())]
     curr_disp = float(np.median(curr_vols)) if curr_vols else 0.0
     floor_disp = float(np.percentile(hist_vols, DISP_PERCENTILE)) if hist_vols else 0.0
     market_boiling = curr_disp >= floor_disp and curr_disp > 0
     state["dispersion_pct"] = round(curr_disp * 100, 2)
+    state["disp_floor_pct"] = round(floor_disp * 100, 2)
 
     day_pnl = sum(x["pnl"] for x in state["pnl_history"] if now_ts - x["ts"] <= 86400)
     kill_active = day_pnl <= state["balance"] * DAILY_KILL_PCT
 
-    if market_boiling and not kill_active and len(state["positions"]) < MAX_SLOTS:
-        candidates = []
-        for sym, df in data_map.items():
-            if sym in state["positions"] or state["cooldowns"].get(sym, 0) > now_ts:
-                continue
-            r, prev = df.iloc[-1], df.iloc[-2]
-            if any(np.isnan([r["z"], prev["z"], r["vol"], r["v_avg"]])):
-                continue
-            if r["v"] >= r["v_avg"] * VOL_MULT:
-                if prev["z"] < Z_THRESHOLD and r["z"] >= Z_THRESHOLD:
-                    candidates.append((abs(float(r["z"])), sym, "LONG", r))
-                elif prev["z"] > -Z_THRESHOLD and r["z"] <= -Z_THRESHOLD and btc_bear:
-                    candidates.append((abs(float(r["z"])), sym, "BLOOD_SHORT", r))
+    radar = []
+    candidates = []
+    for sym, df in data_map.items():
+        r, prev = df.iloc[-1], df.iloc[-2]
+        if any(np.isnan([r["z"], prev["z"], r["vol"], r["v_avg"]])):
+            continue
+        z_val = float(r["z"])
+        v_ratio = float(r["v"] / r["v_avg"]) if r["v_avg"] > 0 else 0.0
+        coin = sym.split("/")[0]
+        radar.append((abs(z_val), coin, z_val, v_ratio))
 
+        if sym in state["positions"] or state["cooldowns"].get(sym, 0) > now_ts:
+            continue
+        if v_ratio >= VOL_MULT:
+            if prev["z"] < Z_THRESHOLD and z_val >= Z_THRESHOLD:
+                candidates.append((abs(z_val), sym, "LONG", r, v_ratio))
+            elif prev["z"] > -Z_THRESHOLD and z_val <= -Z_THRESHOLD and btc_bear:
+                candidates.append((abs(z_val), sym, "BLOOD_SHORT", r, v_ratio))
+
+    radar.sort(reverse=True)
+    state["radar_top"] = [{"coin": c, "z": round(z, 2), "vol_x": round(vr, 2)} for _, c, z, vr in radar[:5]]
+
+    if market_boiling and not kill_active and len(state["positions"]) < MAX_SLOTS:
         candidates.sort(reverse=True)
-        for z_abs, sym, side, r in candidates[:2]:
+        for z_abs, sym, side, r, v_ratio in candidates[:2]:
             if len(state["positions"]) >= MAX_SLOTS:
                 break
             coin = sym.split("/")[0]
@@ -221,21 +241,71 @@ def run_cycle():
                 "hedge_cost": 0.0, "z_entry": round(float(r["z"]), 2), "opened_ts": now_ts, "unr_pnl": 0.0
             }
             icon = "🩸" if side == "BLOOD_SHORT" else "🟢"
-            log_journal(coin, side, float(r["z"]), float(r["beta"]), False, f"{icon} ВХОД", 0.0, f"Ставка {sz:.1f}$")
-            send_tg(f"{icon} <b>НОВАЯ КАПЛЯ [{side}]: {coin}</b>\n📊 Z-Score: <b>{r['z']:+.2f}σ</b> | β: <b>{r['beta']:.2f}</b>\n💵 Объём: <b>{sz:.2f} $</b> | Стоп-трейл: <b>{stp*100:.2f}%</b>")
+            title = "КРОВАВАЯ КАПЛЯ [SHORT]" if side == "BLOOD_SHORT" else "ИМПУЛЬСНАЯ КАПЛЯ [LONG]"
+            log_journal(coin, side, float(r["z"]), float(r["beta"]), False, f"{icon} ВХОД", 0.0, f"Объём {sz:.1f}$ | Vol x{v_ratio:.1f}")
+            send_tg(
+                f"{icon} <b>{title}: {coin}</b>\n"
+                f"━━━━━━━━━━━━━━━━━━━━\n"
+                f"📡 Аномалия спреда: <b>{r['z']:+.2f}σ</b> (порог ±{Z_THRESHOLD}σ)\n"
+                f"📊 Всплеск объёма: <b>×{v_ratio:.2f}</b> | Бета к BTC: <b>{r['beta']:.2f}</b>\n"
+                f"💵 Объём позиции: <b>{sz:.2f} $</b> (риск 1.75%)\n"
+                f"🎯 Храповый стоп: <b>{stp*100:.2f}%</b> (сжатие на +{stp*150:.2f}%)"
+            )
 
-    state["equity_curve"].append({"ts": now_ts, "bal": round(state["balance"] + unr_total, 2)})
+    eq_now = round(state["balance"] + unr_total, 2)
+    state["equity_curve"].append({"ts": now_ts, "bal": eq_now})
     state["equity_curve"] = state["equity_curve"][-150:]
     state["last_update"] = now_msk().strftime("%d.%m.%Y %H:%M МСК")
     save_state(state)
 
-    status_disp = "🔥 РЫНОК КИПИТ" if market_boiling else "❄️ ШТИЛЬ (ОЖИДАНИЕ)"
+    dd_pct = (state["peak_balance"] - eq_now) / state["peak_balance"] * 100 if state["peak_balance"] > 0 else 0.0
+    total_pnl = state["balance"] - START_BALANCE
+    total_pct = total_pnl / START_BALANCE * 100
+    s_long = state["stats_by_side"]["LONG"]
+    s_short = state["stats_by_side"]["BLOOD_SHORT"]
+
+    weather = "🔥 АТМОСФЕРА КИПИТ (ВХОДЫ ОТКРЫТЫ)" if market_boiling else "❄️ МЁРТВЫЙ ШТИЛЬ (ЭКОНОМИЯ КОМИССИЙ)"
+    if kill_active:
+        weather = "🚨 KILL-SWITCH 24Ч (ПАУЗА ПО ПРОСАДКЕ)"
+
+    pos_lines = []
+    for sym, p in state["positions"].items():
+        c_name = sym.split("/")[0]
+        p_icon = "🩸" if p["side"] == "BLOOD_SHORT" else "🟢"
+        h_tag = "🛡 ХЕДЖ" if p.get("hedged") else "⚪ БЕЗ ХЕДЖА"
+        ratch = "⚡ СЖАТ" if p.get("max_mv", 0) >= p["stop_pct"] * 1.5 else f"пик +{p.get('max_mv',0)*100:.1f}%"
+        hrs_p = (now_ts - p["opened_ts"]) / 3600.0
+        pos_lines.append(f"  {p_icon} <b>{c_name}</b>: <b>{p.get('unr_pnl',0):+.2f}$</b> ({hrs_p:.0f}ч | {h_tag} | {ratch})")
+    pos_block = "\n".join(pos_lines) if pos_lines else "  <i>Активных капель нет — выжидаем выброс ±2.80σ</i>"
+
+    radar_lines = []
+    for _, c_name, z_v, v_r in radar[:4]:
+        r_icon = "🟢" if z_v > 0 else "🩸"
+        v_mark = f"🔥×{v_r:.1f}" if v_r >= VOL_MULT else f"×{v_r:.1f}"
+        radar_lines.append(f"  {r_icon} <b>{c_name}</b>: <b>{z_v:+.2f}σ</b> (объём {v_mark})")
+    radar_block = "\n".join(radar_lines)
+
     send_tg(
-        f"🩸 <b>BLOOD RAIN v1.0 TEST • ПУЛЬС</b>\n"
-        f"💎 Баланс: <b>{state['balance']:.2f} $</b> (Плав: <b>{unr_total:+.2f} $</b>)\n"
-        f"🏆 Счёт: <b>{state['wins']}W / {state['losses']}L</b> | Орбит: <b>{len(state['positions'])}/{MAX_SLOTS}</b>\n"
-        f"🌡 Дисперсия: <b>{state['dispersion_pct']}%</b> ({status_disp})\n"
-        f"₿ BTC: <b>{btc_now:.0f} $</b> ({state['btc_regime']})"
+        f"🩸 <b>BLOOD RAIN v2.0 QUANT PRO • СВОДКА</b>\n"
+        f"━━━━━━━━━━━━━━━━━━━━\n"
+        f"💎 Капитал: <b>{state['balance']:.2f} $</b> (<b>{total_pnl:+.2f}$</b> / <b>{total_pct:+.2f}%</b>)\n"
+        f"🌊 Плавающий PnL: <b>{unr_total:+.2f} $</b> | 24ч: <b>{day_pnl:+.2f} $</b>\n"
+        f"📉 Просадка от пика: <b>{dd_pct:.2f}%</b> | Орбит: <b>{len(state['positions'])}/{MAX_SLOTS}</b>\n"
+        f"━━━━━━━━━━━━━━━━━━━━\n"
+        f"⚔️ <b>КОНТУРЫ (Счёт {state['wins']}W / {state['losses']}L):</b>\n"
+        f"  🟢 LONG: <b>{s_long['w']}W/{s_long['l']}L</b> (<b>{s_long['pnl']:+.2f} $</b>)\n"
+        f"  🩸 BLOOD SHORT: <b>{s_short['w']}W/{s_short['l']}L</b> (<b>{s_short['pnl']:+.2f} $</b>)\n"
+        f"━━━━━━━━━━━━━━━━━━━━\n"
+        f"🌡 <b>ПОГОДА РЫНКА (Топ-60 OKX):</b>\n"
+        f"  • Дисперсия: <b>{state['dispersion_pct']}%</b> (порог <b>{state['disp_floor_pct']}%</b>)\n"
+        f"  • Статус: <b>{weather}</b>\n"
+        f"  • BTC: <b>{btc_now:.0f} $</b> ({btc_diff_72:+.2f}% к EMA72)\n"
+        f"  • Режим: <b>{state['btc_regime']}</b>\n"
+        f"━━━━━━━━━━━━━━━━━━━━\n"
+        f"🎯 <b>АКТИВНЫЕ КАПЛИ:</b>\n{pos_block}\n"
+        f"━━━━━━━━━━━━━━━━━━━━\n"
+        f"📡 <b>КВАНТОВЫЙ РАДАР (Ближе всех к ±2.80σ):</b>\n{radar_block}\n"
+        f"🕒 <i>{state['last_update']}</i>"
     )
 
 if __name__ == "__main__":
