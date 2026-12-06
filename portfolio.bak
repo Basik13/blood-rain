@@ -7,7 +7,7 @@
     "PIEVERSE/USDT:USDT": {
       "side": "LONG",
       "entry": 3.7546,
-      "last_price": 3.7546,
+      "last_price": 3.6112,
       "hedge_eb": 46724.3,
       "beta": 0.35593532288244956,
       "size_usdt": 142.72,
@@ -17,7 +17,7 @@
       "hedge_cost": 0.0,
       "z_entry": 3.18,
       "opened_ts": 1796577229,
-      "unr_pnl": 0.0
+      "unr_pnl": -5.579374330368072
     }
   },
   "cooldowns": {},
@@ -50,11 +50,15 @@
     {
       "ts": 1796577229,
       "bal": 1000.0
+    },
+    {
+      "ts": 1796578038,
+      "bal": 994.42
     }
   ],
-  "dispersion_pct": 0.83,
+  "dispersion_pct": 0.84,
   "btc_regime": "🩸 МЕДВЕЖИЙ (ШОРТ АКТИВЕН)",
-  "last_update": "06.12.2026 20:13 МСК",
+  "last_update": "06.12.2026 20:27 МСК",
   "stats_by_side": {
     "LONG": {
       "w": 0,
@@ -72,27 +76,32 @@
     {
       "coin": "PIEVERSE",
       "z": 3.18,
-      "vol_x": 4.58
+      "vol_x": 4.58,
+      "conf": 85
     },
     {
       "coin": "PEPE",
       "z": 2.83,
-      "vol_x": 1.81
+      "vol_x": 1.81,
+      "conf": 50
     },
     {
       "coin": "JELLYJELLY",
       "z": 2.68,
-      "vol_x": 4.53
+      "vol_x": 4.53,
+      "conf": 70
     },
     {
       "coin": "APT",
       "z": 2.2,
-      "vol_x": 1.01
+      "vol_x": 1.01,
+      "conf": 23
     },
     {
       "coin": "ALGO",
       "z": 1.91,
-      "vol_x": 2.3
+      "vol_x": 2.3,
+      "conf": 29
     }
   ]
 }
