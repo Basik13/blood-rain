@@ -1,0 +1,22 @@
+{
+  "balance": 1000.0,
+  "peak_balance": 1000.0,
+  "wins": 0,
+  "losses": 0,
+  "positions": {},
+  "cooldowns": {},
+  "pnl_history": [],
+  "equity_curve": [
+    {
+      "ts": 1796574305,
+      "bal": 1000.0
+    },
+    {
+      "ts": 1796574305,
+      "bal": 1000.0
+    }
+  ],
+  "dispersion_pct": 0.82,
+  "btc_regime": "BEAR (BLOOD SHORT ON)",
+  "last_update": "06.12.2026 19:25 МСК"
+}

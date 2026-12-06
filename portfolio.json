@@ -14,9 +14,13 @@
     {
       "ts": 1796574305,
       "bal": 1000.0
+    },
+    {
+      "ts": 1796574792,
+      "bal": 1000.0
     }
   ],
-  "dispersion_pct": 0.82,
+  "dispersion_pct": 0.83,
   "btc_regime": "BEAR (BLOOD SHORT ON)",
-  "last_update": "06.12.2026 19:25 МСК"
+  "last_update": "06.12.2026 19:33 МСК"
 }
