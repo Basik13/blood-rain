@@ -35,20 +35,12 @@ def now_msk():
 def send_tg(text):
     if not TG_TOKEN or not TG_CHAT_ID:
         return
-    url = f"https://telegram.org{TG_TOKEN}/sendMessage"
+        url = "https://" + "api.telegram.org" + "/bot" + TG_TOKEN + "/sendMessage"
     try:
-        requests.post(url, json={"chat_id": TG_CHAT_ID, "text": text, "parse_mode": "HTML"}, timeout=15)
-    except Exception:
-        pass
-def send_tg(text):
-    if not TG_TOKEN or not TG_CHAT_ID:
-        return
-    url = f"https://telegram.org{TG_TOKEN}/sendMessage"
-    try:
-        requests.post(url, json={"chat_id": TG_CHAT_ID, "text": text, "parse_mode": "HTML"}, timeout=15)
-    except Exception:
-        pass
-
+        r = requests.post(url, json={"chat_id": TG_CHAT_ID, "text": text, "parse_mode": "HTML"}, timeout=15)
+        print("TG:", r.status_code, r.text[:100])
+    except Exception as e:
+        print("TG ERR:", e)
 def load_state():
     if os.path.exists(PORTFOLIO_FILE):
         try:
