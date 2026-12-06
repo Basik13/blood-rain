@@ -70,11 +70,15 @@
     {
       "ts": 1796592576,
       "bal": 990.59
+    },
+    {
+      "ts": 1796596087,
+      "bal": 990.59
     }
   ],
-  "dispersion_pct": 0.89,
+  "dispersion_pct": 0.9,
   "btc_regime": "🧊 МЕДВЕЖИЙ / ФЛЭТ (Ожидание)",
-  "last_update": "07.12.2026 00:29 МСК",
+  "last_update": "07.12.2026 01:28 МСК",
   "stats_by_side": {
     "LONG": {
       "w": 0,
@@ -87,37 +91,37 @@
       "pnl": 0.0
     }
   },
-  "disp_floor_pct": 1.0,
+  "disp_floor_pct": 0.99,
   "radar_top": [
     {
       "coin": "JELLYJELLY",
-      "z": 2.02,
-      "vol_x": 0.53,
-      "conf": 15
+      "z": 1.93,
+      "vol_x": 0.27,
+      "conf": 13
     },
     {
       "coin": "PEPE",
-      "z": 1.64,
-      "vol_x": 0.25,
+      "z": 1.62,
+      "vol_x": 0.32,
       "conf": 4
     },
     {
       "coin": "AKE",
-      "z": 1.44,
-      "vol_x": 0.18,
+      "z": 1.35,
+      "vol_x": 0.17,
       "conf": 0
     },
     {
-      "coin": "WLFI",
-      "z": 1.34,
-      "vol_x": 0.23,
+      "coin": "NVDA",
+      "z": 1.12,
+      "vol_x": 0.7,
       "conf": 0
     },
     {
       "coin": "BCH",
-      "z": 1.19,
-      "vol_x": 1.03,
-      "conf": 2
+      "z": 1.1,
+      "vol_x": 0.66,
+      "conf": 0
     }
   ]
 }
