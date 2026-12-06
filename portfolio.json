@@ -3,7 +3,23 @@
   "peak_balance": 1000.0,
   "wins": 0,
   "losses": 0,
-  "positions": {},
+  "positions": {
+    "PIEVERSE/USDT:USDT": {
+      "side": "LONG",
+      "entry": 3.7546,
+      "last_price": 3.7546,
+      "hedge_eb": 46724.3,
+      "beta": 0.35593532288244956,
+      "size_usdt": 142.72,
+      "stop_pct": 0.0613,
+      "max_mv": 0.0,
+      "hedged": false,
+      "hedge_cost": 0.0,
+      "z_entry": 3.18,
+      "opened_ts": 1796577229,
+      "unr_pnl": 0.0
+    }
+  },
   "cooldowns": {},
   "pnl_history": [],
   "equity_curve": [
@@ -30,11 +46,15 @@
     {
       "ts": 1796576639,
       "bal": 1000.0
+    },
+    {
+      "ts": 1796577229,
+      "bal": 1000.0
     }
   ],
-  "dispersion_pct": 0.8,
+  "dispersion_pct": 0.83,
   "btc_regime": "🩸 МЕДВЕЖИЙ (ШОРТ АКТИВЕН)",
-  "last_update": "06.12.2026 20:04 МСК",
+  "last_update": "06.12.2026 20:13 МСК",
   "stats_by_side": {
     "LONG": {
       "w": 0,
@@ -51,28 +71,28 @@
   "radar_top": [
     {
       "coin": "PIEVERSE",
-      "z": 2.98,
-      "vol_x": 0.59
+      "z": 3.18,
+      "vol_x": 4.58
     },
     {
       "coin": "PEPE",
-      "z": 2.75,
-      "vol_x": 0.07
+      "z": 2.83,
+      "vol_x": 1.81
     },
     {
       "coin": "JELLYJELLY",
-      "z": 2.47,
-      "vol_x": 0.1
+      "z": 2.68,
+      "vol_x": 4.53
     },
     {
       "coin": "APT",
-      "z": 2.1,
-      "vol_x": 0.04
+      "z": 2.2,
+      "vol_x": 1.01
     },
     {
       "coin": "ALGO",
-      "z": 1.89,
-      "vol_x": 0.05
+      "z": 1.91,
+      "vol_x": 2.3
     }
   ]
 }

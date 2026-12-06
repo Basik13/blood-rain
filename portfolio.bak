@@ -26,9 +26,53 @@
     {
       "ts": 1796575737,
       "bal": 1000.0
+    },
+    {
+      "ts": 1796576639,
+      "bal": 1000.0
     }
   ],
-  "dispersion_pct": 0.82,
-  "btc_regime": "BEAR (BLOOD SHORT ON)",
-  "last_update": "06.12.2026 19:49 МСК"
+  "dispersion_pct": 0.8,
+  "btc_regime": "🩸 МЕДВЕЖИЙ (ШОРТ АКТИВЕН)",
+  "last_update": "06.12.2026 20:04 МСК",
+  "stats_by_side": {
+    "LONG": {
+      "w": 0,
+      "l": 0,
+      "pnl": 0.0
+    },
+    "BLOOD_SHORT": {
+      "w": 0,
+      "l": 0,
+      "pnl": 0.0
+    }
+  },
+  "disp_floor_pct": 1.08,
+  "radar_top": [
+    {
+      "coin": "PIEVERSE",
+      "z": 2.98,
+      "vol_x": 0.59
+    },
+    {
+      "coin": "PEPE",
+      "z": 2.75,
+      "vol_x": 0.07
+    },
+    {
+      "coin": "JELLYJELLY",
+      "z": 2.47,
+      "vol_x": 0.1
+    },
+    {
+      "coin": "APT",
+      "z": 2.1,
+      "vol_x": 0.04
+    },
+    {
+      "coin": "ALGO",
+      "z": 1.89,
+      "vol_x": 0.05
+    }
+  ]
 }
