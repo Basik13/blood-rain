@@ -1,27 +1,19 @@
 {
-  "balance": 1000.0,
+  "balance": 990.5928133860332,
   "peak_balance": 1000.0,
   "wins": 0,
-  "losses": 0,
-  "positions": {
-    "PIEVERSE/USDT:USDT": {
-      "side": "LONG",
-      "entry": 3.7546,
-      "last_price": 3.6112,
-      "hedge_eb": 46724.3,
-      "beta": 0.35593532288244956,
-      "size_usdt": 142.72,
-      "stop_pct": 0.0613,
-      "max_mv": 0.0,
-      "hedged": false,
-      "hedge_cost": 0.0,
-      "z_entry": 3.18,
-      "opened_ts": 1796577229,
-      "unr_pnl": -5.579374330368072
-    }
+  "losses": 1,
+  "positions": {},
+  "cooldowns": {
+    "PIEVERSE/USDT:USDT": 1796622067.0
   },
-  "cooldowns": {},
-  "pnl_history": [],
+  "pnl_history": [
+    {
+      "ts": 1796578867,
+      "pnl": -9.407186613966866,
+      "side": "LONG"
+    }
+  ],
   "equity_curve": [
     {
       "ts": 1796574305,
@@ -54,16 +46,20 @@
     {
       "ts": 1796578038,
       "bal": 994.42
+    },
+    {
+      "ts": 1796578867,
+      "bal": 990.59
     }
   ],
   "dispersion_pct": 0.84,
-  "btc_regime": "🩸 МЕДВЕЖИЙ (ШОРТ АКТИВЕН)",
-  "last_update": "06.12.2026 20:27 МСК",
+  "btc_regime": "🩸 МЕДВЕЖИЙ (Шорт активен)",
+  "last_update": "06.12.2026 20:41 МСК",
   "stats_by_side": {
     "LONG": {
       "w": 0,
-      "l": 0,
-      "pnl": 0.0
+      "l": 1,
+      "pnl": -9.41
     },
     "BLOOD_SHORT": {
       "w": 0,

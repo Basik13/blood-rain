@@ -50,11 +50,15 @@
     {
       "ts": 1796578867,
       "bal": 990.59
+    },
+    {
+      "ts": 1796581498,
+      "bal": 990.59
     }
   ],
-  "dispersion_pct": 0.84,
+  "dispersion_pct": 0.82,
   "btc_regime": "🩸 МЕДВЕЖИЙ (Шорт активен)",
-  "last_update": "06.12.2026 20:41 МСК",
+  "last_update": "06.12.2026 21:25 МСК",
   "stats_by_side": {
     "LONG": {
       "w": 0,
@@ -70,34 +74,34 @@
   "disp_floor_pct": 1.08,
   "radar_top": [
     {
+      "coin": "JELLYJELLY",
+      "z": 2.54,
+      "vol_x": 1.09,
+      "conf": 34
+    },
+    {
       "coin": "PIEVERSE",
-      "z": 3.18,
-      "vol_x": 4.58,
-      "conf": 85
+      "z": 2.23,
+      "vol_x": 4.84,
+      "conf": 57
     },
     {
       "coin": "PEPE",
-      "z": 2.83,
-      "vol_x": 1.81,
-      "conf": 50
-    },
-    {
-      "coin": "JELLYJELLY",
-      "z": 2.68,
-      "vol_x": 4.53,
-      "conf": 70
-    },
-    {
-      "coin": "APT",
-      "z": 2.2,
-      "vol_x": 1.01,
-      "conf": 23
+      "z": 2.22,
+      "vol_x": 1.14,
+      "conf": 25
     },
     {
       "coin": "ALGO",
-      "z": 1.91,
-      "vol_x": 2.3,
-      "conf": 29
+      "z": 2.1,
+      "vol_x": 0.94,
+      "conf": 19
+    },
+    {
+      "coin": "STRK",
+      "z": 2.08,
+      "vol_x": 0.53,
+      "conf": 17
     }
   ]
 }
