@@ -81,7 +81,7 @@ def log_journal(coin, side, z_val, beta, hedged, status, pnl, note):
         if not file_exists:
             w.writerow(["time_msk", "coin", "side", "z_score", "beta", "hedged", "status", "pnl_usdt", "note"])
         w.writerow([now_msk().strftime("%d.%m %H:%M"), coin, side, round(z_val, 2), round(beta, 2), "YES" if hedged else "NO", status, round(pnl, 2), note])
-      def get_exchange():
+def get_exchange():
     ex = ccxt.okx({"enableRateLimit": True, "options": {"defaultType": "swap"}})
     ex.load_markets()
     return ex
