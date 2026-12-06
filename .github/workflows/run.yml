@@ -1,0 +1,38 @@
+name: Blood Rain Quant Engine
+
+on:
+  schedule:
+    - cron: '42 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  run-bot:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install ccxt pandas numpy requests
+
+      - name: Run Blood Rain Engine
+        env:
+          TG_TOKEN: ${{ secrets.TG_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+        run: python bot.py
+
+      - name: Save portfolio and journal
+        run: |
+          git config user.name "Blood Rain Bot"
+          git config user.email "bot@bloodrain.ai"
+          git add -A
+          git commit -m "Blood Rain cycle update" || exit 0
+          git push
