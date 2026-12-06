@@ -31,14 +31,12 @@ MSK = timezone(timedelta(hours=3))
 
 def now_msk():
     return datetime.now(MSK)
-
 def send_tg(text):
     if not TG_TOKEN or not TG_CHAT_ID:
         return
-        url = "https://" + "api.telegram.org" + "/bot" + TG_TOKEN + "/sendMessage"
     try:
-        r = requests.post(url, json={"chat_id": TG_CHAT_ID, "text": text, "parse_mode": "HTML"}, timeout=15)
-        print("TG:", r.status_code, r.text[:100])
+        r = requests.post("https://" + "api.telegram.org/bot" + TG_TOKEN + "/sendMessage", json={"chat_id": TG_CHAT_ID, "text": text, "parse_mode": "HTML"}, timeout=15)
+        print("TG:", r.status_code)
     except Exception as e:
         print("TG ERR:", e)
 def load_state():
