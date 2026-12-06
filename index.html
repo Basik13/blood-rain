@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>BLOOD RAIN • QUANTUM APEX TERMINAL</title>
+  <script src="https://telegram.org"></script>
+  <style>
+    :root {
+      --void: #030203;
+      --mist: #0b0d12;
+      --obsidian: rgba(12, 6, 9, 0.86);
+      --glass-edge: rgba(220, 38, 38, 0.28);
+      --blood: #dc2626;
+      --arterial: #ff1e42;
+      --deep-crimson: #450a0a;
+      --ash: #9ca3af;
+      --bone: #f3f4f6;
+      --emerald: #10b981;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      background: radial-gradient(circle at 50% 0%, #16060a 0%, #06070a 45%, #020102 100%);
+      color: var(--bone);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding: 12px 12px 42px;
+    }
+    #blood-rain-canvas {
+      position: fixed; inset: 0; width: 100%; height: 100%;
+      z-index: 0; pointer-events: none; opacity: 0.72;
+    }
+    .fog-layer {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.16) 0%, rgba(69, 10, 10, 0.14) 55%, rgba(2, 1, 2, 0.92) 100%);
+    }
+    .shell {
+      position: relative; z-index: 2; max-width: 480px; margin: 0 auto;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .top-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 6px 4px; border-bottom: 1px solid rgba(220, 38, 38, 0.18);
+    }
+    .title-wrap { display: flex; flex-direction: column; }
+    .brand {
+      font-size: 16px; font-weight: 900; letter-spacing: 2.2px;
+      color: var(--bone); text-shadow: 0 0 14px rgba(255, 30, 66, 0.55);
+    }
+    .sub-brand { font-size: 9px; letter-spacing: 1.6px; color: var(--arterial); font-weight: 700; text-transform: uppercase; }
+    .sync-btn {
+      background: linear-gradient(180deg, rgba(127, 29, 29, 0.35), rgba(20, 5, 8, 0.9));
+      border: 1px solid var(--glass-edge); color: var(--bone);
+      font-size: 10px; font-weight: 700; letter-spacing: 1px;
+      padding: 6px 11px; border-radius: 6px; cursor: pointer;
+      box-shadow: 0 0 12px rgba(220, 38, 38, 0.2);
+    }
+    .sync-btn:active { transform: scale(0.96); border-color: var(--arterial); }
+
+    /* Навигация в стиле кровавого пиршества */
+    .nav-tabs {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+      background: rgba(7, 5, 8, 0.85); padding: 4px; border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .tab-btn {
+      background: transparent; border: 1px solid transparent; color: var(--ash);
+      padding: 8px 4px; border-radius: 7px; font-size: 11px; font-weight: 700;
+      letter-spacing: 0.6px; text-transform: uppercase; cursor: pointer; transition: all 0.25s ease;
+    }
+    .tab-btn.active {
+      background: linear-gradient(180deg, rgba(185, 28, 28, 0.34) 0%, rgba(45, 6, 10, 0.92) 100%);
+      border-color: rgba(255, 30, 66, 0.48); color: #fff;
+      box-shadow: 0 4px 16px rgba(220, 38, 38, 0.28), inset 0 1px 0 rgba(255, 100, 120, 0.25);
+    }
+    .view-pane { display: none; flex-direction: column; gap: 12px; }
+    .view-pane.active { display: flex; }
+
+    .panel {
+      background: var(--obsidian);
+      border: 1px solid var(--glass-edge);
+      border-radius: 12px; padding: 14px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 30, 66, 0.12);
+      position: relative; overflow: hidden;
+    }
+    .panel::before {
+      content: ""; position: absolute; top: 0; left: 12%; right: 12%; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--arterial), transparent); opacity: 0.65;
+    }
+    .sec-head {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 10px; font-weight: 800; letter-spacing: 1.4px;
+      text-transform: uppercase; color: var(--ash); margin-bottom: 10px;
+    }
+    .sec-head span.accent { color: var(--arterial); }
+    /* Главный блок капитала */
+    .cap-row { display: flex; justify-content: space-between; align-items: flex-end; }
+    .cap-num {
+      font-size: 33px; font-weight: 900; letter-spacing: -0.5px; color: #fff;
+      text-shadow: 0 0 24px rgba(255, 30, 66, 0.45);
+    }
+    .cap-delta { font-size: 12px; font-weight: 700; margin-top: 2px; }
+    .hh-badge {
+      font-size: 10px; font-weight: 800; letter-spacing: 0.6px; padding: 5px 10px;
+      border-radius: 6px; border: 1px solid rgba(255, 30, 66, 0.4);
+      background: rgba(69, 10, 10, 0.55); color: #fecdd3;
+    }
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+      margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .kpi span { display: block; font-size: 9px; text-transform: uppercase; color: var(--ash); letter-spacing: 0.5px; }
+    .kpi strong { font-size: 12px; font-weight: 800; color: var(--bone); }
+
+    /* Эксклюзивный график с масштабированием и временной шкалой */
+    .tf-bar { display: flex; gap: 4px; }
+    .tf-btn {
+      background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--ash); font-size: 9px; font-weight: 800; padding: 3px 7px;
+      border-radius: 4px; cursor: pointer;
+    }
+    .tf-btn.active {
+      background: rgba(220, 38, 38, 0.35); border-color: var(--arterial); color: #fff;
+    }
+    .chart-box {
+      position: relative; width: 100%; height: 155px; margin-top: 6px;
+      background: linear-gradient(180deg, rgba(20, 4, 8, 0.4), rgba(3, 2, 3, 0.8));
+      border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 8px; overflow: hidden;
+    }
+    canvas#equity-canvas { width: 100%; height: 100%; display: block; touch-action: none; }
+    .chart-hud {
+      position: absolute; top: 6px; left: 8px; right: 8px;
+      display: flex; justify-content: space-between; pointer-events: none;
+      font-size: 10px; font-weight: 700; color: #fda4af;
+    }
+
+    /* Строки орбит и радара */
+    .list-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 9px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .list-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .coin-tag { font-size: 13px; font-weight: 800; letter-spacing: 0.4px; }
+    .meta-sub { font-size: 10px; color: var(--ash); margin-top: 2px; }
+    .gauge-track { width: 82px; height: 5px; background: rgba(255, 255, 255, 0.07); border-radius: 99px; overflow: hidden; margin-top: 4px; }
+    .gauge-fill { height: 100%; background: linear-gradient(90deg, #7f1d1d, #ff1e42); }
+
+    /* Вкладка 2: Динамические матрицы ядра */
+    .matrix-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .m-cell {
+      background: rgba(6, 4, 7, 0.75); border: 1px solid rgba(220, 38, 38, 0.18);
+      border-radius: 8px; padding: 10px;
+    }
+    .m-cell .m-lbl { font-size: 9px; text-transform: uppercase; color: var(--ash); letter-spacing: 0.7px; }
+    .m-cell .m-val { font-size: 13px; font-weight: 800; margin-top: 4px; color: #fff; }
+    .m-cell .m-st { font-size: 10px; margin-top: 3px; color: var(--arterial); font-weight: 700; }
+    .pulse-bar { height: 4px; background: rgba(255,255,255,0.06); border-radius: 4px; margin-top: 6px; overflow: hidden; }
+    .pulse-fill { height: 100%; background: var(--arterial); box-shadow: 0 0 8px var(--arterial); transition: width 0.6s ease; }
+
+    /* Вкладка 3: Квантовый кодекс (мрачная логика без раскрытия формул) */
+    .codex-item {
+      border-left: 2px solid var(--arterial); padding: 6px 0 6px 12px; margin-bottom: 12px;
+      background: linear-gradient(90deg, rgba(220, 38, 38, 0.08), transparent);
+    }
+    .codex-item:last-child { margin-bottom: 0; }
+    .codex-title { font-size: 12px; font-weight: 800; color: #fecdd3; letter-spacing: 0.4px; margin-bottom: 4px; }
+    .codex-text { font-size: 11px; line-height: 1.48; color: #d1d5db; }
+
+    .pos-up { color: var(--emerald); }
+    .pos-dn { color: var(--arterial); }
+    .foot-note { text-align: center; font-size: 10px; color: #6b7280; letter-spacing: 0.8px; margin-top: 4px; }
+  </style>
+</head>
+<body>
+  <canvas id="blood-rain-canvas"></canvas>
+  <div class="fog-layer"></div>
+
+  <div class="shell">
+    <div class="top-bar">
+      <div class="title-wrap">
+        <div class="brand">BLOOD RAIN</div>
+        <div class="sub-brand">v5.0 QUANTUM APEX • INSTITUTIONAL</div>
+      </div>
+      <button class="sync-btn" onclick="loadData(true)">↻ ОБНОВИТЬ</button>
+    </div>
+
+    <div class="nav-tabs">
+      <button class="tab-btn active" onclick="switchTab('term', this)">🩸 Терминал</button>
+      <button class="tab-btn" onclick="switchTab('pulse', this)">☢️ Пульс Ядра</button>
+      <button class="tab-btn" onclick="switchTab('codex', this)">🕯 Кодекс</button>
+    </div>
+
+    <!-- ВКЛАДКА 1: ТЕРМИНАЛ -->
+    <div id="pane-term" class="view-pane active">
+      <div class="panel">
+        <div class="sec-head"><span>Депозит контура</span><span class="accent" id="btc-tag">BTC • —</span></div>
+        <div class="cap-row">
+          <div>
+            <div class="cap-num" id="cap-val">1000.00 $</div>
+            <div class="cap-delta" id="cap-delta">+0.00 $ (0.00%)</div>
+          </div>
+          <div class="hh-badge" id="hh-badge">🔥 ГОРЯЧАЯ РУКА</div>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi"><span>Плавающий</span><strong id="unr-val">+0.00 $</strong></div>
+          <div class="kpi"><span>Просадка</span><strong id="dd-val">0.00%</strong></div>
+          <div class="kpi"><span>Орбиты</span><strong id="orb-val">0 / 4</strong></div>
+          <div class="kpi"><span>Счёт W/L</span><strong id="wl-val">0W / 0L</strong></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="sec-head">
+          <span>Кривая капитала</span>
+          <div class="tf-bar">
+            <button class="tf-btn" onclick="setRange('1D', this)">1Д</button>
+            <button class="tf-btn" onclick="setRange('7D', this)">7Д</button>
+            <button class="tf-btn" onclick="setRange('30D', this)">30Д</button>
+            <button class="tf-btn active" onclick="setRange('ALL', this)">ВСЁ</button>
+          </div>
+        </div>
+        <div class="chart-box">
+          <div class="chart-hud">
+            <span id="hud-time">Временная шкала</span>
+            <span id="hud-val">Наведите на кривую</span>
+          </div>
+          <canvas id="equity-canvas"></canvas>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="sec-head"><span>Активные капли</span><span class="accent" id="weather-tag">ОЖИДАНИЕ</span></div>
+        <div id="pos-list"><div class="meta-sub">Орбиты пусты — ожидание квантового пробоя</div></div>
+      </div>
+
+      <div class="panel">
+        <div class="sec-head"><span>Квантовый радар силы</span><span class="accent">ТОП-5</span></div>
+        <div id="radar-list"><div class="meta-sub">Сканирование эфира...</div></div>
+      </div>
+    </div>
+    <!-- ВКЛАДКА 2: ПУЛЬС ЯДРА (ДИНАМИЧЕСКИЕ МОДЕЛИ БЕЗ РАСКРЫТИЯ ФОРМУЛ) -->
+    <div id="pane-pulse" class="view-pane">
+      <div class="panel">
+        <div class="sec-head"><span>Многослойный контур допуска</span><span class="accent">6 СТУПЕНЕЙ</span></div>
+        <div class="matrix-grid">
+          <div class="m-cell">
+            <div class="m-lbl">1. Атмосферная дисперсия</div>
+            <div class="m-val" id="m-disp">0.00% / 0.00%</div>
+            <div class="m-st" id="m-disp-st">КАЛИБРОВКА</div>
+            <div class="pulse-bar"><div class="pulse-fill" id="p-disp" style="width: 40%"></div></div>
+          </div>
+          <div class="m-cell">
+            <div class="m-lbl">2. Вектор поводыря BTC</div>
+            <div class="m-val" id="m-btc">СКАНИРОВАНИЕ</div>
+            <div class="m-st" id="m-btc-st">КОНТРОЛЬ ТРЕНДА</div>
+            <div class="pulse-bar"><div class="pulse-fill" id="p-btc" style="width: 50%"></div></div>
+          </div>
+          <div class="m-cell">
+            <div class="m-lbl">3. Временное окно суток</div>
+            <div class="m-val" id="m-time">— МСК</div>
+            <div class="m-st" id="m-time-st">ПРОВЕРКА СЕССИИ</div>
+            <div class="pulse-bar"><div class="pulse-fill" id="p-time" style="width: 75%"></div></div>
+          </div>
+          <div class="m-cell">
+            <div class="m-lbl">4. Адаптивный множитель</div>
+            <div class="m-val" id="m-mult">1.00× БАЗА</div>
+            <div class="m-st" id="m-mult-st">ГОРЯЧАЯ РУКА</div>
+            <div class="pulse-bar"><div class="pulse-fill" id="p-mult" style="width: 80%"></div></div>
+          </div>
+          <div class="m-cell">
+            <div class="m-lbl">5. Глубина стакана & FR</div>
+            <div class="m-val">ТОП-60 ЛИКВИДНЫХ</div>
+            <div class="m-st">АКТИВНЫЙ БАРЬЕР</div>
+            <div class="pulse-bar"><div class="pulse-fill" style="width: 92%"></div></div>
+          </div>
+          <div class="m-cell">
+            <div class="m-lbl">6. Контур Beta-Hedge</div>
+            <div class="m-val" id="m-hedge">В РЕЗЕРВЕ</div>
+            <div class="m-st">АВТО-СТРАХОВКА</div>
+            <div class="pulse-bar"><div class="pulse-fill" id="p-hedge" style="width: 65%"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="sec-head"><span>Динамическая модель силы (Эфир)</span><span class="accent">LIVE</span></div>
+        <canvas id="radar-wave" style="width:100%; height:110px; display:block;"></canvas>
+      </div>
+    </div>
+
+    <!-- ВКЛАДКА 3: КВАНТОВЫЙ КОДЕКС (ЛОГИКА БЕЗ РАСКРЫТИЯ ФОРМУЛ) -->
+    <div id="pane-codex" class="view-pane">
+      <div class="panel">
+        <div class="sec-head"><span>Архитектура BLOOD RAIN v5.0</span><span class="accent">ЗАКРЫТЫЙ КОНТУР</span></div>
+        <div class="codex-item">
+          <div class="codex-title">I. Изоляция чистой альфы</div>
+          <div class="codex-text">Алгоритм очищает движение каждой монеты от общего рыночного шума и гравитации Биткоина, выделяя только самостоятельный приток крупного капитала.</div>
+        </div>
+        <div class="codex-item">
+          <div class="codex-title">II. Фильтр мёртвого леса и ночной тишины</div>
+          <div class="codex-text">Когда волатильность рынка падает ниже критического порога или наступает ночное безвременье с пустым стаканом, охота полностью блокируется — капитал не сгорает в комиссиях.</div>
+        </div>
+        <div class="codex-item">
+          <div class="codex-title">III. Ускорение и чистота импульса</div>
+          <div class="codex-text">Вход разрешается только при подтверждённом ускорении потока и отсутствии агрессивного слива в основании свечи. Любой ложный вынос отсекается до открытия позиции.</div>
+        </div>
+        <div class="codex-item">
+          <div class="codex-title">IV. Динамический Beta-Hedge и Храповик</div>
+          <div class="codex-text">При резком развороте Биткоина вниз контур мгновенно выставляет встречную страховку пропорционально чувствительности монеты, а храповый замок сжимает стоп по мере роста волны.</div>
+        </div>
+        <div class="codex-item">
+          <div class="codex-title">V. Режим «Горячей руки»</div>
+          <div class="codex-text">После любой убыточной сделки система автоматически переходит в разведывательный режим с половинным риском до первой следующей победы, гася серии просадок в зародыше.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="foot-note" id="last-upd">СИНХРОНИЗАЦИЯ С РЕПОЗИТОРИЕМ...</div>
+  </div>
+
+  <script>
+    if (window.Telegram && window.Telegram.WebApp) {
+      window.Telegram.WebApp.ready();
+      window.Telegram.WebApp.expand();
+    }
+
+    // Реалистичный кровавый дождь в тёмном лесу (Canvas)
+    const rCanvas = document.getElementById('blood-rain-canvas');
+    const rCtx = rCanvas.getContext('2d');
+    let drops = [];
+    function resizeRain() {
+      rCanvas.width = window.innerWidth;
+      rCanvas.height = window.innerHeight;
+      drops = Array.from({ length: 68 }, () => ({
+        x: Math.random() * rCanvas.width,
+        y: Math.random() * rCanvas.height,
+        len: 16 + Math.random() * 34,
+        spd: 4 + Math.random() * 7,
+        alpha: 0.15 + Math.random() * 0.45
+      }));
+    }
+    window.addEventListener('resize', resizeRain);
+    resizeRain();
+
+    function drawRain() {
+      rCtx.clearRect(0, 0, rCanvas.width, rCanvas.height);
+      for (const d of drops) {
+        const grad = rCtx.createLinearGradient(d.x, d.y, d.x, d.y + d.len);
+        grad.addColorStop(0, 'rgba(127, 29, 29, 0)');
+        grad.addColorStop(1, `rgba(255, 30, 66, ${d.alpha})`);
+        rCtx.strokeStyle = grad;
+        rCtx.lineWidth = 1.15;
+        rCtx.beginPath();
+        rCtx.moveTo(d.x, d.y);
+        rCtx.lineTo(d.x, d.y + d.len);
+        rCtx.stroke();
+        d.y += d.spd;
+        if (d.y > rCanvas.height) {
+          d.y = -d.len;
+          d.x = Math.random() * rCanvas.width;
+        }
+      }
+      requestAnimationFrame(drawRain);
+    }
+    drawRain();
+    let rawEquity = [];
+    let currentRange = 'ALL';
+    let hoverIdx = -1;
+
+    function switchTab(name, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.view-pane').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('pane-' + name).classList.add('active');
+      if (name === 'term') drawEquityChart();
+      if (name === 'pulse') drawWaveModel();
+    }
+
+    function setRange(rng, btn) {
+      currentRange = rng;
+      hoverIdx = -1;
+      document.querySelectorAll('.tf-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      drawEquityChart();
+    }
+
+    function fmtDate(ts) {
+      const d = new Date(ts * 1000);
+      const dd = String(d.getDate()).padStart(2, '0');
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const hh = String(d.getHours()).padStart(2, '0');
+      const mi = String(d.getMinutes()).padStart(2, '0');
+      return `${dd}.${mm} ${hh}:${mi}`;
+    }
+
+    function getFilteredPoints() {
+      if (!rawEquity.length) return [{ ts: Math.floor(Date.now() / 1000), bal: 1000 }];
+      const nowSec = rawEquity[rawEquity.length - 1].ts;
+      const cutMap = { '1D': 86400, '7D': 7 * 86400, '30D': 30 * 86400, 'ALL': 999999999 };
+      const limit = nowSec - (cutMap[currentRange] || 999999999);
+      const pts = rawEquity.filter(p => p.ts >= limit);
+      return pts.length >= 2 ? pts : rawEquity;
+    }
+
+    function drawEquityChart() {
+      const canvas = document.getElementById('equity-canvas');
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width === 0) return;
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+
+      const W = rect.width, H = rect.height;
+      ctx.clearRect(0, 0, W, H);
+
+      const pts = getFilteredPoints();
+      const padL = 8, padR = 8, padT = 26, padB = 22;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.05)';
+      ctx.lineWidth = 1;
+      for (let i = 0; i <= 3; i++) {
+        const y = padT + (plotH / 3) * i;
+        ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
+      }
+
+      const vals = pts.map(p => p.bal);
+      let minV = Math.min(...vals), maxV = Math.max(...vals);
+      if (maxV - minV < 1) { minV -= 5; maxV += 5; }
+
+      const coords = pts.map((p, idx) => {
+        const x = padL + (pts.length === 1 ? plotW / 2 : (idx / (pts.length - 1)) * plotW);
+        const y = padT + plotH - ((p.bal - minV) / (maxV - minV)) * plotH;
+        return { x, y, ts: p.ts, bal: p.bal };
+      });
+
+      const areaGrad = ctx.createLinearGradient(0, padT, 0, H - padB);
+      areaGrad.addColorStop(0, 'rgba(255, 30, 66, 0.34)');
+      areaGrad.addColorStop(1, 'rgba(69, 10, 10, 0.0)');
+      ctx.fillStyle = areaGrad;
+      ctx.beginPath();
+      ctx.moveTo(coords[0].x, H - padB);
+      coords.forEach(c => ctx.lineTo(c.x, c.y));
+      ctx.lineTo(coords[coords.length - 1].x, H - padB);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.strokeStyle = '#ff1e42';
+      ctx.lineWidth = 2.2;
+      ctx.shadowColor = 'rgba(255, 30, 66, 0.7)';
+      ctx.shadowBlur = 10;
+      ctx.beginPath();
+      coords.forEach((c, i) => i === 0 ? ctx.moveTo(c.x, c.y) : ctx.lineTo(c.x, c.y));
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+
+      ctx.fillStyle = '#9ca3af';
+      ctx.font = '9px sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText(fmtDate(pts[0].ts), padL, H - 6);
+      if (pts.length > 2) {
+        ctx.textAlign = 'center';
+        ctx.fillText(fmtDate(pts[Math.floor(pts.length / 2)].ts), W / 2, H - 6);
+      }
+      ctx.textAlign = 'right';
+      ctx.fillText(fmtDate(pts[pts.length - 1].ts), W - padR, H - 6);
+
+      const activeIdx = (hoverIdx >= 0 && hoverIdx < coords.length) ? hoverIdx : coords.length - 1;
+      const ac = coords[activeIdx];
+      if (ac) {
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.25)';
+        ctx.setLineDash([3, 3]);
+        ctx.beginPath(); ctx.moveTo(ac.x, padT); ctx.lineTo(ac.x, H - padB); ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.fillStyle = '#fff';
+        ctx.beginPath(); ctx.arc(ac.x, ac.y, 4, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#ff1e42'; ctx.lineWidth = 2; ctx.stroke();
+
+        document.getElementById('hud-time').textContent = fmtDate(ac.ts);
+        document.getElementById('hud-val').textContent = `${ac.bal.toFixed(2)} $`;
+      }
+    }
+
+    const eqCanvas = document.getElementById('equity-canvas');
+    function handlePointer(clientX) {
+      const rect = eqCanvas.getBoundingClientRect();
+      const pts = getFilteredPoints();
+      if (!pts.length) return;
+      const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+      hoverIdx = Math.round(ratio * (pts.length - 1));
+      drawEquityChart();
+    }
+    eqCanvas.addEventListener('touchmove', e => { if (e.touches[0]) handlePointer(e.touches[0].clientX); }, { passive: true });
+    eqCanvas.addEventListener('touchstart', e => { if (e.touches[0]) handlePointer(e.touches[0].clientX); }, { passive: true });
+    eqCanvas.addEventListener('mousemove', e => handlePointer(e.clientX));
+    eqCanvas.addEventListener('mouseleave', () => { hoverIdx = -1; drawEquityChart(); });
+    let wavePhase = 0;
+    function drawWaveModel() {
+      const c = document.getElementById('radar-wave');
+      if (!c) return;
+      const rect = c.getBoundingClientRect();
+      if (rect.width === 0) return;
+      const dpr = window.devicePixelRatio || 1;
+      c.width = rect.width * dpr; c.height = rect.height * dpr;
+      const ctx = c.getContext('2d');
+      ctx.scale(dpr, dpr);
+      const W = rect.width, H = rect.height;
+      ctx.clearRect(0, 0, W, H);
+
+      for (let layer = 0; layer < 3; layer++) {
+        ctx.beginPath();
+        ctx.strokeStyle = layer === 0 ? '#ff1e42' : `rgba(220, 38, 38, ${0.45 - layer * 0.12})`;
+        ctx.lineWidth = layer === 0 ? 2 : 1.2;
+        for (let x = 0; x <= W; x += 4) {
+          const y = H / 2 + Math.sin(x * 0.028 + wavePhase + layer * 1.1) * (22 - layer * 5) * Math.cos(x * 0.008 - wavePhase * 0.5);
+          x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      }
+      wavePhase += 0.05;
+      if (document.getElementById('pane-pulse').classList.contains('active')) {
+        requestAnimationFrame(drawWaveModel);
+      }
+    }
+
+    async function loadData(manual = false) {
+      if (manual) document.getElementById('last-upd').textContent = 'СИНХРОНИЗАЦИЯ...';
+      try {
+        const res = await fetch(`./portfolio.json?t=${Date.now()}`);
+        const d = await res.json();
+
+        const bal = Number(d.balance || 1000);
+        const diff = bal - 1000;
+        const pct = (diff / 1000) * 100;
+        document.getElementById('cap-val').textContent = `${bal.toFixed(2)} $`;
+        const dEl = document.getElementById('cap-delta');
+        dEl.textContent = `${diff >= 0 ? '+' : ''}${diff.toFixed(2)} $ (${pct >= 0 ? '+' : ''}${pct.toFixed(2)}%)`;
+        dEl.className = 'cap-delta ' + (diff >= 0 ? 'pos-up' : 'pos-dn');
+
+        const hh = d.hot_hand !== false;
+        document.getElementById('hh-badge').textContent = hh ? '🔥 ГОРЯЧАЯ РУКА 1.0x' : '🛡 РАЗВЕДКА 0.5x';
+        document.getElementById('btc-tag').textContent = d.btc_regime || 'BTC КОНТРОЛЬ';
+
+        let unr = 0;
+        const posObj = d.positions || {};
+        const posKeys = Object.keys(posObj);
+        posKeys.forEach(k => unr += Number(posObj[k].unr_pnl || 0));
+
+        const unrEl = document.getElementById('unr-val');
+        unrEl.textContent = `${unr >= 0 ? '+' : ''}${unr.toFixed(2)} $`;
+        unrEl.className = unr >= 0 ? 'pos-up' : 'pos-dn';
+
+        const pk = Number(d.peak_balance || bal);
+        const dd = pk > 0 ? Math.max(0, ((pk - (bal + unr)) / pk) * 100) : 0;
+        document.getElementById('dd-val').textContent = `${dd.toFixed(2)}%`;
+        document.getElementById('orb-val').textContent = `${posKeys.length} / 4`;
+        document.getElementById('wl-val').textContent = `${d.wins || 0}W / ${d.losses || 0}L`;
+
+        const disp = Number(d.dispersion_pct || 0);
+        const flr = Number(d.disp_floor_pct || 0.9);
+        const boil = disp >= flr && disp > 0;
+        document.getElementById('m-disp').textContent = `${disp.toFixed(2)}% / ${flr.toFixed(2)}%`;
+        document.getElementById('m-disp-st').textContent = boil ? 'КИПЕНИЕ АТМОСФЕРЫ' : 'ШТИЛЬ (ЗАМОК)';
+        document.getElementById('p-disp').style.width = `${Math.min(100, (disp / Math.max(flr * 1.6, 0.1)) * 100)}%`;
+
+        document.getElementById('m-btc').textContent = d.btc_regime || '—';
+        const isBull = (d.btc_regime || '').includes('БЫЧИЙ');
+        document.getElementById('m-btc-st').textContent = isBull ? 'ВХОД РАЗРЕШЁН' : 'БЛОКИРОВКА ВХОДА';
+        document.getElementById('p-btc').style.width = isBull ? '88%' : '22%';
+
+        const mskH = new Date(Date.now() + 3 * 3600 * 1000).getUTCHours();
+        const isNight = mskH < 6;
+        const isClear = [10, 11, 18, 19].includes(mskH);
+        document.getElementById('m-time').textContent = `${String(mskH).padStart(2, '0')}:00 МСК`;
+        document.getElementById('m-time-st').textContent = isNight ? 'НОЧНОЙ СОН' : (isClear ? 'ОКНО КЛИРИНГА 1.35x' : 'АКТИВНАЯ СЕССИЯ');
+        document.getElementById('p-time').style.width = isNight ? '15%' : (isClear ? '100%' : '75%');
+
+        document.getElementById('m-mult').textContent = hh ? '1.00× — 2.20×' : '0.50× РАЗВЕДКА';
+        document.getElementById('m-mult-st').textContent = hh ? 'ПОЛНАЯ МОЩНОСТЬ' : 'ЗАЩИТА ОТ СЕРИИ';
+        document.getElementById('p-mult').style.width = hh ? '90%' : '45%';
+
+        const anyHedge = posKeys.some(k => posObj[k].hedged);
+        document.getElementById('m-hedge').textContent = anyHedge ? 'АКТИВЕН BETA-HEDGE' : 'В РЕЗЕРВЕ';
+        document.getElementById('p-hedge').style.width = anyHedge ? '100%' : '50%';
+
+        const posBox = document.getElementById('pos-list');
+        if (!posKeys.length) {
+          posBox.innerHTML = `<div class="meta-sub">${isNight ? '🌑 Ночной сон (00:00–06:00 МСК) — орбиты на замке' : 'Орбиты свободны — ожидание квантового пробоя'}</div>`;
+          document.getElementById('weather-tag').textContent = isNight ? 'НОЧНОЙ СОН' : (boil && isBull ? 'ОХОТА' : 'ОЖИДАНИЕ');
+        } else {
+          document.getElementById('weather-tag').textContent = `${posKeys.length} В ПОЛЁТЕ`;
+          posBox.innerHTML = posKeys.map(sym => {
+            const p = posObj[sym];
+            const c = sym.split('/')[0];
+            const up = Number(p.unr_pnl || 0);
+            const hTag = p.hedged ? '☢️ Beta-Hedge' : '⭕ Свободен';
+            return `<div class="list-row">
+              <div>
+                <div class="coin-tag">🌹 ${c} <span style="font-size:10px;color:#fda4af;">${p.conf || 80}%</span></div>
+                <div class="meta-sub">Ставка ${Number(p.size_usdt||0).toFixed(0)}$ • β ${Number(p.beta||1).toFixed(2)} • ${hTag}</div>
+              </div>
+              <div class="${up >= 0 ? 'pos-up' : 'pos-dn'}" style="font-weight:900;font-size:14px;">${up >= 0 ? '+' : ''}${up.toFixed(2)} $</div>
+            </div>`;
+          }).join('');
+        }
+
+        const radar = d.radar_top || [];
+        const rBox = document.getElementById('radar-list');
+        if (radar.length) {
+          rBox.innerHTML = radar.map(item => {
+            const z = Number(item.z || 0);
+            const pctFill = Math.min(100, Math.max(5, (Math.max(0, z) / 2.75) * 100));
+            return `<div class="list-row">
+              <div>
+                <div class="coin-tag">${z > 0 ? '🌹' : '🩸'} ${item.coin}</div>
+                <div class="meta-sub">Объём ×${Number(item.vol_x || 0).toFixed(2)} • Сила ${item.conf || 0}%</div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-size:12px;font-weight:800;color:${z >= 2.75 ? '#ff1e42' : '#f3f4f6'};">${z >= 0 ? '+' : ''}${z.toFixed(2)}σ</div>
+                <div class="gauge-track"><div class="gauge-fill" style="width:${pctFill}%"></div></div>
+              </div>
+            </div>`;
+          }).join('');
+        }
+
+        rawEquity = Array.isArray(d.equity_curve) ? d.equity_curve : [];
+        drawEquityChart();
+        document.getElementById('last-upd').textContent = `СИНХРОНИЗИРОВАНО: ${d.last_update || 'ТОЛЬКО ЧТО'}`;
+      } catch (e) {
+        document.getElementById('last-upd').textContent = 'ОЖИДАНИЕ ДАННЫХ PORTFOLIO.JSON...';
+        drawEquityChart();
+      }
+    }
+
+    loadData();
+    setInterval(loadData, 60000);
+  </script>
+</body>
+</html>
