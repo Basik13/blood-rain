@@ -1,7 +1,6 @@
 import os
 import json
 import time
-import math
 import requests
 import numpy as np
 import pandas as pd
@@ -16,7 +15,6 @@ CMD_ACTION = os.environ.get("CMD_ACTION", "SCAN").strip().upper()
 PORTFOLIO_FILE = "portfolio.json"
 JOURNAL_FILE = "journal.csv"
 
-# Доказанные параметры BLOOD RAIN v5.0 QUANTUM APEX
 MAX_SLOTS = 4
 BASE_RISK_PCT = 0.032
 MAX_LEV = 5.0
@@ -28,10 +26,13 @@ TRAIL_STEP = 0.011
 HARD_STOP = -0.028
 MAX_HOLD_HOURS = 18
 TAKER_FEE = 0.0005
-
 def now_msk():
     return datetime.now(timezone.utc) + timedelta(hours=3)
 
+def ensure_journal():
+    if not os.path.exists(JOURNAL_FILE):
+        with open(JOURNAL_FILE, "w", encoding="utf-8") as f:
+            f.write("time_msk,coin,z_score,conf,beta,hedged,status,pnl,note\n")
 
 def send_tg(text: str):
     if not TG_TOKEN or not TG_CHAT_ID:
@@ -53,9 +54,8 @@ def send_tg(text: str):
         requests.post(url, json=payload, timeout=12)
     except Exception:
         pass
-
-
 def load_portfolio():
+    ensure_journal()
     default = {
         "balance": 1000.0,
         "peak_balance": 1000.0,
@@ -85,6 +85,7 @@ def load_portfolio():
         return default
 
 def save_portfolio(pf):
+    ensure_journal()
     pf["peak_balance"] = max(float(pf.get("peak_balance", 1000.0)), float(pf["balance"]))
     pf["last_update"] = now_msk().strftime("%d.%m.%Y %H:%M МСК")
     curve = pf.get("equity_curve", [])
@@ -93,22 +94,15 @@ def save_portfolio(pf):
     with open(PORTFOLIO_FILE, "w", encoding="utf-8") as f:
         json.dump(pf, f, ensure_ascii=False, indent=2)
 
-
 def log_trade(coin, z, conf, beta, hedged, status, pnl, note):
-    header = "time_msk,coin,z_score,conf,beta,hedged,status,pnl,note\n"
-    if not os.path.exists(JOURNAL_FILE):
-        with open(JOURNAL_FILE, "w", encoding="utf-8") as f:
-            f.write(header)
+    ensure_journal()
     row = f"{now_msk().strftime('%d.%m %H:%M')},{coin},{z:.2f},{conf},{beta:.2f},{'ДА' if hedged else 'НЕТ'},{status},{pnl:.2f},{note}\n"
     with open(JOURNAL_FILE, "a", encoding="utf-8") as f:
         f.write(row)
-
-
 def init_exchange():
     ex = ccxt.okx({"enableRateLimit": True, "options": {"defaultType": "swap"}})
     ex.load_markets()
     return ex
-
 
 def get_top_symbols(ex, limit=60):
     tickers = ex.fetch_tickers()
@@ -124,7 +118,6 @@ def get_top_symbols(ex, limit=60):
     pairs.sort(key=lambda x: x[1], reverse=True)
     return [p[0] for p in pairs[:limit]]
 
-
 def fetch_ohlcv_df(ex, sym, tf="1h", limit=120):
     try:
         raw = ex.fetch_ohlcv(sym, timeframe=tf, limit=limit)
@@ -135,7 +128,6 @@ def fetch_ohlcv_df(ex, sym, tf="1h", limit=120):
         return df
     except Exception:
         return None
-
 
 def analyze_btc_regime(ex):
     df = fetch_ohlcv_df(ex, "BTC/USDT:USDT", "1h", 120)
@@ -148,8 +140,6 @@ def analyze_btc_regime(ex):
     is_bull = (c.iloc[-1] > ema50) and (ema20 >= ema50 * 0.998) and (ret1h > -0.012)
     label = "🐂 БЫЧИЙ (ОХОТА)" if is_bull else "🧊 МЕДВЕЖИЙ / ФЛЭТ (ОЖИДАНИЕ)"
     return df, label, is_bull
-
-
 def score_candidate(df, btc_df):
     if df is None or btc_df is None or len(df) < 60:
         return None
@@ -198,8 +188,6 @@ def score_candidate(df, btc_df):
         "conf": conf,
     }
 
-
-
 def manage_open_positions(ex, pf, btc_df):
     positions = pf.get("positions", {})
     if not positions:
@@ -226,7 +214,6 @@ def manage_open_positions(ex, pf, btc_df):
         size = float(pos["size_usdt"])
         beta = float(pos.get("beta", 1.0))
 
-        # Динамический Beta-Hedge при резком падении BTC
         hedge_pnl = 0.0
         if btc_ret <= -0.008 and not pos.get("hedged", False) and btc_price > 0:
             pos["hedged"] = True
@@ -246,7 +233,6 @@ def manage_open_positions(ex, pf, btc_df):
         gross_pnl = size * move_pct + hedge_pnl
         pos["unr_pnl"] = round(gross_pnl, 2)
 
-        # Проверка условий закрытия (Трейлинг-храповик, Hard-Stop, Тайм-аут 18ч)
         close_reason = None
         if peak_pct >= TRAIL_ACTIVATE and (peak_pct - move_pct) >= TRAIL_STEP:
             close_reason = "Трейлинг-храповик"
@@ -278,12 +264,9 @@ def manage_open_positions(ex, pf, btc_df):
             )
             del positions[sym]
 
-
-
 def main():
     pf = load_portfolio()
 
-    # 1. Мгновенная обработка команд управления из Mini App
     if CMD_ACTION == "TOGGLE_HALT":
         pf["halted"] = not pf.get("halted", False)
         st_txt = (
@@ -333,8 +316,6 @@ def main():
         save_portfolio(pf)
         return
 
-
-    # 2. Подключение к бирже и проверка режима Биткоина
     try:
         ex = init_exchange()
     except Exception as e:
@@ -344,10 +325,8 @@ def main():
     btc_df, btc_label, is_bull = analyze_btc_regime(ex)
     pf["btc_regime"] = btc_label
 
-    # 3. Сопровождение уже открытых орбит (работает круглосуточно даже при HALT или ночью)
     manage_open_positions(ex, pf, btc_df)
 
-    # 4. Сканирование Топ-60 ликвидных монет и формирование радара
     symbols = get_top_symbols(ex, limit=60)
     scored_list = []
     returns_1h = []
@@ -378,7 +357,6 @@ def main():
         for item in scored_list[:5]
     ]
 
-    # 5. Проверка барьеров допуска к новым входам (Ночной сон 00-06 МСК или ручной HALT)
     msk_hour = now_msk().hour
     is_night = msk_hour < 6
     if is_night or pf.get("halted", False) or not is_bull or disp < DISP_FLOOR:
@@ -394,8 +372,6 @@ def main():
             )
         return
 
-
-    # 6. Поиск новых квантовых пробоев, если есть свободные слоты
     positions = pf.get("positions", {})
     free_slots = MAX_SLOTS - len(positions)
     if free_slots <= 0:
@@ -418,7 +394,6 @@ def main():
         if sym in positions:
             continue
 
-        # Строгие фильтры качества импульса
         if cand["z"] < Z_THRESH:
             continue
         if cand["vol_x"] < VOL_MULT_MIN:
@@ -457,7 +432,6 @@ def main():
             f"Ставка: <b>{notional:.0f} USDT</b> (множитель {eff_mult:.2f}×)"
         )
         opened_now += 1
-
     if CMD_ACTION == "SCAN" and opened_now == 0:
         leader = f"{scored_list[0]['coin']} (+{scored_list[0]['z']:.2f}σ)" if scored_list else "—"
         send_tg(
@@ -467,7 +441,6 @@ def main():
         )
 
     save_portfolio(pf)
-
 
 if __name__ == "__main__":
     main()
