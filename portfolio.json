@@ -43,44 +43,50 @@
     {
       "ts": 1796611523,
       "bal": 1000.0
+    },
+    {
+      "ts": 1796613539,
+      "bal": 1000.0
     }
   ],
-  "dispersion_pct": 1.28,
+  "dispersion_pct": 0.79,
   "disp_floor_pct": 0.9,
   "btc_regime": "🧊 МЕДВЕЖИЙ / ФЛЭТ (ОЖИДАНИЕ)",
   "radar_top": [
     {
-      "coin": "LAB",
-      "z": 1.02,
-      "vol_x": 4.54,
-      "conf": 48
+      "coin": "BLUR",
+      "z": 1.39,
+      "vol_x": 0.45,
+      "conf": 8
     },
     {
-      "coin": "MUBARAK",
-      "z": 0.89,
-      "vol_x": 9.61,
-      "conf": 97
+      "coin": "ACT",
+      "z": 1.37,
+      "vol_x": 0.79,
+      "conf": 23
     },
     {
-      "coin": "ALGO",
-      "z": 0.8,
-      "vol_x": 0.61,
-      "conf": 0
+      "coin": "BOME",
+      "z": 1.31,
+      "vol_x": 0.7,
+      "conf": 6
     },
     {
-      "coin": "IOST",
-      "z": 0.43,
-      "vol_x": 1.1,
-      "conf": 0
+      "coin": "WOO",
+      "z": 1.19,
+      "vol_x": 0.07,
+      "conf": 1
     },
     {
-      "coin": "LINEA",
-      "z": 0.37,
-      "vol_x": 0.8,
+      "coin": "FLOKI",
+      "z": 0.99,
+      "vol_x": 0.39,
       "conf": 0
     }
   ],
-  "last_update": "07.12.2026 05:45 МСК",
+  "last_update": "07.12.2026 06:18 МСК",
   "halted": false,
-  "risk_override": null
+  "risk_override": null,
+  "day_date": "2026-12-07",
+  "day_start_balance": 1000.0
 }
