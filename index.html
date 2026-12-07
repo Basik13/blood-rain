@@ -3,23 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>BLOOD RAIN • BLOOD SAPPHIRE DESK</title>
+  <title>BLOOD RAIN • CRIMSON ECLIPSE</title>
   <script src="https://telegram.org"></script>
   <style>
     :root {
-      --obsidian: rgba(6, 5, 10, 0.88);
-      --glass-edge: rgba(239, 68, 68, 0.32);
-      --arterial: #ff173a;
-      --sapphire: #38bdf8;
-      --sapphire-deep: #1e3a8a;
-      --sapphire-soft: #bae6fd;
-      --steel: #94a3b8;
-      --bone: #f1f5f9;
+      --obsidian: rgba(7, 2, 3, 0.84);
+      --glass-edge: rgba(185, 28, 28, 0.38);
+      --arterial: #ef4444;
+      --crimson-bright: #ff1e38;
+      --crimson-deep: #7f1d1d;
+      --rose-mist: #fda4af;
+      --ash: #a8a29e;
+      --bone: #f5f5f4;
       --emerald: #10b981;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     body {
-      background: #030307;
+      background: #040101;
       color: var(--bone);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
       min-height: 100vh;
@@ -29,110 +29,110 @@
     #inferno-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
     .shell { position: relative; z-index: 3; max-width: 480px; margin: 0 auto; display: flex; flex-direction: column; gap: 11px; }
     .shell.hidden-by-portal { display: none; }
-    .ticker-wrap { overflow: hidden; white-space: nowrap; background: linear-gradient(90deg, rgba(16, 8, 22, 0.95), rgba(8, 4, 12, 0.95)); border: 1px solid rgba(56, 189, 248, 0.26); border-radius: 6px; padding: 5px 0; box-shadow: 0 4px 18px rgba(0, 0, 0, 0.75); }
-    .ticker-move { display: inline-block; padding-left: 100%; font-size: 9px; font-weight: 800; letter-spacing: 1.4px; color: var(--sapphire-soft); animation: tickerRoll 26s linear infinite; }
+    .ticker-wrap { overflow: hidden; white-space: nowrap; background: linear-gradient(90deg, rgba(20, 3, 5, 0.94), rgba(7, 1, 2, 0.94)); border: 1px solid rgba(185, 28, 28, 0.32); border-radius: 6px; padding: 5px 0; box-shadow: 0 4px 18px rgba(0, 0, 0, 0.8); }
+    .ticker-move { display: inline-block; padding-left: 100%; font-size: 9px; font-weight: 800; letter-spacing: 1.4px; color: var(--rose-mist); animation: tickerRoll 26s linear infinite; }
     @keyframes tickerRoll { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
-    .top-bar { display: flex; justify-content: space-between; align-items: center; padding: 5px 4px 8px; border-bottom: 1px solid rgba(56, 189, 248, 0.24); }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; padding: 5px 4px 8px; border-bottom: 1px solid rgba(185, 28, 28, 0.32); }
     .brand-row { display: flex; align-items: center; gap: 9px; }
-    .pulse-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--arterial); box-shadow: 0 0 14px var(--arterial), 0 0 24px var(--sapphire); animation: heartBeat 1.7s infinite; }
+    .pulse-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--crimson-bright); box-shadow: 0 0 14px var(--crimson-bright), 0 0 24px #991b1b; animation: heartBeat 1.7s infinite; }
     @keyframes heartBeat { 0%, 100% { transform: scale(0.85); opacity: 0.7; } 20% { transform: scale(1.42); opacity: 1; } 40% { transform: scale(0.95); opacity: 0.85; } }
-    .brand { font-size: 16.5px; font-weight: 900; letter-spacing: 2.8px; color: #fff; text-shadow: 0 0 18px rgba(255, 23, 58, 0.75); }
-    .sub-brand { font-size: 8.5px; letter-spacing: 1.8px; color: var(--sapphire); font-weight: 800; text-transform: uppercase; margin-top: 2px; }
-    .sync-btn { background: linear-gradient(180deg, rgba(30, 58, 138, 0.48), rgba(10, 8, 18, 0.95)); border: 1px solid rgba(56, 189, 248, 0.45); color: var(--sapphire-soft); font-size: 9.5px; font-weight: 800; letter-spacing: 1px; padding: 6px 11px; border-radius: 6px; cursor: pointer; box-shadow: 0 0 14px rgba(56, 189, 248, 0.2); }
+    .brand { font-size: 16.5px; font-weight: 900; letter-spacing: 2.8px; color: #fff; text-shadow: 0 0 18px rgba(239, 68, 68, 0.75); }
+    .sub-brand { font-size: 8.5px; letter-spacing: 1.8px; color: var(--rose-mist); font-weight: 800; text-transform: uppercase; margin-top: 2px; }
+    .sync-btn { background: linear-gradient(180deg, rgba(153, 27, 27, 0.52), rgba(14, 2, 4, 0.95)); border: 1px solid rgba(239, 68, 68, 0.48); color: #ffe4e6; font-size: 9.5px; font-weight: 800; letter-spacing: 1px; padding: 6px 11px; border-radius: 6px; cursor: pointer; box-shadow: 0 0 14px rgba(220, 38, 38, 0.25); }
     .sync-btn:active { transform: scale(0.95); }
-    .nav-tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; background: rgba(5, 4, 10, 0.94); padding: 4px; border-radius: 8px; border: 1px solid rgba(56, 189, 248, 0.24); }
-    .tab-btn { background: transparent; border: 1px solid transparent; color: var(--steel); padding: 7px 1px; border-radius: 6px; font-size: 8.5px; font-weight: 800; letter-spacing: 0.2px; text-transform: uppercase; cursor: pointer; transition: all 0.2s ease; }
-    .tab-btn.active { background: linear-gradient(180deg, rgba(185, 28, 28, 0.52), rgba(23, 37, 84, 0.92)); border-color: rgba(56, 189, 248, 0.62); color: #fff; box-shadow: 0 3px 15px rgba(56, 189, 248, 0.28); }
+    .nav-tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; background: rgba(5, 1, 2, 0.94); padding: 4px; border-radius: 8px; border: 1px solid rgba(185, 28, 28, 0.28); }
+    .tab-btn { background: transparent; border: 1px solid transparent; color: var(--ash); padding: 7px 1px; border-radius: 6px; font-size: 8.5px; font-weight: 800; letter-spacing: 0.2px; text-transform: uppercase; cursor: pointer; transition: all 0.2s ease; }
+    .tab-btn.active { background: linear-gradient(180deg, rgba(185, 28, 28, 0.58), rgba(28, 4, 7, 0.96)); border-color: rgba(239, 68, 68, 0.65); color: #fff; box-shadow: 0 3px 15px rgba(220, 38, 38, 0.32); }
     .view-pane { display: none; flex-direction: column; gap: 11px; }
     .view-pane.active { display: flex; }
-    .panel { background: var(--obsidian); border: 1px solid var(--glass-edge); border-radius: 10px; padding: 13px; backdrop-filter: blur(9px); box-shadow: 0 14px 34px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(56, 189, 248, 0.14); position: relative; overflow: hidden; }
-    .panel::before { content: ""; position: absolute; top: 0; left: 0; width: 11px; height: 11px; border-top: 2px solid var(--sapphire); border-left: 2px solid var(--arterial); opacity: 0.95; }
-    .panel::after { content: ""; position: absolute; bottom: 0; right: 0; width: 11px; height: 11px; border-bottom: 2px solid var(--sapphire); border-right: 2px solid var(--arterial); opacity: 0.95; }
+    .panel { background: var(--obsidian); border: 1px solid var(--glass-edge); border-radius: 10px; padding: 13px; backdrop-filter: blur(8px); box-shadow: 0 14px 34px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(239, 68, 68, 0.14); position: relative; overflow: hidden; }
+    .panel::before { content: ""; position: absolute; top: 0; left: 0; width: 11px; height: 11px; border-top: 2px solid var(--arterial); border-left: 2px solid #991b1b; opacity: 0.95; }
+    .panel::after { content: ""; position: absolute; bottom: 0; right: 0; width: 11px; height: 11px; border-bottom: 2px solid var(--arterial); border-right: 2px solid #991b1b; opacity: 0.95; }
     .panel.clickable { cursor: pointer; transition: transform 0.15s, border-color 0.2s; }
-    .panel.clickable:active { transform: scale(0.985); border-color: var(--sapphire); }
-    .sec-head { display: flex; justify-content: space-between; align-items: center; font-size: 9.5px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; color: var(--steel); margin-bottom: 9px; }
+    .panel.clickable:active { transform: scale(0.985); border-color: var(--arterial); }
+    .sec-head { display: flex; justify-content: space-between; align-items: center; font-size: 9.5px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; color: var(--ash); margin-bottom: 9px; }
     .sec-head span.accent { color: var(--arterial); }
-    .sec-head span.sapph { color: var(--sapphire-soft); }
+    .sec-head span.sapph { color: var(--rose-mist); }
     .cap-row { display: flex; justify-content: space-between; align-items: flex-end; }
-    .cap-num { font-size: 34px; font-weight: 900; color: #fff; text-shadow: 0 0 26px rgba(255, 23, 58, 0.55); }
+    .cap-num { font-size: 34px; font-weight: 900; color: #fff; text-shadow: 0 0 26px rgba(220, 38, 38, 0.55); }
     .cap-delta { font-size: 11.5px; font-weight: 800; margin-top: 2px; }
-    .hh-badge { font-size: 9.5px; font-weight: 800; padding: 5px 9px; border-radius: 5px; border: 1px solid rgba(56, 189, 248, 0.48); background: rgba(23, 37, 84, 0.65); color: var(--sapphire-soft); }
+    .hh-badge { font-size: 9.5px; font-weight: 800; padding: 5px 9px; border-radius: 5px; border: 1px solid rgba(239, 68, 68, 0.48); background: rgba(69, 10, 10, 0.65); color: #ffe4e6; }
     .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 11px; padding-top: 9px; border-top: 1px solid rgba(255, 255, 255, 0.06); }
-    .kpi span { display: block; font-size: 8px; text-transform: uppercase; color: var(--steel); }
+    .kpi span { display: block; font-size: 8px; text-transform: uppercase; color: var(--ash); }
     .kpi strong { font-size: 11.5px; font-weight: 800; color: var(--bone); }
-    .sub-strip { display: flex; justify-content: space-between; margin-top: 8px; padding-top: 7px; border-top: 1px dashed rgba(56, 189, 248, 0.24); font-size: 9px; color: var(--steel); }
-    .sub-strip b { color: var(--sapphire-soft); }
+    .sub-strip { display: flex; justify-content: space-between; margin-top: 8px; padding-top: 7px; border-top: 1px dashed rgba(239, 68, 68, 0.24); font-size: 9px; color: var(--ash); }
+    .sub-strip b { color: var(--rose-mist); }
     canvas#pressure-gauge-canvas { width: 100%; height: 118px; display: block; }
     .tf-bar { display: flex; gap: 4px; }
-    .tf-btn { background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); color: var(--steel); font-size: 9px; font-weight: 800; padding: 3px 7px; border-radius: 4px; cursor: pointer; }
-    .tf-btn.active { background: rgba(30, 58, 138, 0.65); border-color: var(--sapphire); color: #fff; }
-    .chart-box { position: relative; width: 100%; height: 145px; margin-top: 6px; background: rgba(4, 3, 8, 0.88); border: 1px solid rgba(56, 189, 248, 0.22); border-radius: 7px; overflow: hidden; }
+    .tf-btn { background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); color: var(--ash); font-size: 9px; font-weight: 800; padding: 3px 7px; border-radius: 4px; cursor: pointer; }
+    .tf-btn.active { background: rgba(153, 27, 27, 0.65); border-color: var(--arterial); color: #fff; }
+    .chart-box { position: relative; width: 100%; height: 145px; margin-top: 6px; background: rgba(4, 1, 2, 0.86); border: 1px solid rgba(185, 28, 28, 0.24); border-radius: 7px; overflow: hidden; }
     canvas#equity-canvas, canvas#dd-canvas { width: 100%; height: 100%; display: block; touch-action: none; }
-    .chart-hud { position: absolute; top: 6px; left: 8px; right: 8px; display: flex; justify-content: space-between; pointer-events: none; font-size: 10px; font-weight: 800; color: var(--sapphire-soft); }
+    .chart-hud { position: absolute; top: 6px; left: 8px; right: 8px; display: flex; justify-content: space-between; pointer-events: none; font-size: 10px; font-weight: 800; color: var(--rose-mist); }
     .list-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
     .list-row:last-child { border-bottom: none; padding-bottom: 0; }
     .coin-tag { font-size: 12.5px; font-weight: 800; }
-    .meta-sub { font-size: 9.5px; color: var(--steel); margin-top: 2px; }
+    .meta-sub { font-size: 9.5px; color: var(--ash); margin-top: 2px; }
     .gauge-track { width: 80px; height: 4px; background: rgba(255, 255, 255, 0.08); border-radius: 99px; overflow: hidden; margin-top: 4px; }
-    .gauge-fill { height: 100%; background: linear-gradient(90deg, #1e3a8a, #ff173a, #38bdf8); }
-    .model-canvas { width: 100%; height: 142px; display: block; background: rgba(4, 3, 8, 0.86); border: 1px solid rgba(56, 189, 248, 0.24); border-radius: 8px; }
-    .open-hint { font-size: 9px; color: var(--sapphire-soft); text-align: right; margin-top: 6px; letter-spacing: 0.8px; font-weight: 800; }
+    .gauge-fill { height: 100%; background: linear-gradient(90deg, #450a0a, #b91c1c, #ff1e38); }
+    .model-canvas { width: 100%; height: 142px; display: block; background: rgba(4, 1, 2, 0.85); border: 1px solid rgba(185, 28, 28, 0.26); border-radius: 8px; }
+    .open-hint { font-size: 9px; color: var(--rose-mist); text-align: right; margin-top: 6px; letter-spacing: 0.8px; font-weight: 800; }
     .matrix-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .m-cell { background: linear-gradient(180deg, rgba(16, 10, 26, 0.92), rgba(5, 4, 10, 0.96)); border: 1px solid rgba(56, 189, 248, 0.26); border-radius: 8px; padding: 10px; position: relative; overflow: hidden; }
+    .m-cell { background: linear-gradient(180deg, rgba(18, 3, 5, 0.92), rgba(6, 1, 2, 0.96)); border: 1px solid rgba(185, 28, 28, 0.28); border-radius: 8px; padding: 10px; position: relative; overflow: hidden; }
     .m-top { display: flex; justify-content: space-between; align-items: center; }
-    .m-lbl { font-size: 8.5px; text-transform: uppercase; color: var(--steel); letter-spacing: 0.6px; font-weight: 700; }
-    .m-led { width: 6px; height: 6px; border-radius: 50%; background: var(--sapphire); box-shadow: 0 0 8px var(--arterial), 0 0 12px var(--sapphire); animation: ledBlink 1.5s infinite alternate; }
+    .m-lbl { font-size: 8.5px; text-transform: uppercase; color: var(--ash); letter-spacing: 0.6px; font-weight: 700; }
+    .m-led { width: 6px; height: 6px; border-radius: 50%; background: var(--arterial); box-shadow: 0 0 8px var(--crimson-bright), 0 0 12px #991b1b; animation: ledBlink 1.5s infinite alternate; }
     @keyframes ledBlink { 0% { opacity: 0.35; } 100% { opacity: 1; } }
     .m-val { font-size: 12px; font-weight: 900; margin-top: 4px; color: #fff; }
-    .m-st { font-size: 9px; margin-top: 2px; color: var(--sapphire-soft); font-weight: 700; }
+    .m-st { font-size: 9px; margin-top: 2px; color: var(--rose-mist); font-weight: 700; }
     canvas.spark-mini { width: 100%; height: 22px; display: block; margin-top: 6px; }
-    .codex-card { border: 1px solid rgba(56, 189, 248, 0.24); border-radius: 7px; padding: 9px 11px; margin-bottom: 8px; background: rgba(12, 8, 20, 0.86); cursor: pointer; }
-    .codex-head { display: flex; justify-content: space-between; align-items: center; font-size: 11px; font-weight: 800; color: var(--sapphire-soft); }
-    .codex-badge { font-size: 8.5px; padding: 2px 6px; border-radius: 4px; background: rgba(255, 23, 58, 0.20); color: #fda4af; border: 1px solid rgba(255, 23, 58, 0.45); }
-    .codex-body { display: none; font-size: 10.5px; line-height: 1.50; color: #e2e8f0; margin-top: 7px; padding-top: 7px; border-top: 1px solid rgba(56, 189, 248, 0.16); }
+    .codex-card { border: 1px solid rgba(185, 28, 28, 0.26); border-radius: 7px; padding: 9px 11px; margin-bottom: 8px; background: rgba(14, 2, 4, 0.86); cursor: pointer; }
+    .codex-head { display: flex; justify-content: space-between; align-items: center; font-size: 11px; font-weight: 800; color: #ffe4e6; }
+    .codex-badge { font-size: 8.5px; padding: 2px 6px; border-radius: 4px; background: rgba(185, 28, 28, 0.24); color: var(--rose-mist); border: 1px solid rgba(239, 68, 68, 0.45); }
+    .codex-body { display: none; font-size: 10.5px; line-height: 1.50; color: #e7e5e4; margin-top: 7px; padding-top: 7px; border-top: 1px solid rgba(185, 28, 28, 0.18); }
     .codex-card.open .codex-body { display: block; }
-    .cmd-card { background: linear-gradient(180deg, rgba(16, 10, 26, 0.94), rgba(5, 4, 10, 0.97)); border: 1px solid rgba(56, 189, 248, 0.28); border-radius: 9px; padding: 11px; margin-bottom: 10px; }
+    .cmd-card { background: linear-gradient(180deg, rgba(18, 3, 5, 0.94), rgba(6, 1, 2, 0.97)); border: 1px solid rgba(185, 28, 28, 0.30); border-radius: 9px; padding: 11px; margin-bottom: 10px; }
     .cmd-card:last-child { margin-bottom: 0; }
     .cmd-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
     .cmd-name { font-size: 11px; font-weight: 900; color: #fff; letter-spacing: 0.6px; }
-    .cmd-state { font-size: 8.5px; font-weight: 800; padding: 2px 7px; border-radius: 4px; background: rgba(56, 189, 248, 0.16); color: var(--sapphire-soft); border: 1px solid rgba(56, 189, 248, 0.42); }
-    .cmd-btn { width: 100%; padding: 10px; border-radius: 7px; font-size: 10px; font-weight: 900; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; background: linear-gradient(180deg, rgba(185, 28, 28, 0.58), rgba(23, 37, 84, 0.95)); border: 1px solid var(--sapphire); color: #fff; box-shadow: 0 4px 16px rgba(56, 189, 248, 0.22); }
+    .cmd-state { font-size: 8.5px; font-weight: 800; padding: 2px 7px; border-radius: 4px; background: rgba(185, 28, 28, 0.22); color: var(--rose-mist); border: 1px solid rgba(239, 68, 68, 0.42); }
+    .cmd-btn { width: 100%; padding: 10px; border-radius: 7px; font-size: 10px; font-weight: 900; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; background: linear-gradient(180deg, rgba(153, 27, 27, 0.65), rgba(32, 4, 7, 0.96)); border: 1px solid var(--arterial); color: #fff; box-shadow: 0 4px 16px rgba(185, 28, 28, 0.26); }
     .cmd-btn:active { transform: scale(0.98); }
-    .cmd-btn.danger { background: linear-gradient(180deg, #991b1b, #450a0a); border-color: var(--arterial); }
-    .cmd-sub-btn { width: 100%; margin-top: 7px; padding: 6px 9px; border-radius: 5px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(56, 189, 248, 0.18); color: var(--sapphire-soft); font-size: 9px; font-weight: 800; letter-spacing: 0.6px; text-align: left; display: flex; justify-content: space-between; cursor: pointer; }
-    .cmd-drawer { display: none; margin-top: 8px; padding: 9px; border-radius: 6px; background: rgba(3, 2, 7, 0.9); border-left: 2px solid var(--sapphire); font-size: 10px; line-height: 1.50; color: #e2e8f0; }
+    .cmd-btn.danger { background: linear-gradient(180deg, #991b1b, #450a0a); border-color: var(--crimson-bright); }
+    .cmd-sub-btn { width: 100%; margin-top: 7px; padding: 6px 9px; border-radius: 5px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(185, 28, 28, 0.22); color: var(--rose-mist); font-size: 9px; font-weight: 800; letter-spacing: 0.6px; text-align: left; display: flex; justify-content: space-between; cursor: pointer; }
+    .cmd-drawer { display: none; margin-top: 8px; padding: 9px; border-radius: 6px; background: rgba(3, 1, 2, 0.9); border-left: 2px solid var(--arterial); font-size: 10px; line-height: 1.50; color: #e7e5e4; }
     .cmd-drawer.open { display: block; }
     .token-row { display: flex; gap: 6px; margin-top: 6px; }
-    .token-inp { flex: 1; background: rgba(3, 2, 7, 0.92); border: 1px solid rgba(56, 189, 248, 0.42); color: #fff; font-size: 10px; padding: 7px 9px; border-radius: 5px; outline: none; }
-    .token-save { background: linear-gradient(180deg, #1d4ed8, #1e3a8a); border: 1px solid var(--sapphire); color: #fff; font-size: 9.5px; font-weight: 800; padding: 0 11px; border-radius: 5px; cursor: pointer; }
-    .portal-modal { position: fixed; inset: 0; z-index: 20; display: none; flex-direction: column; padding: 12px; background: radial-gradient(circle at 50% 48%, rgba(4, 3, 10, 0.88) 0%, rgba(4, 3, 10, 0.60) 56%, rgba(4, 3, 10, 0.22) 100%); }
+    .token-inp { flex: 1; background: rgba(3, 1, 2, 0.92); border: 1px solid rgba(185, 28, 28, 0.42); color: #fff; font-size: 10px; padding: 7px 9px; border-radius: 5px; outline: none; }
+    .token-save { background: linear-gradient(180deg, #b91c1c, #7f1d1d); border: 1px solid var(--arterial); color: #fff; font-size: 9.5px; font-weight: 800; padding: 0 11px; border-radius: 5px; cursor: pointer; }
+    .portal-modal { position: fixed; inset: 0; z-index: 20; display: none; flex-direction: column; padding: 12px; background: radial-gradient(circle at 50% 48%, rgba(6, 1, 2, 0.88) 0%, rgba(6, 1, 2, 0.62) 56%, rgba(6, 1, 2, 0.24) 100%); }
     .portal-modal.open { display: flex; }
-    .portal-top { display: flex; justify-content: space-between; align-items: center; padding: 9px 12px; border-radius: 8px; background: rgba(8, 6, 16, 0.95); border: 1px solid rgba(56, 189, 248, 0.48); }
-    .portal-title { font-size: 11px; font-weight: 900; letter-spacing: 1.2px; color: var(--sapphire-soft); }
-    .portal-close { background: rgba(153, 27, 27, 0.68); border: 1px solid var(--sapphire); color: #fff; font-size: 10px; font-weight: 800; padding: 6px 12px; border-radius: 5px; cursor: pointer; }
-    .portal-stage { position: relative; flex: 1; margin: 10px 0; border-radius: 10px; border: 1px solid rgba(56, 189, 248, 0.36); overflow: hidden; }
+    .portal-top { display: flex; justify-content: space-between; align-items: center; padding: 9px 12px; border-radius: 8px; background: rgba(10, 2, 4, 0.95); border: 1px solid rgba(239, 68, 68, 0.48); }
+    .portal-title { font-size: 11px; font-weight: 900; letter-spacing: 1.2px; color: #ffe4e6; }
+    .portal-close { background: rgba(153, 27, 27, 0.68); border: 1px solid var(--arterial); color: #fff; font-size: 10px; font-weight: 800; padding: 6px 12px; border-radius: 5px; cursor: pointer; }
+    .portal-stage { position: relative; flex: 1; margin: 10px 0; border-radius: 10px; border: 1px solid rgba(185, 28, 28, 0.36); overflow: hidden; }
     canvas#portal-canvas { width: 100%; height: 100%; display: block; }
     .portal-chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; }
-    .p-chip { flex-shrink: 0; background: rgba(8, 6, 16, 0.94); border: 1px solid rgba(56, 189, 248, 0.35); color: #e2e8f0; font-size: 10px; font-weight: 800; padding: 6px 10px; border-radius: 6px; cursor: pointer; }
-    .p-chip.active { background: rgba(30, 58, 138, 0.72); border-color: var(--sapphire); color: #fff; }
-    .portal-dossier { background: rgba(6, 5, 12, 0.96); border: 1px solid rgba(56, 189, 248, 0.44); border-radius: 8px; padding: 11px; font-size: 11px; line-height: 1.48; color: #f1f5f9; }
+    .p-chip { flex-shrink: 0; background: rgba(10, 2, 4, 0.94); border: 1px solid rgba(185, 28, 28, 0.35); color: #e7e5e4; font-size: 10px; font-weight: 800; padding: 6px 10px; border-radius: 6px; cursor: pointer; }
+    .p-chip.active { background: rgba(153, 27, 27, 0.72); border-color: var(--arterial); color: #fff; }
+    .portal-dossier { background: rgba(7, 1, 2, 0.96); border: 1px solid rgba(239, 68, 68, 0.44); border-radius: 8px; padding: 11px; font-size: 11px; line-height: 1.48; color: #f5f5f4; }
     .pos-up { color: var(--emerald); }
     .pos-dn { color: var(--arterial); }
-    .foot-note { text-align: center; font-size: 9.5px; color: var(--steel); letter-spacing: 1px; margin-top: 4px; }
+    .foot-note { text-align: center; font-size: 9.5px; color: var(--ash); letter-spacing: 1px; margin-top: 4px; }
   </style>
 </head>
 <body>
   <canvas id="inferno-canvas"></canvas>
   <div class="shell" id="main-shell">
     <div class="ticker-wrap">
-      <div class="ticker-move" id="top-ticker">BLOOD RAIN v5.0 BLOOD SAPPHIRE • ЗАКРЫТЫЙ КОНТУР СИНХРОНИЗИРОВАН • СКАНЕР ТОП-60 ЛИКВИДНЫХ ФЬЮЧЕРСОВ OKX АКТИВЕН • </div>
+      <div class="ticker-move" id="top-ticker">BLOOD RAIN v5.0 CRIMSON ECLIPSE • ЗАКРЫТЫЙ КОНТУР СИНХРОНИЗИРОВАН • СКАНЕР ТОП-60 ЛИКВИДНЫХ ФЬЮЧЕРСОВ OKX АКТИВЕН • </div>
     </div>
     <div class="top-bar">
       <div class="brand-row">
         <div class="pulse-dot"></div>
         <div>
           <div class="brand">BLOOD RAIN</div>
-          <div class="sub-brand">BLOOD SAPPHIRE • v5.0 QUANTUM APEX</div>
+          <div class="sub-brand">CRIMSON ECLIPSE • v5.0 QUANTUM APEX</div>
         </div>
       </div>
       <button class="sync-btn" onclick="haptic(); loadData(true)">↻ ОБНОВИТЬ</button>
@@ -184,7 +184,7 @@
       </div>
       <div class="panel">
         <div class="sec-head"><span>Активные капли</span><span class="accent" id="weather-tag">ОЖИДАНИЕ</span></div>
-        <div id="pos-list"><div class="meta-sub">Орбиты пусты — ожидание квантового пробоя +2.75σ</div></div>
+        <div id="pos-list"><div class="meta-sub">Орбиты свободны — ожидание квантового пробоя +2.75σ</div></div>
       </div>
       <div class="panel">
         <div class="sec-head"><span>Квантовый радар силы</span><span class="sapph">ТОП-5 OKX</span></div>
@@ -262,7 +262,7 @@
         </div>
         <div class="codex-card" onclick="this.classList.toggle('open'); haptic()">
           <div class="codex-head"><span>V. Адаптивный режим «Горячей руки»</span><span class="codex-badge" id="cx-hh">1.0X МОЩНОСТЬ</span></div>
-          <div class="codex-body">После любого стоп-лосса система автоматически снижает риск вдвое (<b>0.5× разведка</b>) до первой прибыльной сделки, а в сапфировые окна клиринга (<b>10–11</b> и <b>18–19 МСК</b>) усиливает ставку на <b>1.35×</b>.</div>
+          <div class="codex-body">После любого стоп-лосса система автоматически снижает риск вдвое (<b>0.5× разведка</b>) до первой прибыльной сделки, а в кровавые окна клиринга (<b>10–11</b> и <b>18–19 МСК</b>) усиливает ставку на <b>1.35×</b>.</div>
         </div>
       </div>
     </div>
@@ -287,7 +287,7 @@
             <span>📊 СВОДНЫЙ ГРАФИК И СОСТОЯНИЕ БОТА</span><span>▼</span>
           </button>
           <div class="cmd-drawer" id="dr-diag">
-            <canvas id="diag-radar-canvas" style="width:100%; height:115px; display:block; margin-bottom:8px; background:rgba(3,2,7,0.88); border-radius:6px; border:1px solid rgba(56,189,248,0.24);"></canvas>
+            <canvas id="diag-radar-canvas" style="width:100%; height:115px; display:block; margin-bottom:8px; background:rgba(4,1,2,0.88); border-radius:6px; border:1px solid rgba(185,28,28,0.28);"></canvas>
             <div id="diag-summary-text">Загрузка телеметрии контура...</div>
           </div>
         </div>
@@ -322,7 +322,7 @@
         <div class="cmd-card">
           <div class="cmd-head">
             <span class="cmd-name">IV. АВАРИЙНЫЙ СТОП-КРАН</span>
-            <span class="cmd-state" style="color:#ff173a;">PANIC CLOSE</span>
+            <span class="cmd-state" style="color:#ff1e38;">PANIC CLOSE</span>
           </div>
           <button class="cmd-btn danger" id="btn-panic" onclick="confirmPanicClose()">☢️ ЭКСТРЕННОЕ ЗАКРЫТИЕ ВСЕХ ОРБИТ</button>
           <button class="cmd-sub-btn" onclick="toggleDrawer('dr-panic')">
@@ -346,39 +346,26 @@
     <div class="portal-chips" id="portal-chips"></div>
     <div class="portal-dossier" id="portal-dossier">Выберите цель для телеметрии.</div>
   </div>
+
   <script>
     const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
     if (tg) { tg.ready(); tg.expand(); }
     function haptic() { try { if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred('medium'); } catch (e) {} }
     const bgCanvas = document.getElementById('inferno-canvas');
     const bgCtx = bgCanvas.getContext('2d');
-    let drops = new Array(), splashes = new Array(), trees = new Array(), wraiths = new Array(), embers = new Array(), clouds = new Array();
-    let activePortal = null, bgTick = 0;
-    function buildFractalBranch(x, y, len, angle, depth) {
-      const list = new Array();
-      if (depth <= 0) return list;
-      const x2 = x + Math.cos(angle) * len;
-      const y2 = y + Math.sin(angle) * len;
-      list.push({ x1: x, y1: y, x2, y2, w: depth * 1.45 });
-      list.push(...buildFractalBranch(x2, y2, len * 0.72, angle - 0.38 - Math.random() * 0.25, depth - 1));
-      list.push(...buildFractalBranch(x2, y2, len * 0.68, angle + 0.35 + Math.random() * 0.25, depth - 1));
-      return list;
-    }
-    function spawnWraith(W, H, idx, total) {
-      const depth = 0.22 + (idx / total) * 0.78;
-      const sideZone = idx % 3;
-      let startX = Math.random() * W;
-      let startY = H * (0.40 + depth * 0.52);
-      if (sideZone === 0) startX = Math.random() * (W * 0.24);
-      else if (sideZone === 1) startX = W - Math.random() * (W * 0.24);
-      else startY = H * (0.78 + Math.random() * 0.16);
+    let drops = new Array(), splashes = new Array(), pines = new Array(), ravens = new Array(), graves = new Array(), embers = new Array(), clouds = new Array();
+    let activePortal = null, activeTabName = 'term', bgTick = 0;
+    function spawnRaven(W, H) {
+      const goRight = Math.random() < 0.5;
       return {
-        x: startX, y: startY, scale: 0.40 + depth * 0.85,
-        vx: (Math.random() < 0.5 ? -1 : 1) * (0.08 + Math.random() * 0.32), vy: 0,
-        state: Math.random() < 0.35 ? 'STARE' : 'STALK', stateTimer: 55 + Math.floor(Math.random() * 140),
-        swayPhase: Math.random() * Math.PI * 2, headTilt: (Math.random() - 0.5) * 0.25,
-        lidOpen: 1.0, blinkDir: 0, nextBlink: 50 + Math.floor(Math.random() * 160),
-        pupilX: 0, pupilTargetX: 0, eyeMode: idx % 3, alpha: 0.55 + depth * 0.42
+        x: goRight ? -30 - Math.random() * 140 : W + 30 + Math.random() * 140,
+        y: H * (0.08 + Math.random() * 0.42),
+        vx: (goRight ? 1 : -1) * (0.55 + Math.random() * 0.95),
+        vy: (Math.random() - 0.5) * 0.18,
+        size: 6 + Math.random() * 7,
+        wingPhase: Math.random() * Math.PI * 2,
+        wingSpd: 0.14 + Math.random() * 0.08,
+        alpha: 0.48 + Math.random() * 0.45
       };
     }
     function initInfernoScene() {
@@ -386,23 +373,28 @@
       bgCanvas.height = window.innerHeight;
       const W = bgCanvas.width, H = bgCanvas.height;
       clouds = Array.from({ length: 12 }, (_, i) => ({
-        x: (W / 10) * i, y: H * (0.04 + Math.random() * 0.16),
-        rx: 75 + Math.random() * 90, ry: 28 + Math.random() * 32,
-        vx: 0.08 + Math.random() * 0.18, sapphGlow: i % 2 === 0
+        x: (W / 10) * i, y: H * (0.05 + Math.random() * 0.22),
+        rx: 80 + Math.random() * 95, ry: 30 + Math.random() * 35,
+        vx: 0.06 + Math.random() * 0.14, dark: i % 2 === 0
       }));
-      trees = Array.from({ length: 11 }, (_, i) => {
-        const x = (W / 10) * i + (Math.random() - 0.5) * 32;
-        const baseW = 14 + Math.random() * 22;
-        const topH = H * (0.18 + Math.random() * 0.24);
-        const segs = buildFractalBranch(x, topH + 35, 34 + Math.random() * 22, -Math.PI / 2 + (Math.random() - 0.5) * 0.25, 3);
-        return { x, baseW, topH, segs, alpha: 0.48 + Math.random() * 0.45 };
-      });
-      wraiths = Array.from({ length: 14 }, (_, i) => spawnWraith(W, H, i, 14));
-      embers = Array.from({ length: 75 }, () => ({
-        x: Math.random() * W, y: H * (0.45 + Math.random() * 0.55),
-        r: 0.8 + Math.random() * 2.1, vx: (Math.random() - 0.3) * 0.8,
-        vy: -0.6 - Math.random() * 1.4, phase: Math.random() * Math.PI * 2,
-        isSapph: Math.random() < 0.42
+      pines = Array.from({ length: 15 }, (_, i) => ({
+        x: (W / 14) * i + (Math.random() - 0.5) * 20,
+        topY: H * (0.14 + Math.random() * 0.28),
+        w: 22 + Math.random() * 26,
+        tiers: 5 + Math.floor(Math.random() * 4),
+        alpha: 0.42 + Math.random() * 0.50
+      }));
+      ravens = Array.from({ length: 16 }, () => spawnRaven(W, H));
+      graves = Array.from({ length: 9 }, (_, i) => ({
+        x: (W / 8) * i + (Math.random() - 0.5) * 18,
+        h: 34 + Math.random() * 36,
+        tilt: (Math.random() - 0.5) * 0.14,
+        celtic: i % 2 === 0
+      }));
+      embers = Array.from({ length: 65 }, () => ({
+        x: Math.random() * W, y: Math.random() * H,
+        r: 0.8 + Math.random() * 1.9, vx: (Math.random() - 0.5) * 0.45,
+        vy: -0.35 - Math.random() * 0.85, phase: Math.random() * Math.PI * 2
       }));
       drops = Array.from({ length: 85 }, () => ({
         x: Math.random() * W, y: Math.random() * H,
@@ -412,147 +404,192 @@
     }
     window.addEventListener('resize', initInfernoScene);
     initInfernoScene();
+
+    function drawWendigoFigure(ctx, x, y, sc, alpha, floatPhase) {
+      const bob = Math.sin(floatPhase) * 6 * sc;
+      const py = y + bob;
+      ctx.save();
+      ctx.fillStyle = 'rgba(3, 0, 1, ' + alpha + ')';
+      ctx.strokeStyle = 'rgba(3, 0, 1, ' + alpha + ')';
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(x - 16 * sc, py - 24 * sc);
+      ctx.quadraticCurveTo(x, py - 46 * sc, x + 16 * sc, py - 24 * sc);
+      ctx.lineTo(x + 21 * sc, py + 28 * sc);
+      ctx.lineTo(x + 9 * sc, py + 72 * sc);
+      ctx.lineTo(x + 3 * sc, py + 44 * sc);
+      ctx.lineTo(x, py + 82 * sc);
+      ctx.lineTo(x - 4 * sc, py + 42 * sc);
+      ctx.lineTo(x - 11 * sc, py + 68 * sc);
+      ctx.lineTo(x - 20 * sc, py + 26 * sc);
+      ctx.closePath();
+      ctx.fill();
+      ctx.lineWidth = 2.4 * sc;
+      for (const side of [-1, 1]) {
+        ctx.beginPath();
+        ctx.moveTo(x + side * 5 * sc, py - 38 * sc);
+        ctx.quadraticCurveTo(x + side * 18 * sc, py - 50 * sc, x + side * 14 * sc, py - 66 * sc);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(x + side * 13 * sc, py - 50 * sc);
+        ctx.lineTo(x + side * 22 * sc, py - 57 * sc);
+        ctx.moveTo(x + side * 15 * sc, py - 58 * sc);
+        ctx.lineTo(x + side * 9 * sc, py - 68 * sc);
+        ctx.stroke();
+      }
+      ctx.shadowColor = '#ff1e38';
+      ctx.shadowBlur = 10 * sc;
+      ctx.fillStyle = '#ff1e38';
+      ctx.beginPath(); ctx.arc(x - 4.5 * sc, py - 29 * sc, 1.8 * sc, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(x + 4.5 * sc, py - 29 * sc, 1.8 * sc, 0, Math.PI * 2); ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.restore();
+    }
+    function drawReaperEasterEgg(ctx, W, H) {
+      const rx = W * 0.80, ry = H - 18;
+      ctx.save();
+      ctx.fillStyle = 'rgba(2, 0, 1, 0.92)';
+      ctx.strokeStyle = 'rgba(2, 0, 1, 0.92)';
+      ctx.beginPath();
+      ctx.moveTo(rx - 22, ry);
+      ctx.lineTo(rx - 14, ry - 68);
+      ctx.quadraticCurveTo(rx, ry - 94, rx + 13, ry - 68);
+      ctx.lineTo(rx + 24, ry);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = 'rgba(220, 38, 38, 0.45)';
+      ctx.beginPath(); ctx.ellipse(rx, ry - 76, 5.5, 7, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.lineWidth = 2.6;
+      ctx.beginPath(); ctx.moveTo(rx + 18, ry + 4); ctx.lineTo(rx + 25, ry - 106); ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(rx + 25, ry - 106);
+      ctx.quadraticCurveTo(rx - 6, ry - 118, rx - 28, ry - 96);
+      ctx.quadraticCurveTo(rx - 4, ry - 108, rx + 25, ry - 100);
+      ctx.fill();
+      ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.moveTo(rx - 11, ry - 62); ctx.lineTo(rx - 34, ry - 66); ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(rx - 28, ry - 72, 6, 3.5, -0.3, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
     function drawInfernoBackground() {
-      bgTick += 0.025;
+      bgTick += 0.024;
       const W = bgCanvas.width, H = bgCanvas.height;
       bgCtx.clearRect(0, 0, W, H);
       const sky = bgCtx.createLinearGradient(0, 0, 0, H);
-      sky.addColorStop(0, '#04050b');
-      sky.addColorStop(0.24, '#0c1226');
-      sky.addColorStop(0.50, '#2a0913');
-      sky.addColorStop(0.78, '#100409');
-      sky.addColorStop(1, '#020104');
+      sky.addColorStop(0, '#070102');
+      sky.addColorStop(0.28, '#260407');
+      sky.addColorStop(0.58, '#4c070d');
+      sky.addColorStop(0.84, '#1b0204');
+      sky.addColorStop(1, '#030001');
       bgCtx.fillStyle = sky;
       bgCtx.fillRect(0, 0, W, H);
-      const firePulse = 0.25 + Math.sin(bgTick * 1.7) * 0.07;
-      const fireGlow = bgCtx.createRadialGradient(W * 0.5, H * 0.56, 20, W * 0.5, H * 0.56, W * 0.85);
-      fireGlow.addColorStop(0, 'rgba(220, 38, 38, ' + firePulse + ')');
-      fireGlow.addColorStop(0.45, 'rgba(30, 58, 138, ' + (firePulse * 0.55) + ')');
-      fireGlow.addColorStop(0.75, 'rgba(127, 29, 29, ' + (firePulse * 0.45) + ')');
-      fireGlow.addColorStop(1, 'rgba(0, 0, 0, 0)');
-      bgCtx.fillStyle = fireGlow;
+      const mistPulse = 0.26 + Math.sin(bgTick * 1.4) * 0.06;
+      const mist = bgCtx.createRadialGradient(W * 0.5, H * 0.52, 16, W * 0.5, H * 0.52, W * 0.88);
+      mist.addColorStop(0, 'rgba(220, 38, 38, ' + mistPulse + ')');
+      mist.addColorStop(0.55, 'rgba(127, 29, 29, ' + (mistPulse * 0.55) + ')');
+      mist.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      bgCtx.fillStyle = mist;
       bgCtx.fillRect(0, 0, W, H);
+      if (activeTabName === 'pulse' || activePortal) {
+        const mx = W * 0.52, my = H * 0.24;
+        const mg = bgCtx.createRadialGradient(mx, my, 4, mx, my, 54);
+        mg.addColorStop(0, 'rgba(255, 30, 56, 0.72)');
+        mg.addColorStop(0.45, 'rgba(185, 28, 28, 0.28)');
+        mg.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        bgCtx.fillStyle = mg;
+        bgCtx.beginPath(); bgCtx.arc(mx, my, 54, 0, Math.PI * 2); bgCtx.fill();
+      } else if (activeTabName === 'codex' || activeTabName === 'cmd') {
+        const cx = W * 0.48, cy = H * 0.14;
+        bgCtx.save();
+        bgCtx.fillStyle = 'rgba(254, 205, 211, 0.45)';
+        bgCtx.beginPath(); bgCtx.arc(cx, cy, 18, 0, Math.PI * 2); bgCtx.fill();
+        bgCtx.fillStyle = '#180305';
+        bgCtx.beginPath(); bgCtx.arc(cx + 5, cy - 4, 16, 0, Math.PI * 2); bgCtx.fill();
+        bgCtx.restore();
+      }
       for (const c of clouds) {
         c.x += c.vx;
         if (c.x - c.rx > W) c.x = -c.rx;
-        const cg = bgCtx.createRadialGradient(c.x, c.y + c.ry * 0.35, 6, c.x, c.y, c.rx);
-        cg.addColorStop(0, c.sapphGlow ? 'rgba(30, 58, 138, 0.38)' : 'rgba(69, 10, 10, 0.36)');
-        cg.addColorStop(0.6, 'rgba(8, 10, 20, 0.40)');
+        const cg = bgCtx.createRadialGradient(c.x, c.y + c.ry * 0.3, 6, c.x, c.y, c.rx);
+        cg.addColorStop(0, c.dark ? 'rgba(15, 2, 4, 0.52)' : 'rgba(90, 12, 18, 0.34)');
         cg.addColorStop(1, 'rgba(0, 0, 0, 0)');
         bgCtx.fillStyle = cg;
         bgCtx.beginPath(); bgCtx.ellipse(c.x, c.y, c.rx, c.ry, 0, 0, Math.PI * 2); bgCtx.fill();
       }
-      for (const t of trees) {
-        bgCtx.fillStyle = 'rgba(3, 3, 7, ' + t.alpha + ')';
-        bgCtx.beginPath();
-        bgCtx.moveTo(t.x - t.baseW * 0.6, H);
-        bgCtx.lineTo(t.x - t.baseW * 0.18, t.topH);
-        bgCtx.lineTo(t.x + t.baseW * 0.18, t.topH);
-        bgCtx.lineTo(t.x + t.baseW * 0.6, H);
-        bgCtx.closePath();
-        bgCtx.fill();
-        bgCtx.strokeStyle = 'rgba(3, 3, 7, ' + t.alpha + ')';
-        bgCtx.lineCap = 'round';
-        for (const s of t.segs) {
-          bgCtx.lineWidth = s.w;
-          bgCtx.beginPath(); bgCtx.moveTo(s.x1, s.y1); bgCtx.lineTo(s.x2, s.y2); bgCtx.stroke();
+      if (activeTabName === 'term' && !activePortal) {
+        drawWendigoFigure(bgCtx, W * 0.50, H * 0.28, 0.85, 0.78, bgTick * 1.1);
+        drawWendigoFigure(bgCtx, W * 0.22, H * 0.64, 0.58, 0.68, bgTick * 0.9 + 1.5);
+        drawWendigoFigure(bgCtx, W * 0.76, H * 0.66, 0.62, 0.72, bgTick * 1.0 + 3.1);
+      }
+      for (const p of pines) {
+        bgCtx.fillStyle = 'rgba(4, 1, 2, ' + p.alpha + ')';
+        bgCtx.fillRect(p.x - 2.5, p.topY + 12, 5, H - p.topY);
+        for (let t = 0; t < p.tiers; t++) {
+          const ty = p.topY + t * ((H - p.topY) / (p.tiers + 1));
+          const tw = p.w * (0.45 + (t / p.tiers) * 0.75);
+          bgCtx.beginPath();
+          bgCtx.moveTo(p.x, ty - 14);
+          bgCtx.lineTo(p.x - tw, ty + 24);
+          bgCtx.lineTo(p.x + tw, ty + 24);
+          bgCtx.closePath();
+          bgCtx.fill();
         }
       }
-      for (let idx = 0; idx < wraiths.length; idx++) {
-        const w = wraiths[idx];
-        w.stateTimer--; w.swayPhase += 0.045;
-        if (w.stateTimer <= 0) {
-          const r = Math.random();
-          if (r < 0.40) {
-            w.state = 'STARE'; w.vx = 0; w.vy = 0; w.pupilTargetX = 0;
-            w.headTilt = (Math.random() - 0.5) * 0.32;
-            w.stateTimer = 75 + Math.floor(Math.random() * 110);
-          } else if (r < 0.84) {
-            w.state = 'STALK'; const dir = Math.random() < 0.5 ? -1 : 1;
-            w.vx = dir * (0.12 + Math.random() * 0.32); w.vy = (Math.random() - 0.5) * 0.12;
-            w.pupilTargetX = dir * 1.6; w.stateTimer = 65 + Math.floor(Math.random() * 115);
-          } else { wraiths[idx] = spawnWraith(W, H, idx, wraiths.length); continue; }
-        }
-        w.x += w.vx; w.y = Math.max(H * 0.36, Math.min(H * 0.94, w.y + w.vy));
-        if (activePortal && w.y < H * 0.72) {
-          if (w.x > W * 0.22 && w.x < W * 0.50) { w.x = W * 0.22; w.vx = -Math.abs(w.vx); }
-          if (w.x >= W * 0.50 && w.x < W * 0.78) { w.x = W * 0.78; w.vx = Math.abs(w.vx); }
-        }
-        if (w.x < -45) w.x = W + 45;
-        if (w.x > W + 45) w.x = -45;
-        w.nextBlink--;
-        if (w.nextBlink <= 0 && w.blinkDir === 0) w.blinkDir = -1;
-        if (w.blinkDir === -1) { w.lidOpen -= 0.20; if (w.lidOpen <= 0.04) { w.lidOpen = 0.04; w.blinkDir = 1; } }
-        else if (w.blinkDir === 1) {
-          w.lidOpen += 0.15;
-          if (w.lidOpen >= 1.0) { w.lidOpen = 1.0; w.blinkDir = 0; w.nextBlink = Math.random() < 0.28 ? 12 : (80 + Math.floor(Math.random() * 180)); }
-        }
-        w.pupilX += (w.pupilTargetX - w.pupilX) * 0.1;
-        const sc = w.scale, bobY = Math.sin(w.swayPhase) * 2.4 * sc;
-        const hunchX = (w.vx >= 0 ? 1 : -1) * 7 * sc;
-        const bodyH = 104 * sc, bodyW = 28 * sc, baseY = w.y + bobY;
-        bgCtx.fillStyle = 'rgba(2, 2, 5, ' + w.alpha + ')';
+      for (let i = 0; i < ravens.length; i++) {
+        const rv = ravens[i];
+        rv.x += rv.vx;
+        rv.y += rv.vy + Math.sin(bgTick + i) * 0.12;
+        rv.wingPhase += rv.wingSpd;
+        if (rv.x < -60 || rv.x > W + 60) { ravens[i] = spawnRaven(W, H); continue; }
+        const flap = Math.sin(rv.wingPhase) * rv.size * 0.65;
+        bgCtx.strokeStyle = 'rgba(3, 0, 1, ' + rv.alpha + ')';
+        bgCtx.lineWidth = 1.9;
         bgCtx.beginPath();
-        bgCtx.moveTo(w.x - bodyW * 1.15, baseY);
-        bgCtx.lineTo(w.x - bodyW * 0.75, baseY - bodyH * 0.35);
-        bgCtx.lineTo(w.x - bodyW * 1.35, baseY - bodyH * 0.22 + Math.sin(w.swayPhase * 1.4) * 4 * sc);
-        bgCtx.lineTo(w.x - bodyW * 0.65, baseY - bodyH * 0.68);
-        bgCtx.quadraticCurveTo(w.x + hunchX * 1.6, baseY - bodyH * 1.12, w.x + bodyW * 0.62 + hunchX, baseY - bodyH * 0.72);
-        bgCtx.lineTo(w.x + bodyW * 1.45 + hunchX, baseY - bodyH * 0.25 - Math.sin(w.swayPhase * 1.4) * 4 * sc);
-        bgCtx.lineTo(w.x + bodyW * 0.78, baseY - bodyH * 0.42);
-        bgCtx.lineTo(w.x + bodyW * 1.1, baseY);
-        bgCtx.lineTo(w.x + bodyW * 0.45, baseY - 8 * sc);
-        bgCtx.lineTo(w.x, baseY + 3 * sc);
-        bgCtx.lineTo(w.x - bodyW * 0.5, baseY - 7 * sc);
-        bgCtx.closePath();
-        bgCtx.fill();
-        if (w.lidOpen > 0.10) {
-          const eyeY = baseY - bodyH * 0.80, eyeCenterX = w.x + hunchX * 0.9, eyeGap = 5.2 * sc;
-          const rx = Math.max(2.2, 3.3 * sc), ry = Math.max(0.5, 1.9 * sc * w.lidOpen);
-          const glowCol = w.eyeMode === 0 ? '#ff173a' : (w.eyeMode === 1 ? '#38bdf8' : '#e2e8f0');
-          bgCtx.shadowColor = w.eyeMode === 0 ? '#ff173a' : '#38bdf8';
-          bgCtx.shadowBlur = 13 * sc;
-          bgCtx.fillStyle = glowCol;
-          for (const side of [-1, 1]) {
-            const ex = eyeCenterX + side * eyeGap;
-            bgCtx.beginPath();
-            bgCtx.ellipse(ex, eyeY + side * w.headTilt * 6 * sc, rx, ry, side * -0.22 + w.headTilt, 0, Math.PI * 2);
-            bgCtx.fill();
-            if (w.lidOpen > 0.65 && sc > 0.6) {
-              bgCtx.fillStyle = '#020104';
-              bgCtx.beginPath(); bgCtx.arc(ex + w.pupilX * sc, eyeY, Math.max(0.8, 1.0 * sc), 0, Math.PI * 2); bgCtx.fill();
-              bgCtx.fillStyle = glowCol;
-            }
+        bgCtx.moveTo(rv.x - rv.size, rv.y - flap);
+        bgCtx.quadraticCurveTo(rv.x - rv.size * 0.4, rv.y - rv.size * 0.35, rv.x, rv.y);
+        bgCtx.quadraticCurveTo(rv.x + rv.size * 0.4, rv.y - rv.size * 0.35, rv.x + rv.size, rv.y - flap);
+        bgCtx.stroke();
+      }
+      if (activeTabName === 'log' && !activePortal) {
+        bgCtx.fillStyle = 'rgba(3, 0, 1, 0.94)';
+        bgCtx.fillRect(0, H - 22, W, 22);
+        for (const g of graves) {
+          bgCtx.save();
+          bgCtx.translate(g.x, H - 18);
+          bgCtx.rotate(g.tilt);
+          bgCtx.fillStyle = 'rgba(3, 0, 1, 0.90)';
+          bgCtx.fillRect(-3.5, -g.h, 7, g.h);
+          bgCtx.fillRect(-g.h * 0.34, -g.h * 0.74, g.h * 0.68, 6);
+          if (g.celtic) {
+            bgCtx.strokeStyle = 'rgba(3, 0, 1, 0.90)';
+            bgCtx.lineWidth = 3;
+            bgCtx.beginPath(); bgCtx.arc(0, -g.h * 0.71, g.h * 0.20, 0, Math.PI * 2); bgCtx.stroke();
           }
-          bgCtx.shadowBlur = 0;
+          bgCtx.restore();
         }
+        drawReaperEasterEgg(bgCtx, W, H);
       }
       for (const em of embers) {
-        em.phase += 0.08;
-        em.x += em.vx + Math.sin(em.phase) * 0.55;
+        em.phase += 0.06;
+        em.x += em.vx + Math.sin(em.phase) * 0.35;
         em.y += em.vy;
-        if (em.y < 0 || em.x < 0 || em.x > W) {
-          em.x = Math.random() * W;
-          em.y = H * (0.75 + Math.random() * 0.25);
-        }
-        const a = 0.40 + Math.sin(em.phase) * 0.35;
-        bgCtx.fillStyle = em.isSapph ? 'rgba(56, 189, 248, ' + a + ')' : 'rgba(255, 23, 58, ' + a + ')';
-        bgCtx.shadowColor = em.isSapph ? '#38bdf8' : '#ff173a'; bgCtx.shadowBlur = 6;
+        if (em.y < 0 || em.x < 0 || em.x > W) { em.x = Math.random() * W; em.y = H * (0.65 + Math.random() * 0.35); }
+        const a = 0.32 + Math.sin(em.phase) * 0.28;
+        bgCtx.fillStyle = 'rgba(239, 68, 68, ' + a + ')';
         bgCtx.beginPath(); bgCtx.arc(em.x, em.y, em.r, 0, Math.PI * 2); bgCtx.fill();
-        bgCtx.shadowBlur = 0;
       }
       for (const d of drops) {
         const grad = bgCtx.createLinearGradient(d.x, d.y, d.x, d.y + d.len);
         grad.addColorStop(0, 'rgba(69, 10, 10, 0)');
-        grad.addColorStop(1, 'rgba(255, 23, 58, ' + (activePortal ? d.alpha * 0.45 : d.alpha) + ')');
-        bgCtx.strokeStyle = grad; bgCtx.lineWidth = 1.25;
+        grad.addColorStop(1, 'rgba(239, 68, 68, ' + (activePortal ? d.alpha * 0.42 : d.alpha) + ')');
+        bgCtx.strokeStyle = grad; bgCtx.lineWidth = 1.2;
         bgCtx.beginPath(); bgCtx.moveTo(d.x, d.y); bgCtx.lineTo(d.x, d.y + d.len); bgCtx.stroke();
         d.y += d.spd;
-        if (d.y > H - 8) { if (Math.random() < 0.3) splashes.push({ x: d.x, y: H - 4, r: 1, a: 0.65 }); d.y = -d.len; d.x = Math.random() * W; }
+        if (d.y > H - 8) { if (Math.random() < 0.3) splashes.push({ x: d.x, y: H - 4, r: 1, a: 0.60 }); d.y = -d.len; d.x = Math.random() * W; }
       }
       for (let i = splashes.length - 1; i >= 0; i--) {
         const s = splashes.at(i);
-        bgCtx.strokeStyle = 'rgba(255, 23, 58, ' + s.a + ')';
+        bgCtx.strokeStyle = 'rgba(239, 68, 68, ' + s.a + ')';
         bgCtx.beginPath(); bgCtx.ellipse(s.x, s.y, s.r * 1.9, s.r * 0.55, 0, 0, Math.PI * 2); bgCtx.stroke();
         s.r += 0.48; s.a -= 0.045;
         if (s.a <= 0) splashes.splice(i, 1);
@@ -566,6 +603,7 @@
     let currentHeatScore = 0;
     function switchTab(name, btn) {
       haptic();
+      activeTabName = name;
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       document.querySelectorAll('.view-pane').forEach(p => p.classList.remove('active'));
       btn.classList.add('active');
@@ -597,7 +635,7 @@
       const innerR = outerR - 18;
       const ticks = 60;
       const activeTicks = Math.round((score / 100) * ticks);
-      ctx.strokeStyle = 'rgba(56, 189, 248, 0.25)';
+      ctx.strokeStyle = 'rgba(239, 68, 68, 0.22)';
       ctx.lineWidth = 1;
       ctx.beginPath(); ctx.arc(cx, cy, outerR + 5, Math.PI, Math.PI * 2); ctx.stroke();
       for (let i = 0; i <= ticks; i++) {
@@ -608,8 +646,8 @@
         const x2 = cx + Math.cos(ang) * outerR, y2 = cy + Math.sin(ang) * outerR;
         if (isHot) {
           const ratio = i / ticks;
-          ctx.strokeStyle = ratio > 0.78 ? '#ff173a' : (ratio > 0.45 ? '#38bdf8' : '#1d4ed8');
-          ctx.shadowColor = ratio > 0.78 ? '#ff173a' : '#38bdf8'; ctx.shadowBlur = 7;
+          ctx.strokeStyle = ratio > 0.78 ? '#ff1e38' : (ratio > 0.45 ? '#dc2626' : '#7f1d1d');
+          ctx.shadowColor = '#ef4444'; ctx.shadowBlur = 6;
         } else {
           ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
           ctx.shadowBlur = 0;
@@ -621,19 +659,19 @@
       const needleAng = Math.PI + (score / 100) * Math.PI;
       const nx = cx + Math.cos(needleAng) * (outerR + 2);
       const ny = cy + Math.sin(needleAng) * (outerR + 2);
-      ctx.strokeStyle = '#bae6fd'; ctx.lineWidth = 2;
-      ctx.shadowColor = '#38bdf8'; ctx.shadowBlur = 12;
+      ctx.strokeStyle = '#fda4af'; ctx.lineWidth = 2;
+      ctx.shadowColor = '#ef4444'; ctx.shadowBlur = 10;
       ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(nx, ny); ctx.stroke();
       ctx.shadowBlur = 0;
       const coreGrad = ctx.createRadialGradient(cx, cy, 4, cx, cy, innerR * 0.72);
-      coreGrad.addColorStop(0, 'rgba(255, 23, 58, 0.32)');
-      coreGrad.addColorStop(0.6, 'rgba(56, 189, 248, 0.14)');
+      coreGrad.addColorStop(0, 'rgba(220, 38, 38, 0.30)');
+      coreGrad.addColorStop(0.6, 'rgba(127, 29, 29, 0.14)');
       coreGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
       ctx.fillStyle = coreGrad;
       ctx.beginPath(); ctx.arc(cx, cy, innerR * 0.72, Math.PI, Math.PI * 2); ctx.fill();
       ctx.fillStyle = '#fff'; ctx.font = '900 22px sans-serif'; ctx.textAlign = 'center';
       ctx.fillText(score + '%', cx, cy - 22);
-      ctx.fillStyle = '#bae6fd'; ctx.font = 'bold 8.5px sans-serif';
+      ctx.fillStyle = '#fda4af'; ctx.font = 'bold 8.5px sans-serif';
       const statusTxt = score >= 85 ? 'КРИТИЧЕСКИЙ НАГРЕВ • ГОТОВНОСТЬ К ПРОБОЮ' : (score >= 55 ? 'НАКОПЛЕНИЕ ЭНЕРГИИ В ТОП-60 OKX' : 'НИЗКОЕ ДАВЛЕНИЕ ЭФИРА');
       ctx.fillText(statusTxt, cx, cy - 7);
     }
@@ -676,7 +714,7 @@
       let minV = Math.min(...vals), maxV = Math.max(...vals);
       if (maxV - minV < 1) { minV -= 5; maxV += 5; }
       const peakY = padT + plotH - ((Math.max(...vals) - minV) / (maxV - minV)) * plotH;
-      ctx.strokeStyle = 'rgba(56, 189, 248, 0.35)'; ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = 'rgba(253, 164, 175, 0.28)'; ctx.setLineDash([4, 4]);
       ctx.beginPath(); ctx.moveTo(padL, peakY); ctx.lineTo(W - padR, peakY); ctx.stroke();
       ctx.setLineDash([]);
       const coords = pts.map((p, idx) => ({
@@ -685,31 +723,31 @@
         ts: p.ts, bal: p.bal
       }));
       const areaGrad = ctx.createLinearGradient(0, padT, 0, H - padB);
-      areaGrad.addColorStop(0, 'rgba(255, 23, 58, 0.36)');
-      areaGrad.addColorStop(0.6, 'rgba(56, 189, 248, 0.12)');
-      areaGrad.addColorStop(1, 'rgba(15, 23, 42, 0.0)');
+      areaGrad.addColorStop(0, 'rgba(220, 38, 38, 0.36)');
+      areaGrad.addColorStop(0.6, 'rgba(127, 29, 29, 0.14)');
+      areaGrad.addColorStop(1, 'rgba(20, 4, 6, 0.0)');
       ctx.fillStyle = areaGrad;
       ctx.beginPath(); ctx.moveTo(coords.at(0).x, H - padB);
       coords.forEach(c => ctx.lineTo(c.x, c.y));
       ctx.lineTo(coords.at(-1).x, H - padB);
       ctx.closePath(); ctx.fill();
-      ctx.strokeStyle = '#ff173a'; ctx.lineWidth = 2.2;
-      ctx.shadowColor = 'rgba(255, 23, 58, 0.75)'; ctx.shadowBlur = 12;
+      ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 2.2;
+      ctx.shadowColor = 'rgba(239, 68, 68, 0.65)'; ctx.shadowBlur = 10;
       ctx.beginPath();
       coords.forEach((c, i) => i === 0 ? ctx.moveTo(c.x, c.y) : ctx.lineTo(c.x, c.y));
       ctx.stroke(); ctx.shadowBlur = 0;
-      ctx.fillStyle = '#94a3b8'; ctx.font = '9px sans-serif';
+      ctx.fillStyle = '#a8a29e'; ctx.font = '9px sans-serif';
       ctx.textAlign = 'left'; ctx.fillText(fmtDate(pts.at(0).ts), padL, H - 6);
       if (pts.length > 2) { ctx.textAlign = 'center'; ctx.fillText(fmtDate(pts.at(Math.floor(pts.length / 2)).ts), W / 2, H - 6); }
       ctx.textAlign = 'right'; ctx.fillText(fmtDate(pts.at(-1).ts), W - padR, H - 6);
       const activeIdx = (hoverIdx >= 0 && hoverIdx < coords.length) ? hoverIdx : coords.length - 1;
       const ac = coords.at(activeIdx);
       if (ac) {
-        ctx.strokeStyle = 'rgba(186, 230, 253, 0.35)'; ctx.setLineDash([3, 3]);
+        ctx.strokeStyle = 'rgba(253, 164, 175, 0.32)'; ctx.setLineDash([3, 3]);
         ctx.beginPath(); ctx.moveTo(ac.x, padT); ctx.lineTo(ac.x, H - padB); ctx.stroke();
         ctx.setLineDash([]);
-        ctx.fillStyle = '#bae6fd'; ctx.beginPath(); ctx.arc(ac.x, ac.y, 4, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = '#ff173a'; ctx.lineWidth = 2; ctx.stroke();
+        ctx.fillStyle = '#ffe4e6'; ctx.beginPath(); ctx.arc(ac.x, ac.y, 4, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 2; ctx.stroke();
         document.getElementById('hud-time').textContent = fmtDate(ac.ts);
         document.getElementById('hud-val').textContent = ac.bal.toFixed(2) + ' $';
       }
@@ -744,16 +782,16 @@
       const minDD = Math.min(-2, ...dds);
       const padL = 8, padR = 8, padT = 10, padB = 14;
       const plotW = W - padL - padR, plotH = H - padT - padB;
-      ctx.strokeStyle = 'rgba(56, 189, 248, 0.22)';
+      ctx.strokeStyle = 'rgba(239, 68, 68, 0.22)';
       ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(W - padR, padT); ctx.stroke();
       const coords = dds.map((v, i) => ({ x: padL + (dds.length === 1 ? plotW / 2 : (i / (dds.length - 1)) * plotW), y: padT + (v / minDD) * plotH }));
-      ctx.fillStyle = 'rgba(255, 23, 58, 0.28)';
+      ctx.fillStyle = 'rgba(220, 38, 38, 0.28)';
       ctx.beginPath(); ctx.moveTo(coords.at(0).x, padT);
       coords.forEach(c => ctx.lineTo(c.x, c.y));
       ctx.lineTo(coords.at(-1).x, padT); ctx.closePath(); ctx.fill();
-      ctx.strokeStyle = '#ff173a'; ctx.lineWidth = 1.6;
+      ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 1.6;
       ctx.beginPath(); coords.forEach((c, i) => i === 0 ? ctx.moveTo(c.x, c.y) : ctx.lineTo(c.x, c.y)); ctx.stroke();
-      ctx.fillStyle = '#94a3b8'; ctx.font = '8.5px sans-serif'; ctx.textAlign = 'right';
+      ctx.fillStyle = '#a8a29e'; ctx.font = '8.5px sans-serif'; ctx.textAlign = 'right';
       ctx.fillText('Макс. глубина: ' + minDD.toFixed(2) + '%', W - padR, H - 3);
     }
     let etherTick = 0, etherLoopRunning = false;
@@ -782,17 +820,17 @@
       const kzCenterX = (kzX + W - padR) / 2, kzCenterY = (padT + kzY) / 2;
       for (let w = 1; w <= 5; w++) {
         const rad = w * (fullMode ? 48 : 24) + ((etherTick * 18) % (fullMode ? 48 : 24));
-        ctx.strokeStyle = w % 2 === 0 ? 'rgba(56, 189, 248, ' + Math.max(0.03, 0.18 - w * 0.03) + ')' : 'rgba(255, 23, 58, ' + Math.max(0.03, 0.22 - w * 0.035) + ')';
+        ctx.strokeStyle = 'rgba(239, 68, 68, ' + Math.max(0.03, 0.22 - w * 0.035) + ')';
         ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(kzCenterX, kzCenterY, rad, 0, Math.PI * 2); ctx.stroke();
       }
       const kzGrad = ctx.createLinearGradient(kzX, padT, W - padR, kzY);
-      kzGrad.addColorStop(0, 'rgba(255, 23, 58, 0.22)'); kzGrad.addColorStop(1, 'rgba(56, 189, 248, 0.28)');
+      kzGrad.addColorStop(0, 'rgba(185, 28, 28, 0.24)'); kzGrad.addColorStop(1, 'rgba(255, 30, 56, 0.36)');
       ctx.fillStyle = kzGrad; ctx.fillRect(kzX, padT, W - padR - kzX, kzY - padT);
-      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 1.4; ctx.strokeRect(kzX, padT, W - padR - kzX, kzY - padT);
+      ctx.strokeStyle = '#ff1e38'; ctx.lineWidth = 1.4; ctx.strokeRect(kzX, padT, W - padR - kzX, kzY - padT);
       if (fullMode) {
-        ctx.fillStyle = '#bae6fd'; ctx.font = 'bold 9px sans-serif'; ctx.textAlign = 'right';
+        ctx.fillStyle = '#fda4af'; ctx.font = 'bold 9px sans-serif'; ctx.textAlign = 'right';
         ctx.fillText('KILL ZONE (ВХОД)', W - padR - 6, padT + 13);
-        ctx.fillStyle = '#94a3b8'; ctx.textAlign = 'left';
+        ctx.fillStyle = '#a8a29e'; ctx.textAlign = 'left';
         ctx.fillText('0σ', 10, H - padB); ctx.fillText('+2.75σ', 4, kzY + 3);
         ctx.fillText('ОБЪЁМ ×0.2', padL, H - 10);
         ctx.textAlign = 'right'; ctx.fillText('ОБЪЁМ ×2.5', W - padR, H - 10);
@@ -804,19 +842,19 @@
         const x = padL + (vx / 2.5) * plotW, y = padT + plotH - (z / 3.2) * plotH;
         const isSel = fullMode && selectedCoin === it.coin, rad = fullMode ? (isSel ? 7.5 : 5) : (idx === 0 ? 4.5 : 3);
         if (fullMode) portalNodes.push({ x, y, r: rad + 14, item: it });
-        ctx.strokeStyle = isSel ? 'rgba(186, 230, 253, 0.65)' : 'rgba(56, 189, 248, 0.16)';
+        ctx.strokeStyle = isSel ? 'rgba(253, 164, 175, 0.65)' : 'rgba(239, 68, 68, 0.18)';
         ctx.setLineDash([3, 3]); ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(kzCenterX, kzCenterY); ctx.stroke(); ctx.setLineDash([]);
         if (isSel) {
           const a0 = etherTick * 2.5;
-          ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 1.6;
+          ctx.strokeStyle = '#ff1e38'; ctx.lineWidth = 1.6;
           ctx.beginPath(); ctx.arc(x, y, rad + 9, a0, a0 + Math.PI * 0.7); ctx.stroke();
           ctx.beginPath(); ctx.arc(x, y, rad + 9, a0 + Math.PI, a0 + Math.PI * 1.7); ctx.stroke();
         }
-        ctx.fillStyle = isSel ? '#bae6fd' : (idx === 0 ? '#ff173a' : '#fda4af');
-        ctx.shadowColor = isSel ? '#38bdf8' : '#ff173a'; ctx.shadowBlur = isSel || idx === 0 ? 14 : 4;
+        ctx.fillStyle = isSel ? '#ffe4e6' : (idx === 0 ? '#ff1e38' : '#fda4af');
+        ctx.shadowColor = '#ff1e38'; ctx.shadowBlur = isSel || idx === 0 ? 14 : 4;
         ctx.beginPath(); ctx.arc(x, y, rad, 0, Math.PI * 2); ctx.fill(); ctx.shadowBlur = 0;
         if (fullMode || idx === 0) {
-          ctx.fillStyle = isSel ? '#bae6fd' : '#f1f5f9';
+          ctx.fillStyle = isSel ? '#ffe4e6' : '#f5f5f4';
           ctx.font = fullMode ? 'bold 10px sans-serif' : 'bold 8.5px sans-serif'; ctx.textAlign = 'left';
           ctx.fillText(it.coin + ' (' + z.toFixed(1) + 'σ)', x + rad + 6, y + 3);
         }
@@ -829,7 +867,7 @@
       const axes = ['ИМПУЛЬС σ', 'ОБЪЁМ', 'УСКОРЕНИЕ', 'СИЛА ЯДРА', 'ЛИКВИДНОСТЬ'], n = axes.length;
       if (fullMode) {
         const ringR = maxR + 28;
-        ctx.strokeStyle = 'rgba(56, 189, 248, 0.28)'; ctx.lineWidth = 1;
+        ctx.strokeStyle = 'rgba(239, 68, 68, 0.28)'; ctx.lineWidth = 1;
         for (let deg = 0; deg < 360; deg += 15) {
           const a = (deg * Math.PI) / 180 + etherTick * 0.15, rIn = deg % 45 === 0 ? ringR - 5 : ringR - 2;
           ctx.beginPath(); ctx.moveTo(cx + Math.cos(a) * rIn, cy + Math.sin(a) * rIn); ctx.lineTo(cx + Math.cos(a) * ringR, cy + Math.sin(a) * ringR); ctx.stroke();
@@ -837,7 +875,7 @@
       }
       for (let lvl = 1; lvl <= 4; lvl++) {
         const r = (maxR / 4) * lvl;
-        ctx.strokeStyle = lvl === 4 ? 'rgba(56, 189, 248, 0.42)' : 'rgba(255, 255, 255, 0.08)';
+        ctx.strokeStyle = lvl === 4 ? 'rgba(239, 68, 68, 0.42)' : 'rgba(255, 255, 255, 0.08)';
         ctx.beginPath();
         for (let i = 0; i <= n; i++) {
           const a = -Math.PI / 2 + (Math.PI * 2 / n) * (i % n);
@@ -857,12 +895,12 @@
         ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)'; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(a) * maxR, cy + Math.sin(a) * maxR); ctx.stroke();
         if (fullMode) {
           const lx = cx + Math.cos(a) * (maxR + 18), ly = cy + Math.sin(a) * (maxR + 14);
-          ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 8.5px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(axes.at(i), lx, ly);
-          ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 8px sans-serif'; ctx.fillText(labelsVal.at(i), lx, ly + 10);
+          ctx.fillStyle = '#e7e5e4'; ctx.font = 'bold 8.5px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(axes.at(i), lx, ly);
+          ctx.fillStyle = '#fda4af'; ctx.font = 'bold 8px sans-serif'; ctx.fillText(labelsVal.at(i), lx, ly + 10);
         }
       }
       const bench = [0.85, 0.85, 0.80, 0.75, 0.85];
-      ctx.strokeStyle = 'rgba(56, 189, 248, 0.55)'; ctx.setLineDash([3, 3]); ctx.beginPath();
+      ctx.strokeStyle = 'rgba(253, 164, 175, 0.50)'; ctx.setLineDash([3, 3]); ctx.beginPath();
       bench.forEach((sc, i) => {
         const a = -Math.PI / 2 + (Math.PI * 2 / n) * i;
         const px = cx + Math.cos(a) * (maxR * sc), py = cy + Math.sin(a) * (maxR * sc);
@@ -870,8 +908,8 @@
       });
       ctx.closePath(); ctx.stroke(); ctx.setLineDash([]);
       const polyGrad = ctx.createRadialGradient(cx, cy, 4, cx, cy, maxR);
-      polyGrad.addColorStop(0, 'rgba(255, 23, 58, 0.45)'); polyGrad.addColorStop(1, 'rgba(56, 189, 248, 0.18)');
-      ctx.fillStyle = polyGrad; ctx.strokeStyle = '#ff173a'; ctx.lineWidth = 2.2; ctx.beginPath();
+      polyGrad.addColorStop(0, 'rgba(255, 30, 56, 0.46)'); polyGrad.addColorStop(1, 'rgba(127, 29, 29, 0.22)');
+      ctx.fillStyle = polyGrad; ctx.strokeStyle = '#ff1e38'; ctx.lineWidth = 2.2; ctx.beginPath();
       scores.forEach((sc, i) => {
         const a = -Math.PI / 2 + (Math.PI * 2 / n) * i;
         const px = cx + Math.cos(a) * (maxR * sc), py = cy + Math.sin(a) * (maxR * sc);
@@ -881,10 +919,10 @@
       scores.forEach((sc, i) => {
         const a = -Math.PI / 2 + (Math.PI * 2 / n) * i;
         const px = cx + Math.cos(a) * (maxR * sc), py = cy + Math.sin(a) * (maxR * sc);
-        ctx.fillStyle = '#bae6fd'; ctx.beginPath(); ctx.arc(px, py, fullMode ? 3.2 : 2.2, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#ffe4e6'; ctx.beginPath(); ctx.arc(px, py, fullMode ? 3.2 : 2.2, 0, Math.PI * 2); ctx.fill();
       });
       if (!fullMode) {
-        ctx.fillStyle = '#bae6fd'; ctx.font = 'bold 9px sans-serif'; ctx.textAlign = 'left';
+        ctx.fillStyle = '#fda4af'; ctx.font = 'bold 9px sans-serif'; ctx.textAlign = 'left';
         ctx.fillText('ЦЕЛЬ: ' + target.coin + ' (' + zVal.toFixed(2) + 'σ)', 10, 16);
       }
     }
@@ -895,24 +933,24 @@
       const dispTxt = document.getElementById('m-disp').textContent || '0.84% / 0.90%';
       const parts = dispTxt.split('/'), curD = parseFloat(parts.at(0)) || 0.84, flrD = parseFloat(parts.at(1)) || 0.90;
       const ratio = Math.min(1.4, curD / Math.max(0.1, flrD)), isBoiling = ratio >= 1.0, threshY = splitY * 0.34;
-      ctx.strokeStyle = 'rgba(56, 189, 248, 0.72)'; ctx.setLineDash([4, 3]);
+      ctx.strokeStyle = 'rgba(253, 164, 175, 0.55)'; ctx.setLineDash([4, 3]);
       ctx.beginPath(); ctx.moveTo(12, threshY); ctx.lineTo(W - 12, threshY); ctx.stroke(); ctx.setLineDash([]);
       if (fullMode) {
-        ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 9px sans-serif'; ctx.textAlign = 'left';
+        ctx.fillStyle = '#fda4af'; ctx.font = 'bold 9px sans-serif'; ctx.textAlign = 'left';
         ctx.fillText('ПОРОГ КИПЕНИЯ: ' + flrD.toFixed(2) + '%', 14, threshY - 6);
-        ctx.fillStyle = isBoiling ? '#10b981' : '#fda4af'; ctx.textAlign = 'right';
+        ctx.fillStyle = isBoiling ? '#10b981' : '#ef4444'; ctx.textAlign = 'right';
         ctx.fillText('СЕЙЧАС: ' + curD.toFixed(2) + '% (' + (isBoiling ? 'КИПЕНИЕ ✅' : 'ШТИЛЬ 🔒') + ')', W - 14, threshY - 6);
       }
       const waveBaseY = splitY * (0.84 - ratio * 0.48);
       const wGrad = ctx.createLinearGradient(0, waveBaseY - 15, 0, splitY - 6);
-      wGrad.addColorStop(0, isBoiling ? 'rgba(16, 185, 129, 0.34)' : 'rgba(255, 23, 58, 0.34)'); wGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      wGrad.addColorStop(0, isBoiling ? 'rgba(16, 185, 129, 0.34)' : 'rgba(220, 38, 38, 0.36)'); wGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
       ctx.beginPath(); ctx.moveTo(12, splitY - 6);
       for (let x = 12; x <= W - 12; x += 4) {
         const y = waveBaseY + Math.sin(x * 0.032 + etherTick * 1.7) * (fullMode ? 11 : 6) * Math.cos(x * 0.01 - etherTick * 0.5);
         ctx.lineTo(x, y);
       }
       ctx.lineTo(W - 12, splitY - 6); ctx.closePath(); ctx.fillStyle = wGrad; ctx.fill();
-      ctx.strokeStyle = isBoiling ? '#10b981' : '#ff173a'; ctx.lineWidth = 2.2; ctx.beginPath();
+      ctx.strokeStyle = isBoiling ? '#10b981' : '#ff1e38'; ctx.lineWidth = 2.2; ctx.beginPath();
       for (let x = 12; x <= W - 12; x += 4) {
         const y = waveBaseY + Math.sin(x * 0.032 + etherTick * 1.7) * (fullMode ? 11 : 6) * Math.cos(x * 0.01 - etherTick * 0.5);
         x === 12 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
@@ -920,27 +958,27 @@
       ctx.stroke();
       if (fullMode) {
         const barTop = H * 0.68, barH = 30, padX = 14, barW = W - padX * 2;
-        ctx.fillStyle = '#bae6fd'; ctx.font = 'bold 9.5px sans-serif'; ctx.textAlign = 'left';
+        ctx.fillStyle = '#ffe4e6'; ctx.font = 'bold 9.5px sans-serif'; ctx.textAlign = 'left';
         ctx.fillText('КАРТА КВАНТОВЫХ ОКОН СУТОК (МСК)', padX, barTop - 16);
         const clearSet = new Set(Array.of(10, 11, 18, 19));
         for (let h = 0; h < 24; h++) {
           const x0 = padX + (h / 24) * barW, w0 = barW / 24 - 1.5;
-          if (h < 6) ctx.fillStyle = 'rgba(30, 58, 138, 0.55)';
-          else if (clearSet.has(h)) ctx.fillStyle = 'rgba(56, 189, 248, 0.72)';
-          else ctx.fillStyle = 'rgba(255, 255, 255, 0.12)';
+          if (h < 6) ctx.fillStyle = 'rgba(69, 10, 10, 0.55)';
+          else if (clearSet.has(h)) ctx.fillStyle = 'rgba(220, 38, 38, 0.78)';
+          else ctx.fillStyle = 'rgba(255, 255, 255, 0.10)';
           ctx.fillRect(x0, barTop, w0, barH);
         }
         const nowMsk = new Date(Date.now() + 3 * 3600 * 1000);
         const hh = nowMsk.getUTCHours(), mm = nowMsk.getUTCMinutes();
         const curFrac = (hh + mm / 60) / 24, curX = padX + curFrac * barW;
-        ctx.strokeStyle = '#ff173a'; ctx.lineWidth = 2.2; ctx.shadowColor = '#ff173a'; ctx.shadowBlur = 10;
+        ctx.strokeStyle = '#ffe4e6'; ctx.lineWidth = 2.2; ctx.shadowColor = '#ff1e38'; ctx.shadowBlur = 10;
         ctx.beginPath(); ctx.moveTo(curX, barTop - 6); ctx.lineTo(curX, barTop + barH + 6); ctx.stroke(); ctx.shadowBlur = 0;
         const hStr = String(hh).padStart(2, '0') + ':' + String(mm).padStart(2, '0');
-        ctx.fillStyle = '#bae6fd'; ctx.font = 'bold 9px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillStyle = '#ffe4e6'; ctx.font = 'bold 9px sans-serif'; ctx.textAlign = 'center';
         ctx.fillText('▼ ' + hStr + ' МСК', Math.min(W - 42, Math.max(42, curX)), barTop - 8);
-        ctx.fillStyle = '#94a3b8'; ctx.font = '8.5px sans-serif'; ctx.textAlign = 'left';
-        ctx.fillText('🟦 00–06 СОН', padX, barTop + barH + 15);
-        ctx.textAlign = 'center'; ctx.fillText('💎 10–11 / 18–19 КЛИРИНГ 1.35×', W / 2, barTop + barH + 15);
+        ctx.fillStyle = '#a8a29e'; ctx.font = '8.5px sans-serif'; ctx.textAlign = 'left';
+        ctx.fillText('🌑 00–06 СОН', padX, barTop + barH + 15);
+        ctx.textAlign = 'center'; ctx.fillText('🩸 10–11 / 18–19 КЛИРИНГ 1.35×', W / 2, barTop + barH + 15);
         ctx.textAlign = 'right'; ctx.fillText('⬜ СЕССИЯ', W - padX, barTop + barH + 15);
       }
     }
@@ -954,7 +992,7 @@
         const p = prepCanvas('sp-' + i);
         if (!p) continue;
         const { ctx, W, H } = p, amp = amps.at(i);
-        ctx.strokeStyle = i % 2 === 0 ? '#ff173a' : '#38bdf8'; ctx.lineWidth = 1.4; ctx.beginPath();
+        ctx.strokeStyle = i % 2 === 0 ? '#ff1e38' : '#fda4af'; ctx.lineWidth = 1.4; ctx.beginPath();
         for (let x = 0; x <= W; x += 3) {
           const y = H / 2 + Math.sin(x * 0.14 + etherTick * 2.4 + i * 1.3) * amp * Math.cos(x * 0.04 - etherTick);
           x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
@@ -1047,7 +1085,7 @@
       const st = document.getElementById('auth-status');
       if (st) {
         st.textContent = tok ? 'КЛЮЧ АКТИВЕН 🔓' : 'ЗАБЛОКИРОВАН 🔒';
-        st.style.color = tok ? '#10b981' : '#ff173a';
+        st.style.color = tok ? '#10b981' : '#ef4444';
       }
       const inp = document.getElementById('gh-pat-input');
       if (inp && tok) inp.value = '••••••••••••••••••••';
@@ -1081,8 +1119,8 @@
       bars.forEach((b, i) => {
         const x = padX + i * colW + 8, bw = colW - 16, maxH = H - 34, bh = Math.max(4, maxH * b.val);
         ctx.fillStyle = 'rgba(255,255,255,0.06)'; ctx.fillRect(x, 12, bw, maxH);
-        ctx.fillStyle = b.val >= 0.85 ? '#ff173a' : '#38bdf8'; ctx.fillRect(x, 12 + (maxH - bh), bw, bh);
-        ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 8px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillStyle = b.val >= 0.85 ? '#ff1e38' : '#b91c1c'; ctx.fillRect(x, 12 + (maxH - bh), bw, bh);
+        ctx.fillStyle = '#e7e5e4'; ctx.font = 'bold 8px sans-serif'; ctx.textAlign = 'center';
         ctx.fillText(b.lbl, x + bw / 2, H - 8);
       });
       const isHalted = document.getElementById('st-halt').textContent.includes('ЗАМОРОЖЕНО');
@@ -1173,7 +1211,7 @@
           const tm = cols.at(0), coin = cols.at(1), z = cols.at(2), beta = cols.at(4), hedged = cols.at(5), status = cols.at(6), pnl = cols.at(7), note = cols.at(8);
           const pNum = Number(pnl || 0);
           const pnlStr = pNum !== 0 ? (pNum > 0 ? '+' : '') + pNum.toFixed(2) + ' $' : 'ВХОД';
-          return '<div class="list-row"><div><div class="coin-tag">' + status + ' • ' + coin + ' <span style="font-size:9px;color:#38bdf8;">' + z + 'σ</span></div><div class="meta-sub">' + tm + ' МСК • β ' + beta + ' • Хедж: ' + hedged + ' • ' + (note || '') + '</div></div><div class="' + (pNum >= 0 ? 'pos-up' : 'pos-dn') + '" style="font-weight:900;font-size:13px;">' + pnlStr + '</div></div>';
+          return '<div class="list-row"><div><div class="coin-tag">' + status + ' • ' + coin + ' <span style="font-size:9px;color:#fda4af;">' + z + 'σ</span></div><div class="meta-sub">' + tm + ' МСК • β ' + beta + ' • Хедж: ' + hedged + ' • ' + (note || '') + '</div></div><div class="' + (pNum >= 0 ? 'pos-up' : 'pos-dn') + '" style="font-weight:900;font-size:13px;">' + pnlStr + '</div></div>';
         }).join('');
       } catch (e) {}
     }
@@ -1238,7 +1276,7 @@
         document.getElementById('cx-hedge').textContent = anyHedge ? 'ХЕДЖ ВКЛЮЧЁН' : 'В РЕЗЕРВЕ';
         document.getElementById('cx-hh').textContent = hh ? '1.0X МОЩНОСТЬ' : '0.5X РАЗВЕДКА';
         document.getElementById('top-ticker').textContent =
-          'BLOOD RAIN v5.0 BLOOD SAPPHIRE • КАПИТАЛ: ' + bal.toFixed(2) + ' $ • HWM: ' + pk.toFixed(2) + ' $ • ДИСПЕРСИЯ: ' + disp.toFixed(2) + '% / ' + flr.toFixed(2) + '% • ' + (d.btc_regime || 'BTC КОНТРОЛЬ') + ' • ОБНОВЛЕНО: ' + (d.last_update || 'СЕЙЧАС') + ' • ';
+          'BLOOD RAIN v5.0 CRIMSON ECLIPSE • КАПИТАЛ: ' + bal.toFixed(2) + ' $ • HWM: ' + pk.toFixed(2) + ' $ • ДИСПЕРСИЯ: ' + disp.toFixed(2) + '% / ' + flr.toFixed(2) + '% • ' + (d.btc_regime || 'BTC КОНТРОЛЬ') + ' • ОБНОВЛЕНО: ' + (d.last_update || 'СЕЙЧАС') + ' • ';
         const posBox = document.getElementById('pos-list');
         if (!posKeys.length) {
           const waitMsg = isHalted ? '⏸ Охота заморожена с Командного мостика' : (isNight ? '🌑 Ночной сон (00:00–06:00 МСК) — орбиты на замке' : 'Орбиты свободны — ожидание квантового пробоя +2.75σ');
@@ -1251,7 +1289,7 @@
             const c = sym.split('/').shift();
             const up = Number(p.unr_pnl || 0);
             const hTag = p.hedged ? '☢️ Beta-Hedge' : '⭕ Свободен';
-            return '<div class="list-row"><div><div class="coin-tag">🌹 ' + c + ' <span style="font-size:10px;color:#38bdf8;">' + (p.conf || 80) + '%</span></div><div class="meta-sub">Ставка ' + Number(p.size_usdt || 0).toFixed(0) + '$ • β ' + Number(p.beta || 1).toFixed(2) + ' • ' + hTag + '</div></div><div class="' + (up >= 0 ? 'pos-up' : 'pos-dn') + '" style="font-weight:900;font-size:14px;">' + (up >= 0 ? '+' : '') + up.toFixed(2) + ' $</div></div>';
+            return '<div class="list-row"><div><div class="coin-tag">🌹 ' + c + ' <span style="font-size:10px;color:#fda4af;">' + (p.conf || 80) + '%</span></div><div class="meta-sub">Ставка ' + Number(p.size_usdt || 0).toFixed(0) + '$ • β ' + Number(p.beta || 1).toFixed(2) + ' • ' + hTag + '</div></div><div class="' + (up >= 0 ? 'pos-up' : 'pos-dn') + '" style="font-weight:900;font-size:14px;">' + (up >= 0 ? '+' : '') + up.toFixed(2) + ' $</div></div>';
           }).join('');
         }
         currentRadar = Array.isArray(d.radar_top) ? d.radar_top : new Array();
@@ -1262,7 +1300,7 @@
           rBox.innerHTML = currentRadar.map(item => {
             const z = Number(item.z || 0);
             const pctFill = Math.min(100, Math.max(5, (Math.max(0, z) / 2.75) * 100));
-            const col = z >= 2.75 ? '#38bdf8' : '#f1f5f9';
+            const col = z >= 2.75 ? '#ff1e38' : '#f5f5f4';
             return '<div class="list-row"><div><div class="coin-tag">' + (z > 0 ? '🌹' : '🩸') + ' ' + item.coin + '</div><div class="meta-sub">Объём ×' + Number(item.vol_x || 0).toFixed(2) + ' • Сила ' + (item.conf || 0) + '%</div></div><div style="text-align:right;"><div style="font-size:12px;font-weight:800;color:' + col + ';">' + (z >= 0 ? '+' : '') + z.toFixed(2) + 'σ</div><div class="gauge-track"><div class="gauge-fill" style="width:' + pctFill + '%"></div></div></div></div>';
           }).join('');
         }
