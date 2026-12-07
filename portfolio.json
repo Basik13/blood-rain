@@ -55,44 +55,48 @@
     {
       "ts": 1796622764,
       "bal": 1000.0
+    },
+    {
+      "ts": 1796631754,
+      "bal": 1000.0
     }
   ],
-  "dispersion_pct": 1.33,
+  "dispersion_pct": 1.11,
   "disp_floor_pct": 0.9,
   "btc_regime": "🐂 БЫЧИЙ (ОХОТА)",
   "radar_top": [
     {
-      "coin": "AEON",
-      "z": 2.09,
-      "vol_x": 1.24,
-      "conf": 41
+      "coin": "PEPE",
+      "z": 0.98,
+      "vol_x": 0.54,
+      "conf": 0
     },
     {
-      "coin": "STRK",
-      "z": 1.38,
-      "vol_x": 0.94,
-      "conf": 11
+      "coin": "AZTEC",
+      "z": 0.94,
+      "vol_x": 5.46,
+      "conf": 59
+    },
+    {
+      "coin": "NOT",
+      "z": 0.46,
+      "vol_x": 0.23,
+      "conf": 0
     },
     {
       "coin": "BIGTIME",
-      "z": 0.6,
-      "vol_x": 0.57,
+      "z": 0.45,
+      "vol_x": 0.27,
       "conf": 0
     },
     {
-      "coin": "LINEA",
-      "z": 0.57,
-      "vol_x": 2.34,
-      "conf": 0
-    },
-    {
-      "coin": "MUBARAK",
-      "z": 0.52,
-      "vol_x": 2.05,
+      "coin": "XRP",
+      "z": 0.42,
+      "vol_x": 0.22,
       "conf": 0
     }
   ],
-  "last_update": "07.12.2026 08:52 МСК",
+  "last_update": "07.12.2026 11:22 МСК",
   "halted": false,
   "risk_override": null,
   "day_date": "2026-12-07",
