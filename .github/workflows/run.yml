@@ -1,15 +1,20 @@
-name: Blood Rain Quant Engine
+name: Blood Rain Quantum Apex
 
 on:
   schedule:
     - cron: '42 * * * *'
   workflow_dispatch:
+    inputs:
+      cmd:
+        description: 'Command from Mini App'
+        required: false
+        default: 'SCAN'
 
 permissions:
   contents: write
 
 jobs:
-  run-bot:
+  hunt:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -27,12 +32,14 @@ jobs:
         env:
           TG_TOKEN: ${{ secrets.TG_TOKEN }}
           TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+          WEBAPP_URL: ${{ secrets.WEBAPP_URL }}
+          CMD_ACTION: ${{ github.event.inputs.cmd || 'SCAN' }}
         run: python bot.py
 
-      - name: Save portfolio and journal
+      - name: Commit & Push State
         run: |
-          git config user.name "Blood Rain Bot"
-          git config user.email "bot@bloodrain.ai"
-          git add -A
-          git commit -m "Blood Rain cycle update" || exit 0
+          git config --local user.email "quantum-bot@bloodrain.ai"
+          git config --local user.name "Blood Rain Core"
+          git add portfolio.json journal.csv
+          git commit -m "chore: command [${{ github.event.inputs.cmd || 'SCAN' }}] $(date -u +'%Y-%m-%d %H:%M UTC')" || exit 0
           git push
