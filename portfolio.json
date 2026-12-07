@@ -31,13 +31,17 @@
     {
       "ts": 1796608348,
       "bal": 1000.0
+    },
+    {
+      "ts": 1796608850,
+      "bal": 1000.0
     }
   ],
   "dispersion_pct": 0.0,
   "disp_floor_pct": 0.9,
   "btc_regime": "🧊 МЕДВЕЖИЙ / ФЛЭТ (ОЖИДАНИЕ)",
   "radar_top": [],
-  "last_update": "07.12.2026 04:52 МСК",
+  "last_update": "07.12.2026 05:00 МСК",
   "halted": false,
   "risk_override": null
 }
