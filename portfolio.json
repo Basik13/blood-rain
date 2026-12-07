@@ -91,44 +91,48 @@
     {
       "ts": 1796679552,
       "bal": 1000.0
+    },
+    {
+      "ts": 1796683317,
+      "bal": 1000.0
     }
   ],
-  "dispersion_pct": 0.98,
+  "dispersion_pct": 1.71,
   "disp_floor_pct": 0.9,
   "btc_regime": "🐂 БЫЧИЙ (ОХОТА)",
   "radar_top": [
     {
-      "coin": "H",
-      "z": 2.74,
-      "vol_x": 1.61,
-      "conf": 64
-    },
-    {
-      "coin": "BABY",
-      "z": 1.63,
-      "vol_x": 0.14,
-      "conf": 13
-    },
-    {
-      "coin": "OFC",
-      "z": 1.11,
-      "vol_x": 0.18,
-      "conf": 0
+      "coin": "RLS",
+      "z": 1.28,
+      "vol_x": 8.46,
+      "conf": 99
     },
     {
       "coin": "BILL",
-      "z": 0.82,
-      "vol_x": 0.58,
+      "z": 1.14,
+      "vol_x": 0.61,
       "conf": 0
     },
     {
-      "coin": "DOOD",
-      "z": 0.73,
-      "vol_x": 0.26,
+      "coin": "H",
+      "z": 1.03,
+      "vol_x": 1.0,
+      "conf": 0
+    },
+    {
+      "coin": "BIGTIME",
+      "z": 0.83,
+      "vol_x": 0.31,
+      "conf": 0
+    },
+    {
+      "coin": "STRK",
+      "z": 0.66,
+      "vol_x": 0.41,
       "conf": 0
     }
   ],
-  "last_update": "08.12.2026 00:39 МСК",
+  "last_update": "08.12.2026 01:41 МСК",
   "halted": false,
   "risk_override": null,
   "day_date": "2026-12-08",
