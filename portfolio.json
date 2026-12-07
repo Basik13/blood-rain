@@ -79,44 +79,48 @@
     {
       "ts": 1796637423,
       "bal": 1000.0
+    },
+    {
+      "ts": 1796652312,
+      "bal": 1000.0
     }
   ],
-  "dispersion_pct": 1.27,
+  "dispersion_pct": 0.45,
   "disp_floor_pct": 0.9,
   "btc_regime": "🐂 БЫЧИЙ (ОХОТА)",
   "radar_top": [
     {
-      "coin": "H",
-      "z": 2.9,
-      "vol_x": 1.51,
-      "conf": 71
+      "coin": "MON",
+      "z": 1.07,
+      "vol_x": 0.57,
+      "conf": 0
     },
     {
-      "coin": "XRP",
-      "z": 1.79,
-      "vol_x": 1.32,
-      "conf": 22
+      "coin": "ROBO",
+      "z": 0.81,
+      "vol_x": 0.13,
+      "conf": 0
     },
     {
-      "coin": "ADA",
-      "z": 1.43,
-      "vol_x": 0.86,
-      "conf": 16
+      "coin": "XPL",
+      "z": 0.6,
+      "vol_x": 0.15,
+      "conf": 0
     },
     {
-      "coin": "LINEA",
-      "z": 1.27,
-      "vol_x": 1.76,
-      "conf": 27
+      "coin": "IOST",
+      "z": 0.56,
+      "vol_x": 0.11,
+      "conf": 0
     },
     {
-      "coin": "WLFI",
-      "z": 1.26,
-      "vol_x": 1.72,
-      "conf": 18
+      "coin": "ZETA",
+      "z": 0.56,
+      "vol_x": 0.28,
+      "conf": 0
     }
   ],
-  "last_update": "07.12.2026 12:57 МСК",
+  "last_update": "07.12.2026 17:05 МСК",
   "halted": false,
   "risk_override": null,
   "day_date": "2026-12-07",
