@@ -4,7 +4,23 @@
   "wins": 0,
   "losses": 0,
   "hot_hand": true,
-  "positions": {},
+  "positions": {
+    "H/USDT:USDT": {
+      "entry": 0.004381,
+      "last_price": 0.004381,
+      "peak_price": 0.004381,
+      "size_usdt": 873.48,
+      "beta": 0.6,
+      "z": 2.9,
+      "conf": 71,
+      "stop_pct": -0.0391,
+      "trail_step": 0.024,
+      "partial_done": false,
+      "hedged": false,
+      "unr_pnl": 0.0,
+      "open_ts": 1796637423
+    }
+  },
   "cooldowns": {},
   "pnl_history": [],
   "equity_curve": [
@@ -59,44 +75,48 @@
     {
       "ts": 1796631754,
       "bal": 1000.0
+    },
+    {
+      "ts": 1796637423,
+      "bal": 1000.0
     }
   ],
-  "dispersion_pct": 1.11,
+  "dispersion_pct": 1.27,
   "disp_floor_pct": 0.9,
   "btc_regime": "🐂 БЫЧИЙ (ОХОТА)",
   "radar_top": [
     {
-      "coin": "PEPE",
-      "z": 0.98,
-      "vol_x": 0.54,
-      "conf": 0
-    },
-    {
-      "coin": "AZTEC",
-      "z": 0.94,
-      "vol_x": 5.46,
-      "conf": 59
-    },
-    {
-      "coin": "NOT",
-      "z": 0.46,
-      "vol_x": 0.23,
-      "conf": 0
-    },
-    {
-      "coin": "BIGTIME",
-      "z": 0.45,
-      "vol_x": 0.27,
-      "conf": 0
+      "coin": "H",
+      "z": 2.9,
+      "vol_x": 1.51,
+      "conf": 71
     },
     {
       "coin": "XRP",
-      "z": 0.42,
-      "vol_x": 0.22,
-      "conf": 0
+      "z": 1.79,
+      "vol_x": 1.32,
+      "conf": 22
+    },
+    {
+      "coin": "ADA",
+      "z": 1.43,
+      "vol_x": 0.86,
+      "conf": 16
+    },
+    {
+      "coin": "LINEA",
+      "z": 1.27,
+      "vol_x": 1.76,
+      "conf": 27
+    },
+    {
+      "coin": "WLFI",
+      "z": 1.26,
+      "vol_x": 1.72,
+      "conf": 18
     }
   ],
-  "last_update": "07.12.2026 11:22 МСК",
+  "last_update": "07.12.2026 12:57 МСК",
   "halted": false,
   "risk_override": null,
   "day_date": "2026-12-07",
