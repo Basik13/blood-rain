@@ -39,13 +39,48 @@
     {
       "ts": 1796610965,
       "bal": 1000.0
+    },
+    {
+      "ts": 1796611523,
+      "bal": 1000.0
     }
   ],
-  "dispersion_pct": 0.0,
+  "dispersion_pct": 1.28,
   "disp_floor_pct": 0.9,
   "btc_regime": "🧊 МЕДВЕЖИЙ / ФЛЭТ (ОЖИДАНИЕ)",
-  "radar_top": [],
-  "last_update": "07.12.2026 05:36 МСК",
+  "radar_top": [
+    {
+      "coin": "LAB",
+      "z": 1.02,
+      "vol_x": 4.54,
+      "conf": 48
+    },
+    {
+      "coin": "MUBARAK",
+      "z": 0.89,
+      "vol_x": 9.61,
+      "conf": 97
+    },
+    {
+      "coin": "ALGO",
+      "z": 0.8,
+      "vol_x": 0.61,
+      "conf": 0
+    },
+    {
+      "coin": "IOST",
+      "z": 0.43,
+      "vol_x": 1.1,
+      "conf": 0
+    },
+    {
+      "coin": "LINEA",
+      "z": 0.37,
+      "vol_x": 0.8,
+      "conf": 0
+    }
+  ],
+  "last_update": "07.12.2026 05:45 МСК",
   "halted": false,
   "risk_override": null
 }
