@@ -37,7 +37,7 @@ def ensure_journal():
 def send_tg(text: str):
     if not TG_TOKEN or not TG_CHAT_ID:
         return
-    url = f"https://telegram.org{TG_TOKEN}/sendMessage"
+    url = "https://" + "api.telegram.org/bot" + TG_TOKEN + "/sendMessage"
     payload = {
         "chat_id": TG_CHAT_ID,
         "text": text,
