@@ -18,9 +18,13 @@ MAX_LEV = 5.0
 Z_THRESH = 2.75
 VOL_MULT_MIN = 1.45
 DISP_FLOOR = 0.0090
+MAX_FUNDING_RATE = 0.0008
+MAX_PAIR_CORR = 0.78
+PARTIAL_TP_PCT = 0.025
+BE_LOCK_PCT = 0.0025
 TRAIL_ACTIVATE = 0.022
-TRAIL_STEP = 0.011
-HARD_STOP = -0.028
+HARD_STOP_DEFAULT = -0.028
+DAILY_DD_LIMIT = -0.045
 MAX_HOLD_HOURS = 18
 TAKER_FEE = 0.0005
 def now_msk():
@@ -51,9 +55,12 @@ def send_tg(text: str):
         pass
 def load_portfolio():
     ensure_journal()
+    today_str = now_msk().strftime("%Y-%m-%d")
     default = {
         "balance": 1000.0,
         "peak_balance": 1000.0,
+        "day_date": today_str,
+        "day_start_balance": 1000.0,
         "wins": 0,
         "losses": 0,
         "hot_hand": True,
@@ -75,6 +82,9 @@ def load_portfolio():
         for k, v in default.items():
             if k not in data:
                 data[k] = v
+        if data.get("day_date") != today_str:
+            data["day_date"] = today_str
+            data["day_start_balance"] = float(data["balance"])
         return data
     except Exception:
         return default
@@ -119,6 +129,26 @@ def fetch_ohlcv_df(ex, sym, tf="1h", limit=120):
         return df
     except Exception:
         return None
+def check_funding_ok(ex, sym):
+    try:
+        fr_data = ex.fetch_funding_rate(sym)
+        fr = float(fr_data.get("fundingRate") or 0.0)
+        return fr <= MAX_FUNDING_RATE, fr
+    except Exception:
+        return True, 0.0
+def is_uncorrelated(cand_df, open_dfs):
+    if not open_dfs or cand_df is None:
+        return True
+    s1 = cand_df["ret"].iloc[-48:].reset_index(drop=True)
+    for o_df in open_dfs:
+        if o_df is None:
+            continue
+        s2 = o_df["ret"].iloc[-48:].reset_index(drop=True)
+        if len(s1) == len(s2):
+            corr = float(s1.corr(s2))
+            if not np.isnan(corr) and corr > MAX_PAIR_CORR:
+                return False
+    return True
 def analyze_btc_regime(ex):
     df = fetch_ohlcv_df(ex, "BTC/USDT:USDT", "1h", 120)
     if df is None:
@@ -135,13 +165,15 @@ def build_pulse_report(pf, btc_df, disp, is_night):
     bal = float(pf["balance"])
     diff = bal - 1000.0
     pct = (diff / 1000.0) * 100.0
+    day_start = float(pf.get("day_start_balance", bal))
+    day_diff = bal - day_start
     unr = sum(float(p.get("unr_pnl", 0.0)) for p in pf.get("positions", {}).values())
     pk = float(pf.get("peak_balance", bal))
     dd = max(0.0, ((pk - (bal + unr)) / pk) * 100.0) if pk > 0 else 0.0
     filled = min(6, max(0, int(round((disp / DISP_FLOOR) * 5))))
     bar = "●" * filled + "○" * (6 - filled)
     if pf.get("halted"):
-        st_line = "⏸ Заморозка с пульта (HALT)"
+        st_line = "⏸ Заморозка контура (HALT)"
     elif is_night:
         st_line = "🌑 Ночной сон (00:00–06:00 МСК)"
     elif disp < DISP_FLOOR:
@@ -156,7 +188,7 @@ def build_pulse_report(pf, btc_df, disp, is_night):
         pos_txt = "Орбиты свободны — ждём пробой +2.75σ"
     else:
         pos_txt = "\n".join(
-            f"🌹 <b>{s.split('/')[0]}</b>: {'+' if p.get('unr_pnl',0)>=0 else ''}{p.get('unr_pnl',0):.2f} $"
+            f"🌹 <b>{s.split('/')[0]}</b>: {'+' if p.get('unr_pnl',0)>=0 else ''}{p.get('unr_pnl',0):.2f} $ {'(50% TP ✅)' if p.get('partial_done') else ''}"
             for s, p in pos_dict.items()
         )
     radar = pf.get("radar_top", [])
@@ -174,7 +206,7 @@ def build_pulse_report(pf, btc_df, disp, is_night):
     return (
         f"🍷 <b>BLOOD RAIN v5.0 QUANTUM APEX</b>\n\n"
         f"🧠 <b>Капитал:</b> {bal:.2f} $ ({'+' if diff>=0 else ''}{diff:.2f}$ / {'+' if pct>=0 else ''}{pct:.2f}%)\n"
-        f"🩸 <b>Плавающий:</b> {'+' if unr>=0 else ''}{unr:.2f} $\n"
+        f"🩸 <b>Плавающий:</b> {'+' if unr>=0 else ''}{unr:.2f} $ • <b>День:</b> {'+' if day_diff>=0 else ''}{day_diff:.2f} $\n"
         f"⚠️ <b>Просадка:</b> {dd:.2f}% • <b>Орбит:</b> {len(pos_dict)}/4 • <b>Счёт:</b> {pf.get('wins',0)}W/{pf.get('losses',0)}L\n\n"
         f"<b>Атмосфера рынка</b>\n"
         f"🏮 <b>Дисперсия:</b> {bar} {disp*100:.2f}% (порог {DISP_FLOOR*100:.1f}%)\n"
@@ -213,6 +245,15 @@ def score_candidate(df, btc_df):
     rng = max(1e-9, h_last - l_last)
     upper_wick = (h_last - max(o_last, c_last)) / rng
     close_pos = (c_last - l_last) / rng
+    prev_c = df["c"].shift(1).fillna(df["o"])
+    tr = pd.concat([
+        df["h"] - df["l"],
+        (df["h"] - prev_c).abs(),
+        (df["l"] - prev_c).abs(),
+    ], axis=1).max(axis=1)
+    atr_pct = float(tr.iloc[-15:-1].mean()) / max(1e-9, c_last)
+    dyn_stop = -max(0.018, min(0.045, atr_pct * 1.80))
+    dyn_trail = max(0.009, min(0.024, atr_pct * 1.15))
     raw_conf = 50 + (z_now - Z_THRESH) * 28 + (vol_x - VOL_MULT_MIN) * 14 + jerk * 6
     conf = int(max(0, min(99, round(raw_conf))))
     return {
@@ -222,10 +263,12 @@ def score_candidate(df, btc_df):
         "vol_x": vol_x,
         "upper_wick": upper_wick,
         "close_pos": close_pos,
+        "atr_pct": atr_pct,
+        "dyn_stop": dyn_stop,
+        "dyn_trail": dyn_trail,
         "price": c_last,
         "conf": conf,
     }
-
 def manage_open_positions(ex, pf, btc_df):
     positions = pf.get("positions", {})
     if not positions:
@@ -247,28 +290,45 @@ def manage_open_positions(ex, pf, btc_df):
         peak_pct = (peak_px - entry) / entry
         size = float(pos["size_usdt"])
         beta = float(pos.get("beta", 1.0))
+        coin = sym.split("/")[0]
+        if move_pct >= PARTIAL_TP_PCT and not pos.get("partial_done", False) and size >= 30.0:
+            half_size = round(size * 0.5, 2)
+            part_pnl = round(half_size * move_pct - half_size * TAKER_FEE * 2, 2)
+            pf["balance"] = round(float(pf["balance"]) + part_pnl, 2)
+            pos["size_usdt"] = round(size - half_size, 2)
+            size = float(pos["size_usdt"])
+            pos["partial_done"] = True
+            pos["stop_pct"] = BE_LOCK_PCT
+            log_trade(coin, pos.get("z", 0), pos.get("conf", 0), beta, pos.get("hedged", False), "ЧАСТЬ 50%", part_pnl, "Partial TP +2.5%")
+            send_tg(
+                f"💎 <b>ЧАСТИЧНАЯ ФИКСАЦИЯ 50% • {coin}</b>\n"
+                f"Забрано в кэш: <b>+{part_pnl:.2f} USDT</b>\n"
+                f"Остаток орбиты переведён в безубыток (+0.25%)."
+            )
         hedge_pnl = 0.0
         if btc_ret <= -0.008 and not pos.get("hedged", False) and btc_price > 0:
             pos["hedged"] = True
             pos["hedge_btc_entry"] = btc_price
             pos["hedge_notional"] = size * beta * 0.65
-            send_tg(f"☢️ <b>BETA-HEDGE АКТИВИРОВАН</b> • {sym.split('/')[0]}\nВстречная страховка против пролива BTC выставлена.")
+            send_tg(f"☢️ <b>BETA-HEDGE АКТИВИРОВАН</b> • {coin}\nВстречная страховка против пролива BTC выставлена.")
         elif pos.get("hedged", False) and btc_price > 0:
             h_entry = float(pos.get("hedge_btc_entry", btc_price))
             h_notional = float(pos.get("hedge_notional", 0.0))
             hedge_pnl = h_notional * ((h_entry - btc_price) / h_entry)
             if btc_ret >= 0.003:
-                pf["balance"] += hedge_pnl
+                pf["balance"] = round(float(pf["balance"]) + hedge_pnl, 2)
                 pos["hedged"] = False
                 pos["hedge_notional"] = 0.0
                 hedge_pnl = 0.0
         gross_pnl = size * move_pct + hedge_pnl
         pos["unr_pnl"] = round(gross_pnl, 2)
+        stop_thresh = float(pos.get("stop_pct", HARD_STOP_DEFAULT))
+        trail_step = float(pos.get("trail_step", 0.011))
         close_reason = None
-        if peak_pct >= TRAIL_ACTIVATE and (peak_pct - move_pct) >= TRAIL_STEP:
-            close_reason = "Трейлинг-храповик"
-        elif move_pct <= HARD_STOP:
-            close_reason = "Защитный стоп"
+        if peak_pct >= TRAIL_ACTIVATE and (peak_pct - move_pct) >= trail_step:
+            close_reason = "ATR-Трейлинг"
+        elif move_pct <= stop_thresh:
+            close_reason = "Безубыток +0.25%" if pos.get("partial_done") else "ATR-Стоп"
         elif (now_ts - int(pos.get("open_ts", now_ts))) >= MAX_HOLD_HOURS * 3600:
             close_reason = "Тайм-аут 18ч"
         if close_reason:
@@ -281,7 +341,6 @@ def manage_open_positions(ex, pf, btc_df):
             else:
                 pf["losses"] = int(pf.get("losses", 0)) + 1
                 pf["hot_hand"] = False
-            coin = sym.split("/")[0]
             log_trade(coin, pos.get("z", 0), pos.get("conf", 0), beta, pos.get("hedged", False), "ЗАКРЫТО", net_pnl, close_reason)
             sign = "+" if net_pnl >= 0 else ""
             emoji = "🌹" if net_pnl >= 0 else "🩸"
@@ -292,7 +351,6 @@ def manage_open_positions(ex, pf, btc_df):
                 f"Депозит контура: <b>{pf['balance']:.2f} USDT</b>"
             )
             del positions[sym]
-
 def main():
     pf = load_portfolio()
     if CMD_ACTION == "TOGGLE_HALT":
@@ -341,7 +399,14 @@ def main():
         )
         save_portfolio(pf)
         return
-
+    day_start = float(pf.get("day_start_balance", pf["balance"]))
+    if day_start > 0 and ((float(pf["balance"]) - day_start) / day_start) <= DAILY_DD_LIMIT:
+        if not pf.get("halted", False):
+            pf["halted"] = True
+            send_tg(
+                f"🚨 <b>СРАБОТАЛ ДНЕВНОЙ ПРЕДОХРАНИТЕЛЬ (-4.5%)</b>\n"
+                f"Контур автоматически переведён в заморозку (HALT) до нового торгового дня."
+            )
 
     try:
         ex = init_exchange()
@@ -354,10 +419,12 @@ def main():
     symbols = get_top_symbols(ex, limit=60)
     scored_list = []
     returns_1h = []
+    df_cache = {}
     for sym in symbols:
         df = fetch_ohlcv_df(ex, sym, "1h", 80)
         if df is None:
             continue
+        df_cache[sym] = df
         returns_1h.append(float(df["ret"].iloc[-1]))
         sc = score_candidate(df, btc_df)
         if sc is not None:
@@ -384,13 +451,17 @@ def main():
         send_tg(build_pulse_report(pf, btc_df, disp, is_night))
         return
 
-
     positions = pf.get("positions", {})
     free_slots = MAX_SLOTS - len(positions)
     if free_slots <= 0:
         save_portfolio(pf)
         send_tg(build_pulse_report(pf, btc_df, disp, is_night))
         return
+    open_dfs = []
+    for o_sym in positions.keys():
+        o_df = df_cache.get(o_sym) or fetch_ohlcv_df(ex, o_sym, "1h", 60)
+        if o_df is not None:
+            open_dfs.append(o_df)
     mult = 1.0
     if msk_hour in (10, 11, 18, 19):
         mult *= 1.35
@@ -413,11 +484,19 @@ def main():
             continue
         if cand["upper_wick"] > 0.35 or cand["close_pos"] < 0.62:
             continue
+        cand_df = df_cache.get(sym)
+        if not is_uncorrelated(cand_df, open_dfs):
+            continue
+        fr_ok, fr_val = check_funding_ok(ex, sym)
+        if not fr_ok:
+            continue
+        dyn_stop = float(cand.get("dyn_stop", HARD_STOP_DEFAULT))
+        dyn_trail = float(cand.get("dyn_trail", 0.011))
         z_boost = 1.0 + min(0.65, max(0.0, (cand["z"] - Z_THRESH) * 0.45))
         eff_mult = min(2.2, mult * z_boost)
         notional = min(
             float(pf["balance"]) * MAX_LEV * 0.24,
-            float(pf["balance"]) * (BASE_RISK_PCT / abs(HARD_STOP)) * eff_mult,
+            float(pf["balance"]) * (BASE_RISK_PCT / abs(dyn_stop)) * eff_mult,
         )
         if notional < 15.0:
             continue
@@ -429,19 +508,25 @@ def main():
             "beta": round(cand["beta"], 2),
             "z": round(cand["z"], 2),
             "conf": cand["conf"],
+            "stop_pct": round(dyn_stop, 4),
+            "trail_step": round(dyn_trail, 4),
+            "partial_done": False,
             "hedged": False,
             "unr_pnl": 0.0,
             "open_ts": int(time.time()),
         }
+        if cand_df is not None:
+            open_dfs.append(cand_df)
         coin = cand["coin"]
-        log_trade(coin, cand["z"], cand["conf"], cand["beta"], False, "ВХОД", 0.0, f"Множитель {eff_mult:.2f}x")
+        log_trade(coin, cand["z"], cand["conf"], cand["beta"], False, "ВХОД", 0.0, f"FR {fr_val*100:.3f}% • Stop {dyn_stop*100:.1f}%")
         send_tg(
             f"🌹 <b>НОВЫЙ ПРОБОЙ • {coin}</b>\n"
-            f"Импульс: <b>+{cand['z']:.2f}σ</b> • Объём: <b>×{cand['vol_x']:.2f}</b>\n"
-            f"Ставка: <b>{notional:.0f} USDT</b> (множитель {eff_mult:.2f}×)"
+            f"Импульс: <b>+{cand['z']:.2f}σ</b> • Объём: <b>×{cand['vol_x']:.2f}</b> • FR: <b>{fr_val*100:.3f}%</b>\n"
+            f"Ставка: <b>{notional:.0f} USDT</b> (множитель {eff_mult:.2f}× • ATR-стоп {dyn_stop*100:.1f}%)"
         )
         opened_now += 1
     save_portfolio(pf)
     send_tg(build_pulse_report(pf, btc_df, disp, is_night))
 if __name__ == "__main__":
     main()
+
