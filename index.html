@@ -7,13 +7,13 @@
   <script src="https://telegram.org"></script>
   <style>
     :root {
-      --bg-top: #050b16;
-      --bg-mid: #0b1930;
-      --bg-bot: #13284a;
-      --glass-card: rgba(10, 21, 40, 0.78);
-      --glass-box: rgba(16, 33, 62, 0.82);
-      --border-gold: rgba(230, 198, 130, 0.35);
-      --border-gold-strong: rgba(245, 215, 142, 0.65);
+      --bg-top: #040914;
+      --bg-mid: #0a172e;
+      --bg-bot: #112447;
+      --glass-card: rgba(9, 19, 38, 0.72);
+      --glass-box: rgba(15, 31, 60, 0.76);
+      --border-gold: rgba(230, 198, 130, 0.34);
+      --border-gold-strong: rgba(245, 215, 142, 0.68);
       --gold: #f5d78e;
       --sky: #7dd3fc;
       --text-main: #f8fafc;
@@ -23,12 +23,12 @@
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body {
-      background: radial-gradient(circle at 50% 15%, rgba(56, 189, 248, 0.14), transparent 50%),
+      background: radial-gradient(circle at 50% 25%, rgba(56, 189, 248, 0.14), transparent 55%),
                   linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bot) 100%);
       color: var(--text-main);
       min-height: 100vh;
       overflow-x: hidden;
-      padding: 12px 12px 90px;
+      padding: 12px 12px 92px;
       position: relative;
     }
     #sceneCanvas { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; }
@@ -43,7 +43,7 @@
       display: inline-block; font-size: 9.5px; font-weight: 800; letter-spacing: 1.8px;
       text-transform: uppercase; color: var(--gold); background: rgba(15, 29, 54, 0.78);
       border: 1px solid var(--border-gold); padding: 4px 13px; border-radius: 999px;
-      box-shadow: 0 0 20px rgba(245, 215, 142, 0.22); margin-bottom: 6px; backdrop-filter: blur(10px);
+      box-shadow: 0 0 20px rgba(245, 215, 142, 0.24); margin-bottom: 6px; backdrop-filter: blur(10px);
     }
     .title {
       font-size: 23px; font-weight: 900; letter-spacing: 1.4px;
@@ -53,8 +53,8 @@
     .subtitle { font-size: 11px; color: var(--text-soft); margin-top: 3px; }
     .card {
       background: var(--glass-card); border: 1px solid var(--border-gold); border-radius: 16px;
-      padding: 14px; margin-bottom: 11px; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-      box-shadow: 0 12px 32px rgba(2, 6, 18, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      padding: 14px; margin-bottom: 11px; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 12px 32px rgba(2, 6, 18, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.12);
     }
     .card-head {
       display: flex; justify-content: space-between; align-items: center; font-size: 10.5px;
@@ -75,7 +75,12 @@
     .stat-box.tap:active { transform: scale(0.96); border-color: var(--border-gold-strong); }
     .stat-lbl { font-size: 9.5px; color: var(--text-soft); font-weight: 600; }
     .stat-num { font-size: 12.5px; font-weight: 800; margin-top: 3px; color: #ffffff; }
-    #eqChart { width: 100%; height: 95px; display: block; margin-top: 8px; }
+    #eqChart { width: 100%; height: 90px; display: block; margin-top: 8px; }
+    .cand-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 4px; }
+    .cand-chip {
+      background: rgba(16, 33, 62, 0.88); border: 1px solid rgba(245, 215, 142, 0.3);
+      border-radius: 11px; padding: 7px 6px; text-align: center; cursor: pointer;
+    }
     .tab-page { display: none; animation: fadeIn 0.32s ease; }
     .tab-page.active { display: block; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
@@ -91,20 +96,20 @@
     .empty { text-align: center; color: var(--text-soft); font-size: 12px; padding: 14px 0; }
     #radarModal {
       display: none; position: fixed; inset: 0; z-index: 65;
-      background: radial-gradient(circle at 50% 20%, #102546, #050b16 80%);
+      background: radial-gradient(circle at 50% 20%, #102546, #040914 82%);
       padding: 14px 12px 24px; overflow-y: auto; color: var(--text-main);
     }
     .radar-frame {
-      max-width: 480px; margin: 0 auto; background: rgba(10, 21, 40, 0.88);
+      max-width: 480px; margin: 0 auto; background: rgba(9, 19, 38, 0.9);
       border: 1px solid var(--border-gold); border-radius: 18px; padding: 14px;
-      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.7);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.75);
     }
     .coin-pills { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 10px; }
     .coin-pill {
-      border: 1px solid rgba(230, 198, 130, 0.32); background: rgba(16, 33, 62, 0.9);
+      border: 1px solid rgba(230, 198, 130, 0.32); background: rgba(16, 33, 62, 0.92);
       color: #e2e8f0; font-size: 10.5px; font-weight: 700; padding: 5px 9px; border-radius: 9px; cursor: pointer;
     }
-    .coin-pill.active { background: linear-gradient(135deg, #fde68a, #d4af37); color: #050b16; border-color: #ffffff; }
+    .coin-pill.active { background: linear-gradient(135deg, #fde68a, #d4af37); color: #040914; border-color: #ffffff; }
     .ctrl-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid rgba(230, 198, 130, 0.16); }
     .ctrl-row:last-child { border-bottom: none; }
     .toggle { width: 44px; height: 24px; border-radius: 999px; background: #1e293b; position: relative; cursor: pointer; transition: 0.25s; border: 1px solid var(--border-gold); }
@@ -114,16 +119,16 @@
     .btn-gold {
       width: 100%; border: 1px solid var(--border-gold-strong);
       background: linear-gradient(135deg, #f5d78e, #d4af37);
-      color: #050b16; font-weight: 800; font-size: 12.5px; padding: 11px; border-radius: 12px; cursor: pointer; margin-top: 8px;
+      color: #040914; font-weight: 800; font-size: 12.5px; padding: 11px; border-radius: 12px; cursor: pointer; margin-top: 8px;
     }
     .nav-bar {
       position: fixed; bottom: 10px; left: 50%; transform: translateX(-50%);
-      width: calc(100% - 20px); max-width: 468px; background: rgba(8, 17, 34, 0.92);
+      width: calc(100% - 20px); max-width: 468px; background: rgba(7, 15, 30, 0.92);
       border: 1px solid var(--border-gold); border-radius: 18px; padding: 5px;
       display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; z-index: 25; backdrop-filter: blur(16px);
     }
     .nav-btn { border: none; background: transparent; padding: 8px 2px; border-radius: 12px; font-size: 10.5px; font-weight: 700; color: var(--text-soft); cursor: pointer; transition: all 0.25s ease; }
-    .nav-btn.active { background: linear-gradient(135deg, #fde68a, #d4af37); color: #050b16; font-weight: 800; }
+    .nav-btn.active { background: linear-gradient(135deg, #fde68a, #d4af37); color: #040914; font-weight: 800; }
   </style>
 </head>
 <body>
@@ -154,10 +159,21 @@
         <canvas id="eqChart"></canvas>
       </div>
 
+      <!-- БЛОК ВОЗМОЖНЫХ КАНДИДАТОВ ЯДРА НА ВИДУ -->
       <div class="card">
         <div class="card-head">
-          <span>🔭 Живые Квантовые Радары (нажми)</span>
-          <span>INTERACTIVE ↗</span>
+          <span>✨ Ближайшие Кандидаты Резонанса</span>
+          <span>TOP-3 RADAR</span>
+        </div>
+        <div id="candStrip" class="cand-strip">
+          <div class="cand-chip"><b>СКАН...</b><br><span style="font-size:10px;color:var(--text-soft);">Ожидание</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <span>🔭 Квантовые Экраны Эфира (нажми)</span>
+          <span>6 СФЕР ↗</span>
         </div>
         <div class="grid-3">
           <div class="stat-box tap" onclick="openQuantumRadar('field')"><div class="stat-lbl">I. Силовое Поле ↗</div><div class="stat-num" id="topCandLbl" style="color:var(--gold)">СКАН...</div></div>
@@ -165,9 +181,9 @@
           <div class="stat-box tap" onclick="openQuantumRadar('vol')"><div class="stat-lbl">III. Окна МСК ↗</div><div class="stat-num" id="dispVal">0.00%</div></div>
         </div>
         <div class="grid-3" style="margin-top:8px;">
-          <div class="stat-box tap" onclick="openQuantumRadar('regime')"><div class="stat-lbl">Эфир Потока ↗</div><div class="stat-num" id="regimeVal">SCANNING</div></div>
-          <div class="stat-box tap" onclick="openQuantumRadar('fng')"><div class="stat-lbl">Страх / Жадность ↗</div><div class="stat-num" id="fngVal">50</div></div>
-          <div class="stat-box tap" onclick="openQuantumRadar('sync')"><div class="stat-lbl">Синхр. Сети ↗</div><div class="stat-num" id="syncVal">0.00</div></div>
+          <div class="stat-box tap" onclick="openQuantumRadar('regime')"><div class="stat-lbl">IV. Эфир Потока ↗</div><div class="stat-num" id="regimeVal">SCANNING</div></div>
+          <div class="stat-box tap" onclick="openQuantumRadar('fng')"><div class="stat-lbl">V. Страх/Жадн. ↗</div><div class="stat-num" id="fngVal">50</div></div>
+          <div class="stat-box tap" onclick="openQuantumRadar('sync')"><div class="stat-lbl">VI. Сеть Риччи ↗</div><div class="stat-num" id="syncVal">0.00</div></div>
         </div>
       </div>
 
@@ -286,105 +302,190 @@
       document.getElementById("btn-" + tab).classList.add("active");
     }
 
-    function drawAngel(ctx, x, y, scale, t, phase) {
+    // Сияющая полная Луна с кратерами и перламутровым ореолом
+    function drawMoon(ctx, x, y, r) {
       ctx.save();
-      ctx.translate(x, y + Math.sin(t * 1.4 + phase) * 9);
-      ctx.scale(scale, scale);
-      var flap = Math.sin(t * 2.3 + phase) * 0.25;
+      var halo = ctx.createRadialGradient(x, y, r * 0.6, x, y, r * 3.4);
+      halo.addColorStop(0, "rgba(255, 250, 230, 0.35)");
+      halo.addColorStop(0.5, "rgba(186, 230, 253, 0.12)");
+      halo.addColorStop(1, "rgba(255, 255, 255, 0)");
+      ctx.fillStyle = halo;
+      ctx.beginPath(); ctx.arc(x, y, r * 3.4, 0, Math.PI * 2); ctx.fill();
 
-      var aura = ctx.createRadialGradient(0, -10, 4, 0, -10, 86);
-      aura.addColorStop(0, "rgba(255, 248, 220, 0.42)");
-      aura.addColorStop(0.55, "rgba(212, 175, 55, 0.16)");
-      aura.addColorStop(1, "rgba(255, 255, 255, 0)");
-      ctx.fillStyle = aura;
-      ctx.beginPath(); ctx.arc(0, -10, 86, 0, Math.PI * 2); ctx.fill();
+      var mGrad = ctx.createRadialGradient(x - r * 0.25, y - r * 0.25, r * 0.1, x, y, r);
+      mGrad.addColorStop(0, "#fffbeb");
+      mGrad.addColorStop(0.7, "#fef3c7");
+      mGrad.addColorStop(1, "#e2e8f0");
+      ctx.fillStyle = mGrad;
+      ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
 
-      [-1, 1].forEach(function(dir) {
-        ctx.save(); ctx.scale(dir, 1); ctx.rotate(-0.2 + flap);
-        for (var f = 0; f < 7; f++) {
-          var ang = -0.38 + f * 0.17, len = 76 - f * 6.8;
-          ctx.save(); ctx.rotate(ang);
-          var wGrad = ctx.createLinearGradient(0, 0, len, 12);
-          wGrad.addColorStop(0, "rgba(255, 255, 255, 0.95)");
-          wGrad.addColorStop(0.65, "rgba(253, 230, 168, 0.78)");
-          wGrad.addColorStop(1, "rgba(212, 175, 55, 0.12)");
-          ctx.fillStyle = wGrad; ctx.strokeStyle = "rgba(253, 224, 71, 0.42)"; ctx.lineWidth = 0.7;
-          ctx.beginPath(); ctx.moveTo(4, -2); ctx.quadraticCurveTo(len * 0.55, -15, len, -2);
-          ctx.quadraticCurveTo(len * 0.65, 9, 6, 5); ctx.closePath(); ctx.fill(); ctx.stroke();
-          ctx.restore();
-        }
-        ctx.restore();
-      });
-
-      var robeGrad = ctx.createLinearGradient(0, -24, 0, 52);
-      robeGrad.addColorStop(0, "rgba(255, 255, 255, 0.95)");
-      robeGrad.addColorStop(0.65, "rgba(226, 238, 252, 0.78)");
-      robeGrad.addColorStop(1, "rgba(255, 255, 255, 0)");
-      ctx.fillStyle = robeGrad;
-      ctx.beginPath(); ctx.moveTo(-7, -22); ctx.quadraticCurveTo(-18, 14, -23, 50);
-      ctx.lineTo(23, 50); ctx.quadraticCurveTo(18, 14, 7, -22); ctx.closePath(); ctx.fill();
-
-      ctx.fillStyle = "rgba(241, 245, 249, 0.95)";
-      ctx.beginPath(); ctx.arc(0, -29, 9, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = "rgba(15, 23, 42, 0.75)";
-      ctx.beginPath(); ctx.ellipse(0, -28.5, 5.4, 6.4, 0, 0, Math.PI * 2); ctx.fill();
-
-      ctx.fillStyle = "#fef08a"; ctx.shadowColor = "#fde047"; ctx.shadowBlur = 8;
-      ctx.beginPath(); ctx.arc(-2.2, -29, 1.3, 0, Math.PI * 2); ctx.arc(2.2, -29, 1.3, 0, Math.PI * 2); ctx.fill();
-      ctx.shadowBlur = 0;
-
-      ctx.strokeStyle = "#fde68a"; ctx.lineWidth = 2.2; ctx.shadowColor = "#f59e0b"; ctx.shadowBlur = 12;
-      ctx.beginPath(); ctx.ellipse(0, -43, 11, 3.5, 0, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = "rgba(148, 163, 184, 0.18)";
+      ctx.beginPath(); ctx.arc(x - r * 0.28, y - r * 0.15, r * 0.22, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(x + r * 0.3, y + r * 0.22, r * 0.16, 0, Math.PI * 2); ctx.fill();
       ctx.restore();
     }
 
-    function drawCathedralScene(ctx, w, h, t) {
-      var cx = w * 0.5, baseY = h * 0.88;
-      var glow = ctx.createRadialGradient(cx, baseY - 70, 12, cx, baseY - 70, 175);
-      glow.addColorStop(0, "rgba(253, 224, 130, 0.34)");
-      glow.addColorStop(1, "rgba(255, 255, 255, 0)");
-      ctx.fillStyle = glow;
-      ctx.beginPath(); ctx.arc(cx, baseY - 70, 175, 0, Math.PI * 2); ctx.fill();
+    // 3 разных архетипа загадочных ангелов (тип 0: Серафим 4 крыла, тип 1: Странник со шлейфом, тип 2: Хранитель с посохом света)
+    function drawMysticAngel(ctx, x, y, scale, t, phase, type) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(scale, scale);
+      var flap = Math.sin(t * (2.1 + type * 0.35) + phase) * 0.26;
 
-      ctx.fillStyle = "rgba(226, 232, 240, 0.22)";
-      ctx.strokeStyle = "rgba(253, 230, 168, 0.38)"; ctx.lineWidth = 1.2;
-      ctx.fillRect(cx - 46, baseY - 82, 92, 82);
-      ctx.strokeRect(cx - 46, baseY - 82, 92, 82);
-      ctx.fillRect(cx - 18, baseY - 116, 36, 34);
+      var aura = ctx.createRadialGradient(0, -10, 4, 0, -10, 88);
+      aura.addColorStop(0, "rgba(255, 248, 220, 0.36)");
+      aura.addColorStop(0.55, "rgba(125, 211, 252, 0.14)");
+      aura.addColorStop(1, "rgba(255, 255, 255, 0)");
+      ctx.fillStyle = aura;
+      ctx.beginPath(); ctx.arc(0, -10, 88, 0, Math.PI * 2); ctx.fill();
 
-      [[cx, baseY - 116, 22, 34], [cx - 34, baseY - 82, 12, 20], [cx + 34, baseY - 82, 12, 20]].forEach(function(item) {
-        var dx = item[0], dy = item[1], dw = item[2], dh = item[3];
-        ctx.fillStyle = "rgba(245, 215, 142, 0.58)";
-        ctx.beginPath(); ctx.moveTo(dx - dw, dy);
-        ctx.quadraticCurveTo(dx - dw * 1.15, dy - dh * 0.65, dx, dy - dh);
-        ctx.quadraticCurveTo(dx + dw * 1.15, dy - dh * 0.65, dx + dw, dy);
-        ctx.closePath(); ctx.fill();
-        ctx.strokeStyle = "#fde68a";
-        ctx.beginPath(); ctx.moveTo(dx, dy - dh); ctx.lineTo(dx, dy - dh - 18);
-        ctx.moveTo(dx - 5, dy - dh - 12); ctx.lineTo(dx + 5, dy - dh - 12); ctx.stroke();
+      // Верхние крылья (у Серафима 4 крыла, у остальных 2 длинных изогнутых)
+      var pairs = (type === 0) ? [0, 1] :;
+      pairs.forEach(function(pIdx) {
+        [-1, 1].forEach(function(dir) {
+          ctx.save();
+          ctx.scale(dir, 1);
+          ctx.rotate((pIdx === 0 ? -0.22 : 0.25) + flap * (pIdx === 0 ? 1 : -0.8));
+          var fCount = (type === 1) ? 8 : 6;
+          for (var f = 0; f < fCount; f++) {
+            var ang = -0.36 + f * 0.15;
+            var len = (type === 1 ? 84 : 72) - f * 6.2 - pIdx * 14;
+            ctx.save(); ctx.rotate(ang);
+            var wGrad = ctx.createLinearGradient(0, 0, len, 12);
+            wGrad.addColorStop(0, "rgba(255, 255, 255, 0.94)");
+            wGrad.addColorStop(0.65, type === 2 ? "rgba(186, 230, 253, 0.75)" : "rgba(253, 230, 168, 0.76)");
+            wGrad.addColorStop(1, "rgba(212, 175, 55, 0.08)");
+            ctx.fillStyle = wGrad;
+            ctx.beginPath(); ctx.moveTo(4, -2);
+            ctx.quadraticCurveTo(len * 0.58, -16, len, -2);
+            ctx.quadraticCurveTo(len * 0.65, 9, 6, 5);
+            ctx.closePath(); ctx.fill();
+            ctx.restore();
+          }
+          ctx.restore();
+        });
       });
 
-      drawAngel(ctx, w * 0.19, h * 0.56, 0.85, t, 0.2);
-      drawAngel(ctx, w * 0.81, h * 0.60, 0.78, t, 2.3);
+      // Развевающийся силуэт одеяния
+      var sway = Math.sin(t * 1.8 + phase) * 6;
+      var robeGrad = ctx.createLinearGradient(0, -24, 0, 56);
+      robeGrad.addColorStop(0, "rgba(255, 255, 255, 0.94)");
+      robeGrad.addColorStop(0.65, "rgba(203, 224, 248, 0.72)");
+      robeGrad.addColorStop(1, "rgba(255, 255, 255, 0)");
+      ctx.fillStyle = robeGrad;
+      ctx.beginPath();
+      ctx.moveTo(-6, -22);
+      ctx.quadraticCurveTo(-18, 14, -24 + sway, 54);
+      ctx.lineTo(24 + sway, 54);
+      ctx.quadraticCurveTo(18, 14, 6, -22);
+      ctx.closePath(); ctx.fill();
+
+      // Капюшон, светящиеся глаза и нимб
+      ctx.fillStyle = "rgba(241, 245, 249, 0.95)";
+      ctx.beginPath(); ctx.arc(0, -29, 8.8, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "rgba(9, 17, 34, 0.82)";
+      ctx.beginPath(); ctx.ellipse(0, -28.5, 5.2, 6.2, 0, 0, Math.PI * 2); ctx.fill();
+
+      ctx.fillStyle = type === 2 ? "#7dd3fc" : "#fef08a";
+      ctx.shadowColor = type === 2 ? "#38bdf8" : "#fde047"; ctx.shadowBlur = 8;
+      ctx.beginPath(); ctx.arc(-2.1, -29, 1.25, 0, Math.PI * 2); ctx.arc(2.1, -29, 1.25, 0, Math.PI * 2); ctx.fill();
+      ctx.shadowBlur = 0;
+
+      ctx.strokeStyle = type === 2 ? "#bae6fd" : "#fde68a"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.ellipse(0, -43, 10.5, 3.2, 0, 0, Math.PI * 2); ctx.stroke();
+      ctx.restore();
+    }
+
+
+    // Живая свеча с колышущимся пламенем и тёплым ореолом на снегу
+    function drawCandle(ctx, x, y, sc, t, ph) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(sc, sc);
+      var flick = Math.sin(t * 7 + ph) * 1.4;
+      var glow = ctx.createRadialGradient(0, -18, 2, 0, -18, 28);
+      glow.addColorStop(0, "rgba(253, 224, 71, 0.55)");
+      glow.addColorStop(1, "rgba(253, 224, 71, 0)");
+      ctx.fillStyle = glow;
+      ctx.beginPath(); ctx.arc(0, -18, 28, 0, Math.PI * 2); ctx.fill();
+
+      ctx.fillStyle = "rgba(255, 251, 235, 0.9)";
+      ctx.fillRect(-3.5, -14, 7, 14);
+      ctx.fillStyle = "#fef08a";
+      ctx.beginPath();
+      ctx.moveTo(0, -24 + flick);
+      ctx.quadraticCurveTo(4, -18, 0, -14);
+      ctx.quadraticCurveTo(-4, -18, 0, -24 + flick);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // 3D-перспектива снежных холмов, уютный домик с дымком вдалеке и 5 разных ангелов в движении
+    function drawSnowValleyScene(ctx, w, h, t) {
+      drawMoon(ctx, w * 0.78, h * 0.16, 26);
+
+      // Дальний снежный холм и уютный домик со светящимся окном и дымком
+      ctx.fillStyle = "rgba(30, 58, 95, 0.55)";
+      ctx.beginPath();
+      ctx.moveTo(0, h * 0.76);
+      ctx.quadraticCurveTo(w * 0.35, h * 0.68, w * 0.72, h * 0.75);
+      ctx.lineTo(w, h * 0.72); ctx.lineTo(w, h); ctx.lineTo(0, h);
+      ctx.closePath(); ctx.fill();
+
+      var hx = w * 0.24, hy = h * 0.715;
+      ctx.fillStyle = "rgba(15, 23, 42, 0.85)";
+      ctx.fillRect(hx - 14, hy - 14, 28, 14);
+      ctx.beginPath(); ctx.moveTo(hx - 17, hy - 14); ctx.lineTo(hx, hy - 25); ctx.lineTo(hx + 17, hy - 14); ctx.fill();
+      ctx.fillRect(hx + 6, hy - 26, 4, 8);
+      ctx.fillStyle = "#fde047";
+      ctx.fillRect(hx - 4, hy - 10, 6, 6);
+
+      // Поднимающийся дымок из трубы
+      for (var sm = 0; sm < 5; sm++) {
+        var age = (t * 0.4 + sm * 0.2) % 1;
+        var sx = hx + 8 + Math.sin(t * 1.5 + sm) * 6 + age * 14;
+        var sy = hy - 28 - age * 38;
+        ctx.fillStyle = "rgba(226, 232, 240, " + (0.35 * (1 - age)) + ")";
+        ctx.beginPath(); ctx.arc(sx, sy, 3 + age * 6, 0, Math.PI * 2); ctx.fill();
+      }
+
+      // Передний снежный склон со свечами
+      ctx.fillStyle = "rgba(203, 224, 248, 0.22)";
+      ctx.beginPath();
+      ctx.moveTo(0, h * 0.84);
+      ctx.quadraticCurveTo(w * 0.55, h * 0.77, w, h * 0.85);
+      ctx.lineTo(w, h); ctx.lineTo(0, h);
+      ctx.closePath(); ctx.fill();
+
+      drawCandle(ctx, w * 0.14, h * 0.87, 1.05, t, 0.2);
+      drawCandle(ctx, w * 0.48, h * 0.83, 0.82, t, 1.7);
+      drawCandle(ctx, w * 0.84, h * 0.88, 1.15, t, 3.1);
+
+      // 5 разных по форме, размеру и траектории ангелов
+      drawMysticAngel(ctx, w * 0.78 + Math.cos(t * 0.7) * 42, h * 0.16 + Math.sin(t * 0.7) * 26, 0.42, t, 0.5, 1);
+      drawMysticAngel(ctx, w * 0.18, h * 0.52 + Math.sin(t * 1.1) * 14, 0.92, t, 0.1, 0);
+      drawMysticAngel(ctx, w * 0.82, h * 0.58 + Math.cos(t * 0.9) * 16, 0.78, t, 2.2, 2);
+      drawMysticAngel(ctx, w * 0.50 + Math.sin(t * 0.55) * 35, h * 0.36, 0.55, t, 1.4, 1);
+      drawMysticAngel(ctx, w * 0.36, h * 0.73 + Math.sin(t * 1.5) * 6, 0.38, t, 2.8, 0);
     }
 
     function drawMemorialScene(ctx, w, h, t) {
+      drawMoon(ctx, w * 0.22, h * 0.18, 22);
       var baseY = h * 0.88;
-      ctx.fillStyle = "rgba(148, 163, 184, 0.22)";
+      ctx.fillStyle = "rgba(148, 163, 184, 0.24)";
       [[w * 0.16, baseY - 58, 1.0], [w * 0.66, baseY - 46, 0.82], [w * 0.84, baseY - 72, 1.15]].forEach(function(item) {
-        var kx = item[0], ky = item[1], ks = item[2];
-        ctx.fillRect(kx - 4 * ks, ky - 44 * ks, 8 * ks, 44 * ks);
-        ctx.fillRect(kx - 16 * ks, ky - 30 * ks, 32 * ks, 8 * ks);
+        ctx.fillRect(item[0] - 4 * item[2], item[1] - 44 * item[2], 8 * item[2], 44 * item[2]);
+        ctx.fillRect(item[0] - 16 * item[2], item[1] - 30 * item[2], 32 * item[2], 8 * item[2]);
       });
-      var rx = w * 0.34;
-      ctx.fillStyle = "rgba(226, 232, 240, 0.24)";
-      ctx.fillRect(rx - 28, baseY - 52, 56, 52);
-      ctx.beginPath(); ctx.arc(rx, baseY - 52, 28, Math.PI, 0); ctx.fill();
-      drawAngel(ctx, rx, baseY - 102, 0.72, t * 0.25, 1.0);
-      drawAngel(ctx, w * 0.74, h * 0.56, 0.90, t, 0.8);
+      drawCandle(ctx, w * 0.24, baseY - 4, 1.0, t, 0.4);
+      drawCandle(ctx, w * 0.74, baseY - 8, 0.9, t, 2.1);
+      drawMysticAngel(ctx, w * 0.32, baseY - 88, 0.75, t * 0.3, 1.0, 2);
+      drawMysticAngel(ctx, w * 0.75, h * 0.54 + Math.sin(t) * 14, 0.90, t, 0.8, 0);
+      drawMysticAngel(ctx, w * 0.52 + Math.cos(t * 0.8) * 30, h * 0.28, 0.46, t, 1.9, 1);
     }
 
     function drawColonnadeScene(ctx, w, h, t) {
+      drawMoon(ctx, w * 0.5, h * 0.22, 28);
       var topY = h * 0.44, botY = h * 0.88, cols = 4, step = w / 5;
       ctx.fillStyle = "rgba(241, 245, 249, 0.22)";
       ctx.strokeStyle = "rgba(253, 230, 168, 0.36)"; ctx.lineWidth = 1.6;
@@ -392,16 +493,17 @@
         var cx = step * i;
         ctx.fillRect(cx - 10, topY + 38, 20, botY - (topY + 38));
         ctx.strokeRect(cx - 10, topY + 38, 20, botY - (topY + 38));
-        if (i < cols) {
-          ctx.beginPath(); ctx.arc(cx + step * 0.5, topY + 38, step * 0.5 - 10, Math.PI, 0); ctx.stroke();
-        }
+        if (i < cols) { ctx.beginPath(); ctx.arc(cx + step * 0.5, topY + 38, step * 0.5 - 10, Math.PI, 0); ctx.stroke(); }
       }
-      drawAngel(ctx, w * 0.5, h * 0.58, 0.92, t, 1.5);
+      drawCandle(ctx, step * 2, botY - 4, 1.0, t, 0.5);
+      drawCandle(ctx, step * 3, botY - 4, 1.0, t, 2.4);
+      drawMysticAngel(ctx, w * 0.5, h * 0.56 + Math.sin(t) * 10, 0.92, t, 1.5, 0);
+      drawMysticAngel(ctx, w * 0.22, h * 0.34 + Math.cos(t * 1.2) * 14, 0.52, t, 0.4, 2);
+      drawMysticAngel(ctx, w * 0.78, h * 0.34 + Math.sin(t * 1.2) * 14, 0.52, t, 2.1, 1);
     }
-
     var goldDust = [], snowFlakes = [];
-    for (var g = 0; g < 26; g++) goldDust.push({ x: Math.random(), y: Math.random(), r: 1.0 + Math.random() * 2.0, s: 0.0004 + Math.random() * 0.0008 });
-    for (var s = 0; s < 42; s++) snowFlakes.push({ x: Math.random(), y: Math.random(), r: 1.2 + Math.random() * 2.5, vy: 0.0006 + Math.random() * 0.0012, vx: (Math.random() - 0.5) * 0.0004, ph: Math.random() * 6.28 });
+    for (var g = 0; g < 28; g++) goldDust.push({ x: Math.random(), y: Math.random(), r: 1.0 + Math.random() * 2.0, s: 0.0004 + Math.random() * 0.0008 });
+    for (var s = 0; s < 58; s++) snowFlakes.push({ x: Math.random(), y: Math.random(), r: 1.1 + Math.random() * 2.6, vy: 0.0007 + Math.random() * 0.0014, vx: (Math.random() - 0.5) * 0.0005, ph: Math.random() * 6.28 });
 
     function animateBg(nowMs) {
       var cvs = document.getElementById("sceneCanvas");
@@ -412,20 +514,20 @@
         if (cvs.width !== w * dpr || cvs.height !== h * dpr) { cvs.width = w * dpr; cvs.height = h * dpr; }
         ctx.save(); ctx.scale(dpr, dpr); ctx.clearRect(0, 0, w, h);
         var t = nowMs * 0.001;
-        if (currentTab === "core") drawCathedralScene(ctx, w, h, t);
+        if (currentTab === "core") drawSnowValleyScene(ctx, w, h, t);
         else if (currentTab === "trinity") drawMemorialScene(ctx, w, h, t);
         else drawColonnadeScene(ctx, w, h, t);
 
         goldDust.forEach(function(p) {
           p.y -= p.s; if (p.y < 0) { p.y = 1; p.x = Math.random(); }
-          ctx.fillStyle = "rgba(253, 230, 168, 0.55)";
+          ctx.fillStyle = "rgba(253, 230, 168, 0.58)";
           ctx.beginPath(); ctx.arc(p.x * w, p.y * h, p.r, 0, Math.PI * 2); ctx.fill();
         });
         snowFlakes.forEach(function(f) {
-          f.y += f.vy; f.x += f.vx + Math.sin(t * 1.2 + f.ph) * 0.00025;
+          f.y += f.vy; f.x += f.vx + Math.sin(t * 1.3 + f.ph) * 0.0003;
           if (f.y > 1) { f.y = -0.02; f.x = Math.random(); }
           if (f.x > 1) f.x = 0; if (f.x < 0) f.x = 1;
-          ctx.fillStyle = "rgba(224, 242, 254, 0.78)";
+          ctx.fillStyle = "rgba(224, 242, 254, 0.82)";
           ctx.beginPath(); ctx.arc(f.x * w, f.y * h, f.r, 0, Math.PI * 2); ctx.fill();
         });
         ctx.restore();
@@ -434,6 +536,7 @@
       requestAnimationFrame(animateBg);
     }
     requestAnimationFrame(animateBg);
+
     function getRadarCoins() {
       var list = (latestState.telemetry && latestState.telemetry.radar_coins) || [];
       if (list.length > 0) return list;
@@ -451,9 +554,9 @@
         field: "I. СИЛОВОЕ ПОЛЕ ЗАХВАТА (ОБЪЁМ × ИМПУЛЬС)",
         spider: "II. ПЯТИОСЕВОЙ КВАНТОВЫЙ РАДАР СФЕРЫ",
         vol: "III. ТЕРМИНАЛ ДИСПЕРСИИ И 24 ОКНА МСК",
-        regime: "IV. ВЕКТОР ЭФИРА И ПОТОК ЛИКВИДНОСТИ",
-        fng: "V. БАРОМЕТР СТРАХА И ЖАДНОСТИ СФЕРЫ",
-        sync: "VI. ТОПОЛОГИЧЕСКАЯ СИНХРОНИЗАЦИЯ СЕТИ"
+        regime: "IV. ВЕКТОР ПОТОКА ЛИКВИДНОСТИ (BTC)",
+        fng: "V. СПИДОМЕТР СТРАХА И ЖАДНОСТИ СФЕРЫ",
+        sync: "VI. ГРАФ ТОПОЛОГИЧЕСКОЙ СИНХРОНИЗАЦИИ"
       };
       document.getElementById("rModalTitle").textContent = titles[type] || "КВАНТОВЫЙ РАДАР";
       var coins = getRadarCoins();
@@ -463,9 +566,7 @@
         bar.innerHTML = coins.map(function(c, idx) {
           return '<button class="coin-pill ' + (idx === 0 ? 'active' : '') + '" onclick="selectRadarCoin(' + idx + ')">🪽 ' + c.sym + ' (' + (c.imp >= 0 ? '+' : '') + c.imp + '%)</button>';
         }).join("");
-      } else {
-        bar.style.display = "none";
-      }
+      } else { bar.style.display = "none"; }
       document.getElementById("radarModal").style.display = "block";
     }
 
@@ -501,13 +602,13 @@
           ctx.beginPath(); ctx.moveTo((w / 6) * g, 0); ctx.lineTo((w / 6) * g, h); ctx.stroke();
           ctx.beginPath(); ctx.moveTo(0, (h / 6) * g); ctx.lineTo(w, (h / 6) * g); ctx.stroke();
         }
-        var zx = w * 0.58, zy = 18, zw = w * 0.38, zh = h * 0.28;
+        var zx = w * 0.56, zy = 18, zw = w * 0.40, zh = h * 0.28;
         ctx.fillStyle = "rgba(245, 215, 142, 0.22)"; ctx.strokeStyle = "#fde68a";
         ctx.fillRect(zx, zy, zw, zh); ctx.strokeRect(zx, zy, zw, zh);
         ctx.fillStyle = "#fde68a"; ctx.font = "bold 10px sans-serif";
         ctx.fillText("LUX ZONE (РЕЗОНАНС)", zx + 8, zy + 16);
 
-        var px = Math.min(w - 28, Math.max(28, (Math.min(3.2, coin.vx) / 3.2) * (w - 40) + 20));
+        var px = Math.min(w - 36, Math.max(30, (Math.min(3.5, coin.vx) / 3.5) * (w - 60) + 25));
         var py = Math.min(h - 32, Math.max(28, h - (Math.min(4.5, Math.abs(coin.imp)) / 4.5) * (h - 50) - 25));
         ctx.setLineDash([4, 4]); ctx.strokeStyle = "rgba(253, 230, 168, 0.55)";
         ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(zx + zw * 0.5, zy + zh * 0.5); ctx.stroke();
@@ -518,9 +619,10 @@
         ctx.beginPath(); ctx.arc(px, py, pulse, 0, Math.PI * 2); ctx.stroke();
         ctx.fillStyle = "#fde68a"; ctx.beginPath(); ctx.arc(px, py, 4.5, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = "#ffffff"; ctx.font = "bold 11px sans-serif";
-        ctx.fillText(coin.sym + " (" + (coin.imp >= 0 ? "+" : "") + coin.imp + "%)", px + 14, py + 4);
-
-        document.getElementById("radarCaption").innerHTML = "🪽 <b>" + coin.sym + "</b> • Импульс: <b>" + (coin.imp >= 0 ? "+" : "") + coin.imp + "%</b> • Объём: <b>×" + coin.vx + "</b> • Сила Ядра: <b>" + coin.power + "%</b>.<br>Когда вектор входит в золотую область <b>LUX ZONE</b>, открывается луч входа.";
+        var lbl = coin.sym + " (" + (coin.imp >= 0 ? "+" : "") + coin.imp + "%)";
+        var lx = (px > w * 0.68) ? (px - 86) : (px + 14);
+        ctx.fillText(lbl, lx, py + 4);
+        document.getElementById("radarCaption").innerHTML = "🪽 <b>" + coin.sym + "</b> • Импульс: <b>" + (coin.imp >= 0 ? "+" : "") + coin.imp + "%</b> • Объём: <b>×" + coin.vx + "</b> • Сила Ядра: <b>" + coin.power + "%</b>.";
       } else if (activeRadarType === "spider") {
         var cx = w * 0.5, cy = h * 0.52, maxR = Math.min(w, h) * 0.34;
         var labels = ["ИМПУЛЬС", "ОБЪЁМ", "ПОТОК", "СИЛА ЯДРА", "КЛАСТЕР"];
@@ -550,17 +652,58 @@
           ctx.fillText(labels[a3], cx + Math.cos(ang3) * (maxR + 22) - 24, cy + Math.sin(ang3) * (maxR + 16) + 4);
         }
         document.getElementById("radarCaption").innerHTML = "🔮 <b>" + coin.sym + "</b> • Чистота потока: <b>" + coin.eff + "%</b> • Кривизна Риччи: <b>" + (coin.ricci >= 0 ? "+" : "") + coin.ricci + "</b> • Индекс Силы: <b>" + coin.power + "%</b>.";
+      } else if (activeRadarType === "fng") {
+        // Уникальный экран V: Спидометр Страха и Жадности с живой стрелкой
+        var fv = Number(tel.fng_val || 50);
+        var cx2 = w * 0.5, cy2 = h * 0.68, rad = Math.min(w * 0.38, 125);
+        var zones = [[Math.PI, Math.PI * 1.25, "#fb7185"], [Math.PI * 1.25, Math.PI * 1.5, "#f59e0b"], [Math.PI * 1.5, Math.PI * 1.75, "#38bdf8"], [Math.PI * 1.75, Math.PI * 2, "#34d399"]];
+        zones.forEach(function(z) {
+          ctx.strokeStyle = z[2]; ctx.lineWidth = 16; ctx.beginPath(); ctx.arc(cx2, cy2, rad, z[0], z[1]); ctx.stroke();
+        });
+        var needleAng = Math.PI + (fv / 100) * Math.PI + Math.sin(t * 3) * 0.015;
+        ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(cx2, cy2);
+        ctx.lineTo(cx2 + Math.cos(needleAng) * (rad - 12), cy2 + Math.sin(needleAng) * (rad - 12)); ctx.stroke();
+        ctx.fillStyle = "#fde68a"; ctx.beginPath(); ctx.arc(cx2, cy2, 7, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#ffffff"; ctx.font = "900 28px sans-serif"; ctx.textAlign = "center";
+        ctx.fillText(fv + " / 100", cx2, cy2 + 36);
+        ctx.font = "bold 12px sans-serif"; ctx.fillStyle = "#fde68a";
+        ctx.fillText((tel.fng_label || "Neutral").toUpperCase(), cx2, cy2 + 56);
+        ctx.textAlign = "left";
+        document.getElementById("radarCaption").innerHTML = "😱 <b>Барометр Толпы: " + fv + " (" + (tel.fng_label || "Neutral") + ")</b>.<br>При страхе Ядро усиливает выкуп аномальных проливов, а на пике жадности переходит в режим зеркальной разгрузки.";
+      } else if (activeRadarType === "sync") {
+        // Уникальный экран VI: Живой Граф Связей Риччи между 6 активами
+        var sy = Number(tel.net_sync || 0.34);
+        var gx = w * 0.5, gy = h * 0.5, gr = Math.min(w, h) * 0.31;
+        var pts = [];
+        for (var n = 0; n < 6; n++) {
+          var a4 = (n * Math.PI * 2) / 6 + t * 0.18;
+          pts.push({ x: gx + Math.cos(a4) * gr, y: gy + Math.sin(a4) * gr, s: (coins[n] && coins[n].sym) || ("N" + n) });
+        }
+        ctx.strokeStyle = "rgba(125, 211, 252, " + Math.min(0.85, 0.2 + sy) + ")";
+        ctx.lineWidth = 1.4;
+        for (var i = 0; i < 6; i++) {
+          for (var j = i + 1; j < 6; j++) {
+            ctx.beginPath(); ctx.moveTo(pts[i].x, pts[i].y); ctx.lineTo(pts[j].x, pts[j].y); ctx.stroke();
+          }
+        }
+        pts.forEach(function(p) {
+          ctx.fillStyle = "#fde68a"; ctx.beginPath(); ctx.arc(p.x, p.y, 6, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#ffffff"; ctx.font = "bold 10px sans-serif"; ctx.fillText(p.s, p.x + 9, p.y + 3);
+        });
+        document.getElementById("radarCaption").innerHTML = "🕸️ <b>Синхронизация графа сети: " + sy.toFixed(2) + "</b>.<br>Показывает плотность сцепления активов OKX. Отрыв отдельного узла от сети рождает неевклидов импульс возврата.";
+
       } else {
         var disp = Number(tel.dispersion || 0.85);
         var curH = Number(tel.msk_hour || new Date().getHours());
-        ctx.strokeStyle = "#34d399"; ctx.lineWidth = 2.4; ctx.beginPath();
+        ctx.strokeStyle = activeRadarType === "regime" ? "#38bdf8" : "#34d399";
+        ctx.lineWidth = 2.6; ctx.beginPath();
         for (var x3 = 14; x3 < w - 14; x3 += 4) {
           var y3 = h * 0.28 + Math.sin(x3 * 0.035 + t * 2.5) * (10 + disp * 8);
           if (x3 === 14) ctx.moveTo(x3, y3); else ctx.lineTo(x3, y3);
         }
         ctx.stroke();
         ctx.fillStyle = "#fde68a"; ctx.font = "bold 11px sans-serif";
-        ctx.fillText("ДИСПЕРСИЯ СФЕРЫ: " + disp.toFixed(2) + "% • РЕЖИМ: " + (tel.btc_regime || "EQUILIBRIUM"), 14, 24);
+        ctx.fillText("ДИСПЕРСИЯ: " + disp.toFixed(2) + "% • ВЕКТОР: " + (tel.btc_regime || "EQUILIBRIUM"), 14, 24);
         var barY = h * 0.66, barH = 26, boxW = (w - 28) / 24;
         for (var hr = 0; hr < 24; hr++) {
           var bx = 14 + hr * boxW;
@@ -576,7 +719,7 @@
         ctx.fillText("КАРТА 24 ОКОН СУТОК (СЕЙЧАС " + curH + ":00 МСК)", 14, barY - 10);
         ctx.fillStyle = "#94a3b8";
         ctx.fillText("🔵 03:00 Клиринг   🟡 Золотые часы   🔴 Токсичные паузы", 14, barY + 44);
-        document.getElementById("radarCaption").innerHTML = "⚡ <b>Фаза суток: " + curH + ":00 МСК</b> • Страх/Жадность: <b>" + (tel.fng_val || 50) + "</b> • Синхронизация сети: <b>" + Number(tel.net_sync || 0).toFixed(2) + "</b>.";
+        document.getElementById("radarCaption").innerHTML = "⚡ <b>Текущий вектор: " + (tel.btc_regime || "EQUILIBRIUM") + " (" + curH + ":00 МСК)</b>.<br>Ядро автоматически распределяет энергию между пробойными лучами и топологическим возвратом.";
       }
       ctx.restore();
     }
@@ -624,7 +767,6 @@
       });
       ctx.stroke();
     }
-
     async function loadData() {
       try {
         var resp = await fetch("state.json?t=" + Date.now());
@@ -653,6 +795,10 @@
         if (rCoins.length > 0) {
           document.getElementById("topCandLbl").textContent = rCoins[0].sym;
           document.getElementById("topPowerLbl").textContent = "СИЛА " + rCoins[0].power + "%";
+          document.getElementById("candStrip").innerHTML = rCoins.slice(0, 3).map(function(c) {
+            var ic = c.imp >= 0 ? "#34d399" : "#fb7185";
+            return '<div class="cand-chip" onclick="openQuantumRadar(\'field\')"><b style="color:#fde68a">🪽 ' + c.sym + '</b><div style="font-size:11px;font-weight:800;color:' + ic + ';margin-top:2px;">' + (c.imp >= 0 ? '+' : '') + c.imp + '% • ×' + c.vx + '</div><div style="font-size:9.5px;color:#94a3b8;margin-top:2px;">Сила ' + c.power + '%</div></div>';
+          }).join("");
         }
 
         var posObj = st.positions || {}, posKeys = Object.keys(posObj);
