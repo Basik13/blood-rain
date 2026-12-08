@@ -7,28 +7,29 @@
   <script src="https://telegram.org"></script>
   <style>
     :root {
-      --sky-top: #091322;
-      --sky-mid: #142640;
-      --sky-dawn: #2c3545;
-      --gold-glow: rgba(243, 213, 145, 0.28);
-      --glass: rgba(14, 24, 42, 0.68);
-      --glass-card: rgba(248, 250, 252, 0.90);
-      --glass-soft: rgba(255, 255, 255, 0.76);
-      --border-gold: rgba(212, 175, 55, 0.45);
-      --champagne: #b8892d;
-      --champagne-bright: #f5d78e;
-      --ink-dark: #0f172a;
-      --ink-muted: #475569;
-      --emerald: #059669;
-      --rose: #e11d48;
+      --bg-top: #050b16;
+      --bg-mid: #0b1930;
+      --bg-bot: #13284a;
+      --glass-card: rgba(10, 21, 40, 0.74);
+      --glass-box: rgba(16, 33, 62, 0.78);
+      --border-gold: rgba(230, 198, 130, 0.34);
+      --border-gold-strong: rgba(245, 215, 142, 0.62);
+      --gold: #f5d78e;
+      --gold-deep: #d4af37;
+      --sky: #7dd3fc;
+      --text-main: #f8fafc;
+      --text-soft: #94a3b8;
+      --emerald: #34d399;
+      --rose: #fb7185;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body {
-      background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 46%, var(--sky-dawn) 76%, #4a4236 100%);
-      color: var(--ink-dark);
+      background: radial-gradient(circle at 50% 15%, rgba(56, 189, 248, 0.14), transparent 50%),
+                  linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bot) 100%);
+      color: var(--text-main);
       min-height: 100vh;
       overflow-x: hidden;
-      padding: 12px 12px 88px;
+      padding: 12px 12px 90px;
       position: relative;
     }
     #sceneCanvas {
@@ -42,11 +43,11 @@
     #flashOverlay {
       position: fixed;
       inset: 0;
-      background: radial-gradient(circle at 50% 35%, rgba(255, 248, 220, 0.95), rgba(186, 230, 253, 0.45) 60%, transparent 100%);
+      background: radial-gradient(circle at 50% 35%, rgba(255, 250, 230, 0.85), rgba(125, 211, 252, 0.35) 60%, transparent 100%);
       z-index: 55;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.42s ease;
+      transition: opacity 0.4s ease;
     }
     .wrap { position: relative; z-index: 2; max-width: 480px; margin: 0 auto; }
     .header { text-align: center; padding: 8px 8px 14px; margin-bottom: 6px; }
@@ -56,36 +57,34 @@
       font-weight: 800;
       letter-spacing: 1.8px;
       text-transform: uppercase;
-      color: #f5d78e;
-      background: rgba(15, 23, 42, 0.65);
+      color: var(--gold);
+      background: rgba(15, 29, 54, 0.78);
       border: 1px solid var(--border-gold);
       padding: 4px 13px;
       border-radius: 999px;
-      box-shadow: 0 4px 18px rgba(212, 175, 55, 0.25);
+      box-shadow: 0 0 20px rgba(245, 215, 142, 0.22);
       margin-bottom: 6px;
-      backdrop-filter: blur(8px);
+      backdrop-filter: blur(10px);
     }
     .title {
       font-size: 23px;
       font-weight: 900;
       letter-spacing: 1.4px;
-      background: linear-gradient(120deg, #ffffff 10%, #fde68a 52%, #bae6fd 95%);
+      background: linear-gradient(120deg, #ffffff 12%, #fde68a 52%, #7dd3fc 95%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      text-shadow: 0 2px 18px rgba(253, 230, 138, 0.22);
+      text-shadow: 0 4px 24px rgba(245, 215, 142, 0.24);
     }
-    .subtitle { font-size: 11px; color: #cbd5e1; margin-top: 3px; font-weight: 500; }
-
-    /* Матовые бело-золотые карточки на контрастном сумеречно-рассветном небе */
+    .subtitle { font-size: 11px; color: var(--text-soft); margin-top: 3px; }
     .card {
       background: var(--glass-card);
       border: 1px solid var(--border-gold);
       border-radius: 16px;
       padding: 14px;
       margin-bottom: 11px;
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      box-shadow: 0 12px 32px rgba(4, 9, 20, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 12px 32px rgba(2, 6, 18, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12);
     }
     .card-head {
       display: flex;
@@ -93,75 +92,72 @@
       align-items: center;
       font-size: 10.5px;
       font-weight: 800;
-      color: #9a6e1d;
+      color: var(--gold);
       text-transform: uppercase;
       letter-spacing: 1.1px;
       margin-bottom: 9px;
     }
     .bal-row { display: flex; justify-content: space-between; align-items: baseline; }
-    .bal-val { font-size: 30px; font-weight: 900; color: #0f172a; letter-spacing: -0.6px; }
+    .bal-val { font-size: 30px; font-weight: 900; color: #ffffff; letter-spacing: -0.5px; text-shadow: 0 0 20px rgba(245, 215, 142, 0.22); }
     .pill { font-size: 12.5px; font-weight: 800; padding: 4px 10px; border-radius: 9px; }
-    .pos { color: #047857; background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.3); }
-    .neg { color: #be123c; background: rgba(244, 63, 94, 0.14); border: 1px solid rgba(244, 63, 94, 0.3); }
+    .pos { color: var(--emerald); background: rgba(52, 211, 153, 0.14); border: 1px solid rgba(52, 211, 153, 0.32); }
+    .neg { color: var(--rose); background: rgba(251, 113, 133, 0.14); border: 1px solid rgba(251, 113, 133, 0.32); }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
     .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 8px; }
     .stat-box {
-      background: rgba(255, 255, 255, 0.85);
-      border: 1px solid rgba(212, 175, 55, 0.28);
+      background: var(--glass-box);
+      border: 1px solid rgba(230, 198, 130, 0.24);
       border-radius: 12px;
       padding: 8px 6px;
       text-align: center;
-      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      transition: transform 0.16s ease, border-color 0.2s ease;
     }
-    .stat-box.tap { cursor: pointer; box-shadow: 0 3px 10px rgba(184, 137, 45, 0.08); }
-    .stat-box.tap:active { transform: scale(0.96); }
-    .stat-lbl { font-size: 9.5px; color: var(--ink-muted); font-weight: 700; }
-    .stat-num { font-size: 12.5px; font-weight: 800; margin-top: 2px; color: #0f172a; }
+    .stat-box.tap { cursor: pointer; }
+    .stat-box.tap:active { transform: scale(0.96); border-color: var(--border-gold-strong); }
+    .stat-lbl { font-size: 9.5px; color: var(--text-soft); font-weight: 600; }
+    .stat-num { font-size: 12.5px; font-weight: 800; margin-top: 3px; color: #ffffff; }
     #eqChart { width: 100%; height: 95px; display: block; margin-top: 8px; }
-
     .tab-page { display: none; animation: fadeIn 0.32s ease; }
     .tab-page.active { display: block; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-
     .item {
       display: flex;
       justify-content: space-between;
       align-items: center;
       padding: 9px 0;
-      border-bottom: 1px solid rgba(212, 175, 55, 0.22);
+      border-bottom: 1px solid rgba(230, 198, 130, 0.16);
       font-size: 12px;
+      color: var(--text-main);
     }
     .item:last-child { border-bottom: none; }
     .tag { font-size: 9.5px; padding: 2px 6px; border-radius: 5px; font-weight: 800; margin-left: 5px; }
-    .tag-long { background: rgba(16, 185, 129, 0.16); color: #047857; }
-    .tag-short { background: rgba(244, 63, 94, 0.15); color: #be123c; }
-    .tag-src { background: rgba(212, 175, 55, 0.22); color: #8c6419; }
-    .empty { text-align: center; color: var(--ink-muted); font-size: 12px; padding: 14px 0; }
-
-    /* Полноэкранный квантовый радар */
+    .tag-long { background: rgba(52, 211, 153, 0.16); color: var(--emerald); }
+    .tag-short { background: rgba(251, 113, 133, 0.16); color: var(--rose); }
+    .tag-src { background: rgba(245, 215, 142, 0.18); color: var(--gold); }
+    .empty { text-align: center; color: var(--text-soft); font-size: 12px; padding: 14px 0; }
     #radarModal {
       display: none;
       position: fixed;
       inset: 0;
       z-index: 65;
-      background: linear-gradient(180deg, #091322 0%, #142640 55%, #2c261d 100%);
+      background: radial-gradient(circle at 50% 20%, #102546, #050b16 80%);
       padding: 14px 12px 24px;
       overflow-y: auto;
-      color: #f8fafc;
+      color: var(--text-main);
     }
     .radar-frame {
       max-width: 480px;
       margin: 0 auto;
-      background: rgba(15, 23, 42, 0.82);
+      background: rgba(10, 21, 40, 0.88);
       border: 1px solid var(--border-gold);
       border-radius: 18px;
       padding: 14px;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.7);
     }
     .coin-pills { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 10px; }
     .coin-pill {
-      border: 1px solid rgba(212, 175, 55, 0.35);
-      background: rgba(30, 41, 59, 0.8);
+      border: 1px solid rgba(230, 198, 130, 0.32);
+      background: rgba(16, 33, 62, 0.9);
       color: #e2e8f0;
       font-size: 10.5px;
       font-weight: 700;
@@ -171,23 +167,21 @@
     }
     .coin-pill.active {
       background: linear-gradient(135deg, #fde68a, #d4af37);
-      color: #0f172a;
-      border-color: #fff;
+      color: #050b16;
+      border-color: #ffffff;
     }
-
-    /* Пульт и переключатели */
-    .ctrl-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid rgba(212, 175, 55, 0.2); }
+    .ctrl-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid rgba(230, 198, 130, 0.16); }
     .ctrl-row:last-child { border-bottom: none; }
-    .toggle { width: 44px; height: 24px; border-radius: 999px; background: #cbd5e1; position: relative; cursor: pointer; transition: 0.25s; border: 1px solid var(--border-gold); }
-    .toggle.on { background: linear-gradient(90deg, #e6c88a, #b8892d); }
-    .toggle::after { content: ""; position: absolute; width: 18px; height: 18px; border-radius: 50%; background: #fff; top: 2px; left: 2px; transition: 0.25s; box-shadow: 0 2px 4px rgba(0,0,0,0.25); }
+    .toggle { width: 44px; height: 24px; border-radius: 999px; background: #1e293b; position: relative; cursor: pointer; transition: 0.25s; border: 1px solid var(--border-gold); }
+    .toggle.on { background: linear-gradient(90deg, #f5d78e, #b8892d); }
+    .toggle::after { content: ""; position: absolute; width: 18px; height: 18px; border-radius: 50%; background: #ffffff; top: 2px; left: 2px; transition: 0.25s; }
     .toggle.on::after { left: 22px; }
     .btn-gold {
-      width: 100%; border: 1px solid var(--border-gold);
-      background: linear-gradient(135deg, #fffbeb, #f3dca8);
-      color: #7c5612; font-weight: 800; font-size: 12.5px;
+      width: 100%; border: 1px solid var(--border-gold-strong);
+      background: linear-gradient(135deg, #f5d78e, #d4af37);
+      color: #050b16; font-weight: 800; font-size: 12.5px;
       padding: 11px; border-radius: 12px; cursor: pointer;
-      box-shadow: 0 6px 16px rgba(197, 160, 89, 0.22);
+      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.28);
       margin-top: 8px;
     }
     .nav-bar {
@@ -196,7 +190,7 @@
       transform: translateX(-50%);
       width: calc(100% - 20px);
       max-width: 468px;
-      background: rgba(15, 23, 42, 0.88);
+      background: rgba(8, 17, 34, 0.92);
       border: 1px solid var(--border-gold);
       border-radius: 18px;
       padding: 5px;
@@ -205,7 +199,7 @@
       gap: 4px;
       z-index: 25;
       backdrop-filter: blur(16px);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
     }
     .nav-btn {
       border: none;
@@ -214,15 +208,15 @@
       border-radius: 12px;
       font-size: 10.5px;
       font-weight: 700;
-      color: #cbd5e1;
+      color: var(--text-soft);
       cursor: pointer;
       transition: all 0.25s ease;
     }
     .nav-btn.active {
-      background: linear-gradient(135deg, #fef3c7, #e6c88a);
-      color: #0f172a;
+      background: linear-gradient(135deg, #fde68a, #d4af37);
+      color: #050b16;
       font-weight: 800;
-      box-shadow: 0 4px 12px rgba(212, 175, 55, 0.35);
+      box-shadow: 0 4px 14px rgba(245, 215, 142, 0.35);
     }
   </style>
 </head>
@@ -273,11 +267,11 @@
         <div class="grid-3">
           <div class="stat-box tap" onclick="openQuantumRadar('field')">
             <div class="stat-lbl">I. Силовое Поле ↗</div>
-            <div class="stat-num" id="topCandLbl" style="color:#9a6e1d">СКАН...</div>
+            <div class="stat-num" id="topCandLbl" style="color:var(--gold)">СКАН...</div>
           </div>
           <div class="stat-box tap" onclick="openQuantumRadar('spider')">
             <div class="stat-lbl">II. Радар 5 Осей ↗</div>
-            <div class="stat-num" id="topPowerLbl" style="color:#9a6e1d">СФЕРА</div>
+            <div class="stat-num" id="topPowerLbl" style="color:var(--gold)">СФЕРА</div>
           </div>
           <div class="stat-box tap" onclick="openQuantumRadar('vol')">
             <div class="stat-lbl">III. Окна МСК ↗</div>
@@ -308,13 +302,12 @@
         <div id="posList"><div class="empty">Ожидание резонанса световых лучей...</div></div>
       </div>
     </div>
-
     <!-- ВКЛАДКА 2: ТРИНИТИ L2 (ПОДРОБНЫЙ ЖИВОЙ АРБИТРАЖ) -->
     <div id="tab-trinity" class="tab-page">
       <div class="card">
         <div class="card-head">
           <span>⚡ Микро-Крыло TRINITY LUX (Shadow)</span>
-          <span id="trinBal" style="font-weight:900;color:#0f172a">1000.00 $</span>
+          <span id="trinBal" style="font-weight:900;color:#ffffff">1000.00 $</span>
         </div>
         <div class="grid-3">
           <div class="stat-box">
@@ -333,11 +326,11 @@
         <div class="grid-2">
           <div class="stat-box">
             <div class="stat-lbl">Пик спреда Binance ↔ OKX</div>
-            <div class="stat-num" id="trinLeadVal" style="color:#9a6e1d">0.000%</div>
+            <div class="stat-num" id="trinLeadVal" style="color:var(--gold)">0.000%</div>
           </div>
           <div class="stat-box">
             <div class="stat-lbl">Перекос стакана L2 (20 ур.)</div>
-            <div class="stat-num" id="trinL2Val" style="color:#047857">1.00×</div>
+            <div class="stat-num" id="trinL2Val" style="color:var(--emerald)">1.00×</div>
           </div>
         </div>
       </div>
@@ -348,15 +341,15 @@
           <span>3-LAYER EDGE</span>
         </div>
         <div class="item">
-          <div><b>1. Опережающий импульс лидера</b><br><span style="color:var(--ink-muted);font-size:11px;">Фиксация резкого сдвига спота Binance до перестановки лимитов на OKX</span></div>
+          <div><b>1. Опережающий импульс лидера</b><br><span style="color:var(--text-soft);font-size:11px;">Фиксация резкого сдвига спота Binance до перестановки лимитов на OKX</span></div>
           <span class="tag tag-src">СЛОЙ I</span>
         </div>
         <div class="item">
-          <div><b>2. Вакуум глубины стакана L2</b><br><span style="color:var(--ink-muted);font-size:11px;">Проверка 20 уровней книги заявок на отсутствие встречных плит</span></div>
+          <div><b>2. Вакуум глубины стакана L2</b><br><span style="color:var(--text-soft);font-size:11px;">Проверка 20 уровней книги заявок на отсутствие встречных плит</span></div>
           <span class="tag tag-src">СЛОЙ II</span>
         </div>
         <div class="item">
-          <div><b>3. Натяжение Спот–Фьючерс Базиса</b><br><span style="color:var(--ink-muted);font-size:11px;">Схлопывание ценового разрыва между спотовым и фьючерсным стаканом</span></div>
+          <div><b>3. Натяжение Спот–Фьючерс Базиса</b><br><span style="color:var(--text-soft);font-size:11px;">Схлопывание ценового разрыва между спотовым и фьючерсным стаканом</span></div>
           <span class="tag tag-src">СЛОЙ III</span>
         </div>
       </div>
@@ -369,6 +362,7 @@
         <div id="trinList"><div class="empty">Сканирование стаканов в начале каждого часа...</div></div>
       </div>
     </div>
+
     <!-- ВКЛАДКА 3: ЛЕТОПИСЬ (БЕЗ РАСКРЫТИЯ СЕКРЕТНЫХ ЦИФР) -->
     <div id="tab-chronicles" class="tab-page">
       <div class="card">
@@ -379,28 +373,28 @@
         <div class="item">
           <div>
             <b>⚡ Закон Ламинарного Потока (TREND)</b><br>
-            <span style="color:var(--ink-muted);font-size:11px;line-height:1.4;">Отделяет истинный направленный вектор с фрактальной памятью от хаотичного шума толпы.</span>
+            <span style="color:var(--text-soft);font-size:11px;line-height:1.4;">Отделяет истинный направленный вектор с фрактальной памятью от хаотичного шума толпы.</span>
           </div>
           <span class="tag tag-src">ЛУЧ I</span>
         </div>
         <div class="item">
           <div>
             <b>🕳️ Закон Топологического Возврата (RICCI_L)</b><br>
-            <span style="color:var(--ink-muted);font-size:11px;line-height:1.4;">Измеряет искривление графа ликвидности и выкупает аномальный отрыв актива от своего кластера.</span>
+            <span style="color:var(--text-soft);font-size:11px;line-height:1.4;">Измеряет искривление графа ликвидности и выкупает аномальный отрыв актива от своего кластера.</span>
           </div>
           <span class="tag tag-src">ЛУЧ II</span>
         </div>
         <div class="item">
           <div>
             <b>🕒 Закон Биржевого Клиринга (CLEAR_03)</b><br>
-            <span style="color:var(--ink-muted);font-size:11px;line-height:1.4;">Использует институциональный перелом ликвидности в момент ночного расчёта ставок.</span>
+            <span style="color:var(--text-soft);font-size:11px;line-height:1.4;">Использует институциональный перелом ликвидности в момент ночного расчёта ставок.</span>
           </div>
           <span class="tag tag-src">ЛУЧ III</span>
         </div>
         <div class="item">
           <div>
             <b>🔻 Закон Зеркальной Разгрузки (RICCI_S)</b><br>
-            <span style="color:var(--ink-muted);font-size:11px;line-height:1.4;">Фиксирует перегрев эйфории и сжатие кластера на пике жадности участников рынка.</span>
+            <span style="color:var(--text-soft);font-size:11px;line-height:1.4;">Фиксирует перегрев эйфории и сжатие кластера на пике жадности участников рынка.</span>
           </div>
           <span class="tag tag-src">ЛУЧ IV</span>
         </div>
@@ -419,12 +413,12 @@
     <div id="tab-control" class="tab-page">
       <div id="pinLockCard" class="card" style="text-align:center;padding:22px 16px;">
         <div style="font-size:28px;margin-bottom:6px;">🔐</div>
-        <div style="font-size:15px;font-weight:800;color:#0f172a;margin-bottom:4px;">Доступ к Пульту Архангела</div>
-        <div style="font-size:11.5px;color:var(--ink-muted);margin-bottom:14px;">Введите код доступа владельца (по умолчанию: 1313)</div>
-        <input id="pinInput" type="password" maxlength="6" placeholder="••••" style="width:140px;text-align:center;font-size:20px;letter-spacing:6px;padding:8px;border-radius:12px;border:1px solid var(--border-gold);background:#fff;color:#0f172a;font-weight:800;" />
+        <div style="font-size:15px;font-weight:800;color:#ffffff;margin-bottom:4px;">Доступ к Пульту Архангела</div>
+        <div style="font-size:11.5px;color:var(--text-soft);margin-bottom:14px;">Введите код доступа владельца (по умолчанию: 1313)</div>
+        <input id="pinInput" type="password" maxlength="6" placeholder="••••" style="width:140px;text-align:center;font-size:20px;letter-spacing:6px;padding:8px;border-radius:12px;border:1px solid var(--border-gold);background:rgba(5,11,22,0.9);color:#fde68a;font-weight:800;" />
         <br>
         <button class="btn-gold" style="width:180px;margin-top:12px;" onclick="unlockControl()">🪽 Открыть Пульт</button>
-        <div id="pinErr" style="color:#be123c;font-size:11px;margin-top:8px;display:none;">Неверный код доступа</div>
+        <div id="pinErr" style="color:var(--rose);font-size:11px;margin-top:8px;display:none;">Неверный код доступа</div>
       </div>
 
       <div id="ctrlBody" style="display:none;">
@@ -436,33 +430,33 @@
           <div class="ctrl-row">
             <div>
               <b>Боевой контур OKX (LIVE)</b><br>
-              <span style="font-size:11px;color:var(--ink-muted);">Переключение с симуляции на реальные ордера</span>
+              <span style="font-size:11px;color:var(--text-soft);">Переключение с симуляции на реальные ордера</span>
             </div>
             <div class="toggle" id="tgLive" onclick="toggleCtrl('live')"></div>
           </div>
           <div class="ctrl-row">
             <div>
               <b>Контур 🕒 Ночного Клиринга</b><br>
-              <span style="font-size:11px;color:var(--ink-muted);">Перехват разворота на ночном расчёте OKX</span>
+              <span style="font-size:11px;color:var(--text-soft);">Перехват разворота на ночном расчёте OKX</span>
             </div>
             <div class="toggle on" id="tgC03" onclick="toggleCtrl('c03')"></div>
           </div>
           <div class="ctrl-row">
             <div>
               <b>Контур 🕳️ Топологии Риччи (L+S)</b><br>
-              <span style="font-size:11px;color:var(--ink-muted);">Двусторонний граф кривизны ликвидности</span>
+              <span style="font-size:11px;color:var(--text-soft);">Двусторонний граф кривизны ликвидности</span>
             </div>
             <div class="toggle on" id="tgRicci" onclick="toggleCtrl('ricci')"></div>
           </div>
           <div class="ctrl-row">
             <div>
               <b>Микро-крыло ⚡ TRINITY LUX L2</b><br>
-              <span style="font-size:11px;color:var(--ink-muted);">Охота за межбиржевыми спредами и стаканом</span>
+              <span style="font-size:11px;color:var(--text-soft);">Охота за межбиржевыми спредами и стаканом</span>
             </div>
             <div class="toggle on" id="tgTrin" onclick="toggleCtrl('trin')"></div>
           </div>
           <button class="btn-gold" onclick="copyConfigPreset()">📋 Скопировать пресет конфигурации для GitHub</button>
-          <div id="copyNotice" style="text-align:center;font-size:11px;color:#047857;margin-top:6px;display:none;">✓ Конфигурация скопирована в буфер</div>
+          <div id="copyNotice" style="text-align:center;font-size:11px;color:var(--emerald);margin-top:6px;display:none;">✓ Конфигурация скопирована в буфер</div>
         </div>
       </div>
     </div>
@@ -473,11 +467,11 @@
     <div class="radar-frame">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
         <span id="rModalTitle" style="font-size:11px;font-weight:800;letter-spacing:1.2px;color:#fde68a;text-transform:uppercase;">КВАНТОВЫЙ РАДАР</span>
-        <button onclick="closeQuantumRadar()" style="border:1px solid var(--border-gold);background:rgba(30,41,59,0.9);color:#fde68a;font-weight:800;padding:5px 12px;border-radius:10px;cursor:pointer;">✕ ВЫХОД</button>
+        <button onclick="closeQuantumRadar()" style="border:1px solid var(--border-gold);background:rgba(16,33,62,0.95);color:#fde68a;font-weight:800;padding:5px 12px;border-radius:10px;cursor:pointer;">✕ ВЫХОД</button>
       </div>
-      <canvas id="radarCanvas" style="width:100%;height:330px;display:block;border-radius:12px;background:rgba(9,19,34,0.65);border:1px solid rgba(212,175,55,0.25);"></canvas>
+      <canvas id="radarCanvas" style="width:100%;height:330px;display:block;border-radius:12px;background:rgba(5,11,22,0.75);border:1px solid rgba(230,198,130,0.28);"></canvas>
       <div id="radarCoinsBar" class="coin-pills"></div>
-      <div id="radarCaption" style="margin-top:12px;padding:10px;border-radius:12px;background:rgba(30,41,59,0.75);border:1px solid rgba(212,175,55,0.25);font-size:12px;line-height:1.5;color:#e2e8f0;"></div>
+      <div id="radarCaption" style="margin-top:12px;padding:10px;border-radius:12px;background:rgba(16,33,62,0.85);border:1px solid rgba(230,198,130,0.25);font-size:12px;line-height:1.5;color:#e2e8f0;"></div>
     </div>
   </div>
 
@@ -493,58 +487,55 @@
       window.Telegram.WebApp.expand();
     }
 
-    let currentTab = "core";
-    let latestState = {};
-    let activeRadarType = null;
-    let selectedCoinIdx = 0;
-    const ctrlState = { live: false, c03: true, ricci: true, trin: true };
+    var currentTab = "core";
+    var latestState = {};
+    var activeRadarType = null;
+    var selectedCoinIdx = 0;
+    var ctrlState = { live: false, c03: true, ricci: true, trin: true };
 
     function switchTab(tab) {
       if (tab === currentTab) return;
-      const flash = document.getElementById("flashOverlay");
+      var flash = document.getElementById("flashOverlay");
       flash.style.opacity = "1";
-      setTimeout(() => { flash.style.opacity = "0"; }, 380);
+      setTimeout(function() { flash.style.opacity = "0"; }, 360);
       currentTab = tab;
-      document.querySelectorAll(".tab-page").forEach(el => el.classList.remove("active"));
-      document.querySelectorAll(".nav-btn").forEach(el => el.classList.remove("active"));
+      document.querySelectorAll(".tab-page").forEach(function(el) { el.classList.remove("active"); });
+      document.querySelectorAll(".nav-btn").forEach(function(el) { el.classList.remove("active"); });
       document.getElementById("tab-" + tab).classList.add("active");
       document.getElementById("btn-" + tab).classList.add("active");
     }
 
-    // Детализированный ангел: 7 маховых перьев на крыле, хитон, золотой нимб и светящиеся глаза
     function drawAngel(ctx, x, y, scale, t, phase) {
       ctx.save();
       ctx.translate(x, y + Math.sin(t * 1.4 + phase) * 9);
       ctx.scale(scale, scale);
 
-      const flap = Math.sin(t * 2.3 + phase) * 0.25;
+      var flap = Math.sin(t * 2.3 + phase) * 0.25;
 
-      // Объёмное золотисто-небесное сияние вокруг фигуры
-      const aura = ctx.createRadialGradient(0, -10, 4, 0, -10, 82);
-      aura.addColorStop(0, "rgba(255, 248, 220, 0.55)");
-      aura.addColorStop(0.55, "rgba(212, 175, 55, 0.20)");
+      var aura = ctx.createRadialGradient(0, -10, 4, 0, -10, 86);
+      aura.addColorStop(0, "rgba(255, 248, 220, 0.42)");
+      aura.addColorStop(0.55, "rgba(212, 175, 55, 0.16)");
       aura.addColorStop(1, "rgba(255, 255, 255, 0)");
       ctx.fillStyle = aura;
       ctx.beginPath();
-      ctx.arc(0, -10, 82, 0, Math.PI * 2);
+      ctx.arc(0, -10, 86, 0, Math.PI * 2);
       ctx.fill();
 
-      // Два крыла по 7 маховых перьев с золотой окантовкой
-      [-1, 1].forEach(dir => {
+      [-1, 1].forEach(function(dir) {
         ctx.save();
         ctx.scale(dir, 1);
         ctx.rotate(-0.2 + flap);
-        for (let f = 0; f < 7; f++) {
-          const ang = -0.38 + f * 0.17;
-          const len = 74 - f * 6.8;
+        for (var f = 0; f < 7; f++) {
+          var ang = -0.38 + f * 0.17;
+          var len = 76 - f * 6.8;
           ctx.save();
           ctx.rotate(ang);
-          const wGrad = ctx.createLinearGradient(0, 0, len, 12);
-          wGrad.addColorStop(0, "rgba(255, 255, 255, 0.96)");
-          wGrad.addColorStop(0.65, "rgba(253, 230, 168, 0.82)");
-          wGrad.addColorStop(1, "rgba(212, 175, 55, 0.15)");
+          var wGrad = ctx.createLinearGradient(0, 0, len, 12);
+          wGrad.addColorStop(0, "rgba(255, 255, 255, 0.95)");
+          wGrad.addColorStop(0.65, "rgba(253, 230, 168, 0.78)");
+          wGrad.addColorStop(1, "rgba(212, 175, 55, 0.12)");
           ctx.fillStyle = wGrad;
-          ctx.strokeStyle = "rgba(253, 224, 71, 0.45)";
+          ctx.strokeStyle = "rgba(253, 224, 71, 0.42)";
           ctx.lineWidth = 0.7;
           ctx.beginPath();
           ctx.moveTo(4, -2);
@@ -558,10 +549,9 @@
         ctx.restore();
       });
 
-      // Струящееся одеяние (хитон)
-      const robeGrad = ctx.createLinearGradient(0, -24, 0, 52);
-      robeGrad.addColorStop(0, "rgba(255, 255, 255, 0.96)");
-      robeGrad.addColorStop(0.65, "rgba(226, 238, 252, 0.82)");
+      var robeGrad = ctx.createLinearGradient(0, -24, 0, 52);
+      robeGrad.addColorStop(0, "rgba(255, 255, 255, 0.95)");
+      robeGrad.addColorStop(0.65, "rgba(226, 238, 252, 0.78)");
       robeGrad.addColorStop(1, "rgba(255, 255, 255, 0)");
       ctx.fillStyle = robeGrad;
       ctx.beginPath();
@@ -572,17 +562,15 @@
       ctx.closePath();
       ctx.fill();
 
-      // Капюшон и тень лица
       ctx.fillStyle = "rgba(241, 245, 249, 0.95)";
       ctx.beginPath();
       ctx.arc(0, -29, 9, 0, Math.PI * 2);
       ctx.fill();
-      ctx.fillStyle = "rgba(15, 23, 42, 0.72)";
+      ctx.fillStyle = "rgba(15, 23, 42, 0.75)";
       ctx.beginPath();
       ctx.ellipse(0, -28.5, 5.4, 6.4, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      // Светящиеся золотые глаза
       ctx.fillStyle = "#fef08a";
       ctx.shadowColor = "#fde047";
       ctx.shadowBlur = 8;
@@ -592,7 +580,6 @@
       ctx.fill();
       ctx.shadowBlur = 0;
 
-      // Светящийся золотой нимб над головой
       ctx.strokeStyle = "#fde68a";
       ctx.lineWidth = 2.2;
       ctx.shadowColor = "#f59e0b";
@@ -604,15 +591,13 @@
       ctx.restore();
     }
 
-    // Сцена 1: Православный собор в рассветном тумане и парящие ангелы
     function drawCathedralScene(ctx, w, h, t) {
-      const cx = w * 0.5;
-      const baseY = h * 0.86;
-      // Косые лучи рассвета
-      for (let r = 0; r < 5; r++) {
-        const rx = w * (0.14 + r * 0.18) + Math.sin(t * 0.25 + r) * 14;
-        const ray = ctx.createLinearGradient(rx, 0, rx + 85, baseY);
-        ray.addColorStop(0, "rgba(253, 230, 168, 0.22)");
+      var cx = w * 0.5;
+      var baseY = h * 0.88;
+      for (var r = 0; r < 5; r++) {
+        var rx = w * (0.14 + r * 0.18) + Math.sin(t * 0.25 + r) * 14;
+        var ray = ctx.createLinearGradient(rx, 0, rx + 85, baseY);
+        ray.addColorStop(0, "rgba(253, 230, 168, 0.14)");
         ray.addColorStop(1, "rgba(255, 255, 255, 0)");
         ctx.fillStyle = ray;
         ctx.beginPath();
@@ -621,27 +606,26 @@
         ctx.closePath();
         ctx.fill();
       }
-      // Золотое зарево за храмом
-      const glow = ctx.createRadialGradient(cx, baseY - 70, 12, cx, baseY - 70, 175);
-      glow.addColorStop(0, "rgba(253, 224, 130, 0.48)");
-      glow.addColorStop(0.6, "rgba(212, 175, 55, 0.16)");
+      var glow = ctx.createRadialGradient(cx, baseY - 70, 12, cx, baseY - 70, 175);
+      glow.addColorStop(0, "rgba(253, 224, 130, 0.34)");
+      glow.addColorStop(0.6, "rgba(212, 175, 55, 0.12)");
       glow.addColorStop(1, "rgba(255, 255, 255, 0)");
       ctx.fillStyle = glow;
       ctx.beginPath();
       ctx.arc(cx, baseY - 70, 175, 0, Math.PI * 2);
       ctx.fill();
 
-      // Силуэт храма с центральным и боковыми куполами
-      ctx.fillStyle = "rgba(226, 232, 240, 0.32)";
-      ctx.strokeStyle = "rgba(253, 230, 168, 0.45)";
+      ctx.fillStyle = "rgba(226, 232, 240, 0.22)";
+      ctx.strokeStyle = "rgba(253, 230, 168, 0.38)";
       ctx.lineWidth = 1.2;
       ctx.fillRect(cx - 46, baseY - 82, 92, 82);
       ctx.strokeRect(cx - 46, baseY - 82, 92, 82);
       ctx.fillRect(cx - 18, baseY - 116, 36, 34);
 
-      const domes = [[cx, baseY - 116, 22, 34], [cx - 34, baseY - 82, 12, 20], [cx + 34, baseY - 82, 12, 20]];
-      domes.forEach(([dx, dy, dw, dh]) => {
-        ctx.fillStyle = "rgba(245, 215, 142, 0.65)";
+      var domes = [[cx, baseY - 116, 22, 34], [cx - 34, baseY - 82, 12, 20], [cx + 34, baseY - 82, 12, 20]];
+      domes.forEach(function(item) {
+        var dx = item[0], dy = item[1], dw = item[2], dh = item[3];
+        ctx.fillStyle = "rgba(245, 215, 142, 0.58)";
         ctx.beginPath();
         ctx.moveTo(dx - dw, dy);
         ctx.quadraticCurveTo(dx - dw * 1.15, dy - dh * 0.65, dx, dy - dh);
@@ -655,298 +639,55 @@
         ctx.stroke();
       });
 
-      // Слой утреннего тумана у подножия
-      const fog = ctx.createLinearGradient(0, baseY - 50, 0, h);
-      fog.addColorStop(0, "rgba(203, 213, 225, 0)");
-      fog.addColorStop(1, "rgba(226, 232, 240, 0.42)");
-      ctx.fillStyle = fog;
-      ctx.fillRect(0, baseY - 50, w, h - (baseY - 50));
-
       drawAngel(ctx, w * 0.19, h * 0.56, 0.85, t, 0.2);
       drawAngel(ctx, w * 0.81, h * 0.60, 0.78, t, 2.3);
     }
-    // Сцена 2: Туманный мемориальный сад со статуей ангела на ротонде и крестами
+
     function drawMemorialScene(ctx, w, h, t) {
-      const baseY = h * 0.88;
-      // Готические силуэты каменных крестов в молочном тумане
-      ctx.fillStyle = "rgba(148, 163, 184, 0.28)";
-      ctx.strokeStyle = "rgba(253, 230, 168, 0.28)";
-      [[w * 0.16, baseY - 58, 1.0], [w * 0.66, baseY - 46, 0.82], [w * 0.84, baseY - 72, 1.15]].forEach(([kx, ky, ks]) => {
+      var baseY = h * 0.88;
+      ctx.fillStyle = "rgba(148, 163, 184, 0.22)";
+      var crosses = [[w * 0.16, baseY - 58, 1.0], [w * 0.66, baseY - 46, 0.82], [w * 0.84, baseY - 72, 1.15]];
+      crosses.forEach(function(item) {
+        var kx = item[0], ky = item[1], ks = item[2];
         ctx.fillRect(kx - 4 * ks, ky - 44 * ks, 8 * ks, 44 * ks);
         ctx.fillRect(kx - 16 * ks, ky - 30 * ks, 32 * ks, 8 * ks);
       });
 
-      // Мраморная ротонда со статуей крылатого ангела
-      const rx = w * 0.34;
-      ctx.fillStyle = "rgba(226, 232, 240, 0.32)";
+      var rx = w * 0.34;
+      ctx.fillStyle = "rgba(226, 232, 240, 0.24)";
       ctx.fillRect(rx - 28, baseY - 52, 56, 52);
       ctx.beginPath();
       ctx.arc(rx, baseY - 52, 28, Math.PI, 0);
       ctx.fill();
 
-      const fog = ctx.createLinearGradient(0, baseY - 120, 0, h);
-      fog.addColorStop(0, "rgba(203, 213, 225, 0)");
-      fog.addColorStop(1, "rgba(226, 232, 240, 0.45)");
-      ctx.fillStyle = fog;
-      ctx.fillRect(0, baseY - 120, w, h - (baseY - 120));
-
       drawAngel(ctx, rx, baseY - 102, 0.72, t * 0.25, 1.0);
       drawAngel(ctx, w * 0.74, h * 0.56, 0.90, t, 0.8);
     }
-
-    // Сцена 3: Беломраморная колоннада с арками над облаками
-    function drawColonnadeScene(ctx, w, h, t) {
-      const topY = h * 0.44;
-      const botY = h * 0.88;
-      const cols = 4;
-      const step = w / (cols + 1);
-      ctx.fillStyle = "rgba(241, 245, 249, 0.28)";
-      ctx.strokeStyle = "rgba(253, 230, 168, 0.42)";
-      ctx.lineWidth = 1.6;
-
-      for (let i = 1; i <= cols; i++) {
-        const cx = step * i;
-        ctx.fillRect(cx - 10, topY + 38, 20, botY - (topY + 38));
-        ctx.strokeRect(cx - 10, topY + 38, 20, botY - (topY + 38));
-        if (i < cols) {
-          ctx.beginPath();
-          ctx.arc(cx + step * 0.5, topY + 38, step * 0.5 - 10, Math.PI, 0);
-          ctx.stroke();
-        }
-      }
-      const sun = ctx.createRadialGradient(w * 0.5, botY - 40, 12, w * 0.5, botY - 40, 180);
-      sun.addColorStop(0, "rgba(253, 224, 130, 0.42)");
-      sun.addColorStop(1, "rgba(255, 255, 255, 0)");
-      ctx.fillStyle = sun;
-      ctx.beginPath();
-      ctx.arc(w * 0.5, botY - 40, 180, 0, Math.PI * 2);
-      ctx.fill();
-
-      drawAngel(ctx, w * 0.5, h * 0.58, 0.92, t, 1.5);
-    }
-
-    const particles = Array.from({ length: 34 }, () => ({
-      x: Math.random(), y: Math.random(), r: 1.1 + Math.random() * 2.2, s: 0.0004 + Math.random() * 0.0009
-    }));
-
-    function animateBg(nowMs) {
-      const cvs = document.getElementById("sceneCanvas");
-      const ctx = cvs.getContext("2d");
-      const dpr = window.devicePixelRatio || 1;
-      const w = window.innerWidth, h = window.innerHeight;
-      if (cvs.width !== w * dpr || cvs.height !== h * dpr) {
-        cvs.width = w * dpr;
-        cvs.height = h * dpr;
-      }
-      ctx.save();
-      ctx.scale(dpr, dpr);
-      ctx.clearRect(0, 0, w, h);
-      const t = nowMs * 0.001;
-
-      if (currentTab === "core") drawCathedralScene(ctx, w, h, t);
-      else if (currentTab === "trinity") drawMemorialScene(ctx, w, h, t);
-      else drawColonnadeScene(ctx, w, h, t);
-
-      particles.forEach(p => {
-        p.y -= p.s;
-        if (p.y < 0) { p.y = 1; p.x = Math.random(); }
-        ctx.fillStyle = "rgba(253, 230, 168, 0.55)";
-        ctx.beginPath();
-        ctx.arc(p.x * w, p.y * h, p.r, 0, Math.PI * 2);
-        ctx.fill();
-      });
-
-      ctx.restore();
-      if (activeRadarType) renderQuantumRadar(t);
-      requestAnimationFrame(animateBg);
-    }
-    requestAnimationFrame(animateBg);
-
-    function getRadarCoins() {
-      const list = (latestState.telemetry && latestState.telemetry.radar_coins) || [];
-      if (list.length > 0) return list;
-      return [
-        { sym: "BTC", imp: 0.85, vx: 1.42, ricci: 0.24, eff: 54, hurst: 64, power: 48 },
-        { sym: "ETH", imp: 1.15, vx: 1.65, ricci: 0.29, eff: 58, hurst: 66, power: 56 },
-        { sym: "SOL", imp: 1.45, vx: 1.90, ricci: 0.34, eff: 61, hurst: 68, power: 64 }
-      ];
-    }
-
-    function openQuantumRadar(type) {
-      activeRadarType = type;
-      selectedCoinIdx = 0;
-      const titles = {
-        field: "I. СИЛОВОЕ ПОЛЕ ЗАХВАТА (ОБЪЁМ × ИМПУЛЬС)",
-        spider: "II. ПЯТИОСЕВОЙ КВАНТОВЫЙ РАДАР СФЕРЫ",
-        vol: "III. ТЕРМИНАЛ ДИСПЕРСИИ И 24 ОКНА МСК",
-        regime: "IV. ВЕКТОР ЭФИРА И ПОТОК ЛИКВИДНОСТИ",
-        fng: "V. БАРОМЕТР СТРАХА И ЖАДНОСТИ СФЕРЫ",
-        sync: "VI. ТОПОЛОГИЧЕСКАЯ СИНХРОНИЗАЦИЯ СЕТИ"
-      };
-      document.getElementById("rModalTitle").textContent = titles[type] || "КВАНТОВЫЙ РАДАР";
-      const coins = getRadarCoins();
-      const bar = document.getElementById("radarCoinsBar");
-      if (type === "field" || type === "spider") {
-        bar.style.display = "flex";
-        bar.innerHTML = coins.map((c, idx) =>
-          `<button class="coin-pill ${idx === 0 ? 'active' : ''}" onclick="selectRadarCoin(${idx})">🪽 ${c.sym} (${c.imp >= 0 ? '+' : ''}${c.imp}%)</button>`
-        ).join("");
-      } else {
-        bar.style.display = "none";
-      }
-      document.getElementById("radarModal").style.display = "block";
-    }
-
-    function selectRadarCoin(idx) {
-      selectedCoinIdx = idx;
-      document.querySelectorAll(".coin-pill").forEach((el, i) => {
-        el.classList.toggle("active", i === idx);
-      });
-    }
-
-    function closeQuantumRadar() {
-      activeRadarType = null;
-      document.getElementById("radarModal").style.display = "none";
-    }
-
-    function renderQuantumRadar(t) {
-      const cvs = document.getElementById("radarCanvas");
-      const ctx = cvs.getContext("2d");
-      const dpr = window.devicePixelRatio || 1;
-      const rect = cvs.getBoundingClientRect();
-      cvs.width = rect.width * dpr;
-      cvs.height = rect.height * dpr;
-      ctx.save();
-      ctx.scale(dpr, dpr);
-      const w = rect.width, h = rect.height;
-      ctx.clearRect(0, 0, w, h);
-
-      const coins = getRadarCoins();
-      const coin = coins[selectedCoinIdx] || coins[0];
-      const tel = latestState.telemetry || {};
-
-      if (activeRadarType === "field") {
-        // Координатная сетка и золотая зона LUX ZONE
-        ctx.strokeStyle = "rgba(212, 175, 55, 0.14)";
-        ctx.lineWidth = 1;
-        for (let g = 1; g < 6; g++) {
-          ctx.beginPath(); ctx.moveTo((w / 6) * g, 0); ctx.lineTo((w / 6) * g, h); ctx.stroke();
-          ctx.beginPath(); ctx.moveTo(0, (h / 6) * g); ctx.lineTo(w, (h / 6) * g); ctx.stroke();
-        }
-        const zx = w * 0.58, zy = 18, zw = w * 0.38, zh = h * 0.28;
-        const zGrad = ctx.createLinearGradient(zx, zy, zx + zw, zy + zh);
-        zGrad.addColorStop(0, "rgba(212, 175, 55, 0.34)");
-        zGrad.addColorStop(1, "rgba(253, 224, 71, 0.08)");
-        ctx.fillStyle = zGrad;
-        ctx.strokeStyle = "#fde68a";
-        ctx.fillRect(zx, zy, zw, zh);
-        ctx.strokeRect(zx, zy, zw, zh);
-        ctx.fillStyle = "#fde68a";
-        ctx.font = "bold 10px sans-serif";
-        ctx.fillText("LUX ZONE (РЕЗОНАНС)", zx + 8, zy + 16);
-
-        const px = Math.min(w - 28, Math.max(28, (Math.min(3.2, coin.vx) / 3.2) * (w - 40) + 20));
-        const py = Math.min(h - 32, Math.max(28, h - (Math.min(4.5, Math.abs(coin.imp)) / 4.5) * (h - 50) - 25));
-
-        ctx.setLineDash([4, 4]);
-        ctx.strokeStyle = "rgba(253, 230, 168, 0.55)";
-        ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(zx + zw * 0.5, zy + zh * 0.5); ctx.stroke();
-        ctx.setLineDash([]);
-
-        const pulse = 10 + Math.sin(t * 4) * 3;
-        ctx.strokeStyle = "#fde68a";
-        ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.arc(px, py, pulse, 0, Math.PI * 2); ctx.stroke();
-        ctx.fillStyle = "#fde68a";
-        ctx.beginPath(); ctx.arc(px, py, 4.5, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = "#fff";
-        ctx.font = "bold 11px sans-serif";
-        ctx.fillText(`${coin.sym} (${coin.imp >= 0 ? '+' : ''}${coin.imp}%)`, px + 14, py + 4);
-
-        ctx.fillStyle = "#94a3b8";
-        ctx.font = "10px sans-serif";
-        ctx.fillText("ОБЪЁМ ×0.2", 10, h - 10);
-        ctx.fillText("ОБЪЁМ ×3.0+", w - 76, h - 10);
-
         document.getElementById("radarCaption").innerHTML =
-          `🪽 <b>${coin.sym}</b> • Импульс: <b>${coin.imp >= 0 ? '+' : ''}${coin.imp}%</b> • Объём: <b>×${coin.vx}</b> • Сила Ядра: <b>${coin.power}%</b>.<br>Когда вектор пересекает золотую область <b>LUX ZONE</b>, открывается луч входа.`;
-      } else if (activeRadarType === "spider") {
-        // Пятиосевой квантовый радар сферы
-        const cx = w * 0.5, cy = h * 0.52, maxR = Math.min(w, h) * 0.34;
-        const labels = ["ИМПУЛЬС", "ОБЪЁМ", "ПОТОК", "СИЛА ЯДРА", "КЛАСТЕР"];
-        const vals = [
-          Math.min(1, Math.abs(coin.imp) / 3.5),
-          Math.min(1, coin.vx / 2.6),
-          Math.min(1, coin.eff / 85),
-          Math.min(1, coin.power / 100),
-          Math.min(1, Math.abs(coin.ricci) / 0.55)
-        ];
-
-        for (let ring = 1; ring <= 4; ring++) {
-          const r = (maxR / 4) * ring;
-          ctx.strokeStyle = "rgba(212, 175, 55, 0.22)";
-          ctx.beginPath();
-          for (let a = 0; a < 5; a++) {
-            const ang = -Math.PI / 2 + (a * 2 * Math.PI) / 5;
-            const x = cx + Math.cos(ang) * r, y = cy + Math.sin(ang) * r;
-            if (a === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-          }
-          ctx.closePath(); ctx.stroke();
-        }
-
-        ctx.fillStyle = "rgba(253, 224, 130, 0.28)";
-        ctx.strokeStyle = "#fde68a";
-        ctx.lineWidth = 2.2;
-        ctx.beginPath();
-        for (let a = 0; a < 5; a++) {
-          const ang = -Math.PI / 2 + (a * 2 * Math.PI) / 5;
-          const r = maxR * Math.max(0.18, vals[a]);
-          const x = cx + Math.cos(ang) * r, y = cy + Math.sin(ang) * r;
-          if (a === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-        }
-        ctx.closePath(); ctx.fill(); ctx.stroke();
-
-        ctx.fillStyle = "#f8fafc";
-        ctx.font = "bold 10px sans-serif";
-        for (let a = 0; a < 5; a++) {
-          const ang = -Math.PI / 2 + (a * 2 * Math.PI) / 5;
-          const lx = cx + Math.cos(ang) * (maxR + 22);
-          const ly = cy + Math.sin(ang) * (maxR + 16);
-          ctx.fillText(labels[a], lx - 24, ly + 4);
-        }
-
-        document.getElementById("radarCaption").innerHTML =
-          `🔮 <b>${coin.sym}</b> • Многомерный скан: Чистота потока <b>${coin.eff}%</b> • Кривизна Риччи <b>${coin.ricci >= 0 ? '+' : ''}${coin.ricci}</b> • Индекс Силы <b>${coin.power}%</b>.`;
+          "🔮 <b>" + coin.sym + "</b> • Чистота потока: <b>" + coin.eff + "%</b> • Кривизна Риччи: <b>" + (coin.ricci >= 0 ? "+" : "") + coin.ricci + "</b> • Индекс Силы: <b>" + coin.power + "%</b>.";
       } else {
-        const disp = Number(tel.dispersion || 0.85);
-        const curH = Number(tel.msk_hour || new Date().getHours());
+        var disp = Number(tel.dispersion || 0.85);
+        var curH = Number(tel.msk_hour || new Date().getHours());
         ctx.strokeStyle = "#34d399";
         ctx.lineWidth = 2.4;
         ctx.beginPath();
-        for (let x = 14; x < w - 14; x += 4) {
-          const y = h * 0.28 + Math.sin(x * 0.035 + t * 2.5) * (10 + disp * 8);
-          if (x === 14) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        for (var x3 = 14; x3 < w - 14; x3 += 4) {
+          var y3 = h * 0.28 + Math.sin(x3 * 0.035 + t * 2.5) * (10 + disp * 8);
+          if (x3 === 14) ctx.moveTo(x3, y3); else ctx.lineTo(x3, y3);
         }
         ctx.stroke();
 
-        ctx.setLineDash([5, 5]);
-        ctx.strokeStyle = "rgba(253, 230, 168, 0.5)";
-        ctx.beginPath(); ctx.moveTo(14, h * 0.34); ctx.lineTo(w - 14, h * 0.34); ctx.stroke();
-        ctx.setLineDash([]);
-
         ctx.fillStyle = "#fde68a";
         ctx.font = "bold 11px sans-serif";
-        ctx.fillText(`ДИСПЕРСИЯ СФЕРЫ: ${disp.toFixed(2)}% • РЕЖИМ: ${tel.btc_regime || 'EQUILIBRIUM'}`, 14, 24);
+        ctx.fillText("ДИСПЕРСИЯ СФЕРЫ: " + disp.toFixed(2) + "% • РЕЖИМ: " + (tel.btc_regime || "EQUILIBRIUM"), 14, 24);
 
-        const barY = h * 0.66, barH = 26, boxW = (w - 28) / 24;
-        const toxic =;
-        const golden =;
-        for (let hr = 0; hr < 24; hr++) {
-          const bx = 14 + hr * boxW;
+        var barY = h * 0.66, barH = 26, boxW = (w - 28) / 24;
+        for (var hr = 0; hr < 24; hr++) {
+          var bx = 14 + hr * boxW;
           if (hr === 3) ctx.fillStyle = "#38bdf8";
-          else if (golden.includes(hr)) ctx.fillStyle = "#f59e0b";
-          else if (toxic.includes(hr)) ctx.fillStyle = "rgba(244, 63, 94, 0.45)";
-          else if (hr < 6) ctx.fillStyle = "rgba(148, 163, 184, 0.25)";
+          else if (hr === 6 || hr === 11 || hr === 15) ctx.fillStyle = "#f59e0b";
+          else if (hr === 14 || hr === 19 || hr === 21) ctx.fillStyle = "rgba(251, 113, 133, 0.55)";
+          else if (hr < 6) ctx.fillStyle = "rgba(148, 163, 184, 0.28)";
           else ctx.fillStyle = "rgba(52, 211, 153, 0.55)";
           ctx.fillRect(bx + 1, barY, boxW - 2, barH);
           if (hr === curH) {
@@ -955,21 +696,20 @@
             ctx.strokeRect(bx, barY - 3, boxW, barH + 6);
           }
         }
-        ctx.fillStyle = "#e2e8f0";
+        ctx.fillStyle = "#f8fafc";
         ctx.font = "bold 10px sans-serif";
-        ctx.fillText(`КАРТА 24 ОКОН СУТОК (СЕЙЧАС ${curH}:00 МСК)`, 14, barY - 10);
+        ctx.fillText("КАРТА 24 ОКОН СУТОК (СЕЙЧАС " + curH + ":00 МСК)", 14, barY - 10);
         ctx.fillStyle = "#94a3b8";
         ctx.fillText("🔵 03:00 Клиринг   🟡 Золотые часы   🔴 Токсичные паузы", 14, barY + 44);
 
         document.getElementById("radarCaption").innerHTML =
-          `⚡ <b>Фаза суток: ${curH}:00 МСК</b> • Страх/Жадность: <b>${tel.fng_val || 50}</b> • Синхронизация сети: <b>${Number(tel.net_sync || 0).toFixed(2)}</b>. Ядро автоматически адаптирует энергию лучей под текущее окно.`;
+          "⚡ <b>Фаза суток: " + curH + ":00 МСК</b> • Страх/Жадность: <b>" + (tel.fng_val || 50) + "</b> • Синхронизация сети: <b>" + Number(tel.net_sync || 0).toFixed(2) + "</b>.";
       }
       ctx.restore();
     }
 
-    // Защищённый PIN-кодом Пульт Управления (PIN: 1313)
     function unlockControl() {
-      const val = (document.getElementById("pinInput").value || "").trim();
+      var val = (document.getElementById("pinInput").value || "").trim();
       if (val === "1313") {
         document.getElementById("pinLockCard").style.display = "none";
         document.getElementById("ctrlBody").style.display = "block";
@@ -980,8 +720,8 @@
 
     function toggleCtrl(key) {
       ctrlState[key] = !ctrlState[key];
-      const mapId = { live: "tgLive", c03: "tgC03", ricci: "tgRicci", trin: "tgTrin" };
-      const el = document.getElementById(mapId[key]);
+      var mapId = { live: "tgLive", c03: "tgC03", ricci: "tgRicci", trin: "tgTrin" };
+      var el = document.getElementById(mapId[key]);
       if (ctrlState[key]) el.classList.add("on");
       else el.classList.remove("on");
       if (key === "live") {
@@ -990,7 +730,7 @@
     }
 
     function copyConfigPreset() {
-      const preset = JSON.stringify({
+      var preset = JSON.stringify({
         BOT_MODE: ctrlState.live ? "LIVE" : "PAPER",
         DRY_RUN: ctrlState.live ? "0" : "1",
         ENABLE_CLEAR_03: ctrlState.c03,
@@ -998,35 +738,35 @@
         ENABLE_TRINITY_L2: ctrlState.trin
       });
       if (navigator.clipboard) navigator.clipboard.writeText(preset);
-      const n = document.getElementById("copyNotice");
+      var n = document.getElementById("copyNotice");
       n.style.display = "block";
-      setTimeout(() => { n.style.display = "none"; }, 2500);
+      setTimeout(function() { n.style.display = "none"; }, 2500);
     }
 
     function drawChart(curve) {
-      const cvs = document.getElementById("eqChart");
-      const ctx = cvs.getContext("2d");
-      const dpr = window.devicePixelRatio || 1;
-      const rect = cvs.getBoundingClientRect();
+      var cvs = document.getElementById("eqChart");
+      var ctx = cvs.getContext("2d");
+      var dpr = window.devicePixelRatio || 1;
+      var rect = cvs.getBoundingClientRect();
       cvs.width = rect.width * dpr;
       cvs.height = rect.height * dpr;
       ctx.scale(dpr, dpr);
-      const w = rect.width, h = rect.height;
+      var w = rect.width, h = rect.height;
       ctx.clearRect(0, 0, w, h);
       if (!curve || curve.length < 2) return;
-      const vals = curve.map(p => p.bal);
-      const minV = Math.min(...vals) * 0.995;
-      const maxV = Math.max(...vals) * 1.005;
-      const span = Math.max(1, maxV - minV);
-      const grad = ctx.createLinearGradient(0, 0, w, 0);
-      grad.addColorStop(0, "#38bdf8");
-      grad.addColorStop(1, "#b8892d");
+      var vals = curve.map(function(p) { return p.bal; });
+      var minV = Math.min.apply(null, vals) * 0.995;
+      var maxV = Math.max.apply(null, vals) * 1.005;
+      var span = Math.max(1, maxV - minV);
+      var grad = ctx.createLinearGradient(0, 0, w, 0);
+      grad.addColorStop(0, "#7dd3fc");
+      grad.addColorStop(1, "#f5d78e");
       ctx.strokeStyle = grad;
       ctx.lineWidth = 2.6;
       ctx.beginPath();
-      vals.forEach((v, idx) => {
-        const x = (idx / (vals.length - 1)) * (w - 10) + 5;
-        const y = h - 10 - ((v - minV) / span) * (h - 20);
+      vals.forEach(function(v, idx) {
+        var x = (idx / (vals.length - 1)) * (w - 10) + 5;
+        var y = h - 10 - ((v - minV) / span) * (h - 20);
         if (idx === 0) ctx.moveTo(x, y);
         else ctx.lineTo(x, y);
       });
@@ -1035,92 +775,83 @@
 
     async function loadData() {
       try {
-        const resp = await fetch("state.json?t=" + Date.now());
-        const st = await resp.json();
+        var resp = await fetch("state.json?t=" + Date.now());
+        var st = await resp.json();
         latestState = st;
-        const bal = Number(st.balance || 1000);
-        const pct = ((bal - 1000) / 10).toFixed(2);
+        var bal = Number(st.balance || 1000);
+        var pct = ((bal - 1000) / 10).toFixed(2);
         document.getElementById("balVal").textContent = bal.toFixed(2) + " $";
-        const pill = document.getElementById("pnlPct");
+        var pill = document.getElementById("pnlPct");
         pill.textContent = (pct >= 0 ? "+" : "") + pct + "%";
         pill.className = "pill " + (pct >= 0 ? "pos" : "neg");
         document.getElementById("modeBadge").textContent = (st.mode || "PAPER") + (st.dry_run ? " • SIM" : " • LIVE");
         document.getElementById("lastUpd").textContent = "Пульс Света: " + (st.last_update || "—");
 
-        const wins = st.wins || 0, losses = st.losses || 0;
-        const tot = wins + losses;
+        var wins = st.wins || 0, losses = st.losses || 0;
+        var tot = wins + losses;
         document.getElementById("wrVal").textContent = tot > 0 ? ((wins / tot) * 100).toFixed(1) + "%" : "0.0%";
-        const pf = (st.gross_loss || 0) > 0 ? ((st.gross_win || 0) / st.gross_loss).toFixed(2) : (wins > 0 ? "∞" : "0.00");
+        var pf = (st.gross_loss || 0) > 0 ? ((st.gross_win || 0) / st.gross_loss).toFixed(2) : (wins > 0 ? "∞" : "0.00");
         document.getElementById("pfVal").textContent = pf;
         document.getElementById("ddVal").textContent = Number(st.max_dd_pct || 0).toFixed(2) + "%";
 
-        const tel = st.telemetry || {};
+        var tel = st.telemetry || {};
         document.getElementById("regimeVal").textContent = tel.btc_regime || "SCANNING";
         document.getElementById("fngVal").textContent = (tel.fng_val || 50) + " (" + (tel.fng_label || "Neutral") + ")";
         document.getElementById("syncVal").textContent = Number(tel.net_sync || 0).toFixed(2);
         document.getElementById("dispVal").textContent = Number(tel.dispersion || 0).toFixed(2) + "%";
 
-        const rCoins = Array.isArray(tel.radar_coins) ? tel.radar_coins : [];
+        var rCoins = Array.isArray(tel.radar_coins) ? tel.radar_coins : [];
         if (rCoins.length > 0) {
           document.getElementById("topCandLbl").textContent = rCoins[0].sym;
           document.getElementById("topPowerLbl").textContent = "СИЛА " + rCoins[0].power + "%";
         }
 
-        const posObj = st.positions || {};
-        const posKeys = Object.keys(posObj);
+        var posObj = st.positions || {};
+        var posKeys = Object.keys(posObj);
         document.getElementById("posCnt").textContent = posKeys.length + " / 4";
-        const posBox = document.getElementById("posList");
+        var posBox = document.getElementById("posList");
         if (posKeys.length === 0) {
           posBox.innerHTML = '<div class="empty">Ожидание резонанса световых лучей...</div>';
         } else {
-          posBox.innerHTML = posKeys.map(k => {
-            const p = posObj[k];
-            const clean = k.replace("-USDT-SWAP", "");
-            const cls = p.side === "LONG" ? "tag-long" : "tag-short";
-            return `<div class="item">
-              <div><b>${clean}</b><span class="tag ${cls}">${p.side}</span><span class="tag tag-src">${p.src}</span><br><span style="color:#475569;font-size:10px;">Вход: ${p.entry} • ${p.opened_at || ""}</span></div>
-              <div style="text-align:right;"><b>${Number(p.size).toFixed(2)} $</b><br><span style="color:#9a6e1d;font-size:10px;">${p.partial ? "50% Фикс + БУ" : "Активен"}</span></div>
-            </div>`;
+          posBox.innerHTML = posKeys.map(function(k) {
+            var p = posObj[k];
+            var clean = k.replace("-USDT-SWAP", "");
+            var cls = p.side === "LONG" ? "tag-long" : "tag-short";
+            return '<div class="item"><div><b>' + clean + '</b><span class="tag ' + cls + '">' + p.side + '</span><span class="tag tag-src">' + p.src + '</span><br><span style="color:#94a3b8;font-size:10px;">Вход: ' + p.entry + ' • ' + (p.opened_at || '') + '</span></div><div style="text-align:right;"><b>' + Number(p.size).toFixed(2) + ' $</b><br><span style="color:#f5d78e;font-size:10px;">' + (p.partial ? '50% Фикс + БУ' : 'Активен') + '</span></div></div>';
           }).join("");
         }
 
-        const tr = st.trinity_shadow || {};
+        var tr = st.trinity_shadow || {};
         document.getElementById("trinBal").textContent = Number(tr.balance || 1000).toFixed(2) + " $";
-        const tTot = tr.trades || 0;
+        var tTot = tr.trades || 0;
         document.getElementById("trinTrades").textContent = tTot;
         document.getElementById("trinWr").textContent = tTot > 0 ? (((tr.wins || 0) / tTot) * 100).toFixed(1) + "%" : "0.0%";
-        const tpnl = Number(tr.pnl_total || 0);
+        var tpnl = Number(tr.pnl_total || 0);
         document.getElementById("trinPnl").textContent = (tpnl >= 0 ? "+" : "") + tpnl.toFixed(2) + " $";
         document.getElementById("trinLeadVal").textContent = Number(tr.last_lead_lag || 0).toFixed(3) + "%";
         document.getElementById("trinL2Val").textContent = Number(tr.last_l2_ratio || 1).toFixed(2) + "×";
 
-        const rawSigs = Array.isArray(tr.recent_signals) ? tr.recent_signals : [];
-        const tSigs = rawSigs.slice().reverse().slice(0, 6);
+        var rawSigs = Array.isArray(tr.recent_signals) ? tr.recent_signals : [];
+        var tSigs = rawSigs.slice().reverse().slice(0, 6);
         if (tSigs.length > 0) {
-          document.getElementById("trinList").innerHTML = tSigs.map(s => {
-            const c = s.pnl >= 0 ? "#059669" : "#e11d48";
-            return `<div class="item">
-              <div><b>${s.sym}</b> (${s.side})<br><span style="color:#475569;font-size:10px;">${s.ts} • ${s.edge}</span></div>
-              <div style="color:${c};font-weight:800;">${s.pnl >= 0 ? "+" : ""}${Number(s.pnl).toFixed(2)} $</div>
-            </div>`;
+          document.getElementById("trinList").innerHTML = tSigs.map(function(s) {
+            var c = s.pnl >= 0 ? "#34d399" : "#fb7185";
+            return '<div class="item"><div><b>' + s.sym + '</b> (' + s.side + ')<br><span style="color:#94a3b8;font-size:10px;">' + s.ts + ' • ' + s.edge + '</span></div><div style="color:' + c + ';font-weight:800;">' + (s.pnl >= 0 ? '+' : '') + Number(s.pnl).toFixed(2) + ' $</div></div>';
           }).join("");
         }
 
-        const rawHist = Array.isArray(st.history) ? st.history : [];
-        const hist = rawHist.slice().reverse();
+        var rawHist = Array.isArray(st.history) ? st.history : [];
+        var hist = rawHist.slice().reverse();
         document.getElementById("histCnt").textContent = hist.length;
-        const hBox = document.getElementById("histList");
+        var hBox = document.getElementById("histList");
         if (hist.length > 0) {
-          hBox.innerHTML = hist.slice(0, 20).map(h => {
-            const c = h.pnl >= 0 ? "#059669" : "#e11d48";
-            return `<div class="item">
-              <div><b>${h.inst}</b> (${h.side} • ${h.src})<br><span style="color:#475569;font-size:10px;">${h.ts} • ${h.reason}</span></div>
-              <div style="color:${c};font-weight:800;">${h.pnl >= 0 ? "+" : ""}${Number(h.pnl).toFixed(2)} $ (${h.pct >= 0 ? "+" : ""}${h.pct}%)</div>
-            </div>`;
+          hBox.innerHTML = hist.slice(0, 20).map(function(h) {
+            var c = h.pnl >= 0 ? "#34d399" : "#fb7185";
+            return '<div class="item"><div><b>' + h.inst + '</b> (' + h.side + ' • ' + h.src + ')<br><span style="color:#94a3b8;font-size:10px;">' + h.ts + ' • ' + h.reason + '</span></div><div style="color:' + c + ';font-weight:800;">' + (h.pnl >= 0 ? '+' : '') + Number(h.pnl).toFixed(2) + ' $ (' + (h.pct >= 0 ? '+' : '') + h.pct + '%)</div></div>';
           }).join("");
         }
 
-        const curve = Array.isArray(st.equity_curve) ? st.equity_curve : [];
+        var curve = Array.isArray(st.equity_curve) ? st.equity_curve : [];
         drawChart(curve);
       } catch (e) {
         console.error(e);
