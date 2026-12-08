@@ -99,44 +99,48 @@
     {
       "ts": 1796686804,
       "bal": 1000.0
+    },
+    {
+      "ts": 1796690158,
+      "bal": 1000.0
     }
   ],
-  "dispersion_pct": 1.03,
+  "dispersion_pct": 1.71,
   "disp_floor_pct": 0.9,
   "btc_regime": "🐂 БЫЧИЙ (ОХОТА)",
   "radar_top": [
     {
-      "coin": "BLUR",
-      "z": 1.53,
-      "vol_x": 0.16,
-      "conf": 10
+      "coin": "CP",
+      "z": 9.5,
+      "vol_x": 54.73,
+      "conf": 99
     },
     {
-      "coin": "SPACE",
-      "z": 0.94,
-      "vol_x": 1.47,
-      "conf": 5
+      "coin": "SATS",
+      "z": 2.44,
+      "vol_x": 1.54,
+      "conf": 57
     },
     {
-      "coin": "HUMA",
-      "z": 0.9,
-      "vol_x": 0.24,
-      "conf": 0
+      "coin": "TURBO",
+      "z": 1.77,
+      "vol_x": 0.32,
+      "conf": 15
     },
     {
-      "coin": "LAB",
-      "z": 0.62,
-      "vol_x": 0.1,
-      "conf": 0
+      "coin": "ENA",
+      "z": 1.7,
+      "vol_x": 0.55,
+      "conf": 23
     },
     {
-      "coin": "LINEA",
-      "z": 0.59,
-      "vol_x": 0.2,
-      "conf": 0
+      "coin": "BONK",
+      "z": 1.35,
+      "vol_x": 0.39,
+      "conf": 3
     }
   ],
-  "last_update": "08.12.2026 02:40 МСК",
+  "last_update": "08.12.2026 03:35 МСК",
   "halted": false,
   "risk_override": null,
   "day_date": "2026-12-08",
