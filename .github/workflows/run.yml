@@ -1,14 +1,9 @@
-name: Blood Rain Quantum Apex
+name: Archangel Lux Core
 
 on:
   schedule:
-    - cron: '42 * * * *'
+    - cron: '0 * * * *'
   workflow_dispatch:
-    inputs:
-      cmd:
-        description: 'Command from Mini App'
-        required: false
-        default: 'SCAN'
 
 permissions:
   contents: write
@@ -25,21 +20,21 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Install dependencies
-        run: pip install ccxt pandas numpy requests
-
-      - name: Run Blood Rain Engine
+      - name: Run Archangel Lux Core Engine
         env:
-          TG_TOKEN: ${{ secrets.TG_TOKEN }}
+          OKX_API_KEY: ${{ secrets.OKX_API_KEY }}
+          OKX_SECRET_KEY: ${{ secrets.OKX_SECRET_KEY }}
+          OKX_PASSPHRASE: ${{ secrets.OKX_PASSPHRASE }}
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
           TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
-          WEBAPP_URL: ${{ secrets.WEBAPP_URL }}
-          CMD_ACTION: ${{ github.event.inputs.cmd || 'SCAN' }}
+          BOT_MODE: "PAPER"
+          DRY_RUN: "1"
         run: python bot.py
 
       - name: Commit & Push State
         run: |
-          git config --local user.email "quantum-bot@bloodrain.ai"
-          git config --local user.name "Blood Rain Core"
-          git add portfolio.json journal.csv
-          git commit -m "chore: command [${{ github.event.inputs.cmd || 'SCAN' }}] $(date -u +'%Y-%m-%d %H:%M UTC')" || exit 0
+          git config --local user.email "archangel@luxcore.ai"
+          git config --local user.name "Archangel Lux Core"
+          git add state.json
+          git commit -m "chore: archangel lux pulse $(date -u +'%Y-%m-%d %H:%M UTC')" || exit 0
           git push
