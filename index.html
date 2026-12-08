@@ -340,7 +340,7 @@
       ctx.beginPath(); ctx.arc(0, -10, 88, 0, Math.PI * 2); ctx.fill();
 
       // Верхние крылья (у Серафима 4 крыла, у остальных 2 длинных изогнутых)
-      var pairs = (type === 0) ? [0, 1] :;
+            var pairs = (type === 0) ? new Array(0, 1) : new Array(0);
       pairs.forEach(function(pIdx) {
         [-1, 1].forEach(function(dir) {
           ctx.save();
