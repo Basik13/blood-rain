@@ -37,4 +37,5 @@ jobs:
           git config --local user.name "Archangel Lux Core"
           git add state.json
           git commit -m "chore: archangel lux pulse $(date -u +'%Y-%m-%d %H:%M UTC')" || exit 0
+          git pull --rebase origin main
           git push
