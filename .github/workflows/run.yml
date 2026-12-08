@@ -2,7 +2,7 @@ name: Archangel Lux Core
 
 on:
   schedule:
-    - cron: '0 * * * *'
+    - cron: '*/15 * * * *'
   workflow_dispatch:
 
 concurrency:
