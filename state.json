@@ -1,0 +1,139 @@
+{
+  "engine": "ARCHANGEL • LUX CORE v36.0",
+  "mode": "PAPER",
+  "dry_run": true,
+  "balance": 1000.0,
+  "peak_balance": 1000.0,
+  "max_dd_pct": 0.0,
+  "wins": 0,
+  "losses": 0,
+  "gross_win": 0.0,
+  "gross_loss": 0.0,
+  "hot_hand": true,
+  "day_str": "2026-12-08",
+  "day_start_bal": 1000.0,
+  "halted_day": false,
+  "positions": {},
+  "history": [],
+  "equity_curve": [
+    {
+      "ts": "08.12 05:55",
+      "bal": 1000.0
+    },
+    {
+      "ts": "08.12 05:55",
+      "bal": 1000.0
+    }
+  ],
+  "prev_ricci": {
+    "SATS-USDT-SWAP": 0.43604801306550056,
+    "PEPE-USDT-SWAP": 0.36825709999675327,
+    "SHIB-USDT-SWAP": 0.49923363988934777,
+    "BONK-USDT-SWAP": 0.5105803345566551,
+    "FLOKI-USDT-SWAP": 0.48668952369957086,
+    "AKE-USDT-SWAP": 0.22288534688647288,
+    "MEME-USDT-SWAP": -0.03699325069004877,
+    "PUMP-USDT-SWAP": 0.5334225430794404,
+    "STRK-USDT-SWAP": 0.04912121789349966,
+    "AZTEC-USDT-SWAP": 0.04155033964329746,
+    "NEIRO-USDT-SWAP": 0.5175253923658409,
+    "BOME-USDT-SWAP": 0.23589164674335605,
+    "ONE-USDT-SWAP": 0.02673674180576735,
+    "JCT-USDT-SWAP": 0.02878366671780086,
+    "DOGE-USDT-SWAP": 0.5141547527004033,
+    "HMSTR-USDT-SWAP": 0.23747889017587187,
+    "WLFI-USDT-SWAP": -0.0633983234810509,
+    "LINEA-USDT-SWAP": 0.22956540348371368,
+    "PENGU-USDT-SWAP": 0.555887250186798,
+    "IOST-USDT-SWAP": 0.2506596087549394,
+    "DOOD-USDT-SWAP": 0.3424035696567391,
+    "MEW-USDT-SWAP": 0.39677160510087317,
+    "XPL-USDT-SWAP": 0.1519041598021038,
+    "CP-USDT-SWAP": -0.12008911256487043,
+    "NOT-USDT-SWAP": 0.4137788403918522,
+    "ZETA-USDT-SWAP": -0.16734029989994115,
+    "H-USDT-SWAP": 0.004820652905364042,
+    "ZK-USDT-SWAP": 0.052225708837164264,
+    "MON-USDT-SWAP": 0.06316791965418456,
+    "SPACE-USDT-SWAP": -0.00519575647390802,
+    "GALA-USDT-SWAP": 0.4437434742493451,
+    "MUBARAK-USDT-SWAP": 0.1382861539551954,
+    "ZIL-USDT-SWAP": 0.19472659730577568,
+    "RLS-USDT-SWAP": 0.1797335586216593,
+    "TURBO-USDT-SWAP": 0.5402494736500343
+  },
+  "telemetry": {
+    "fng_val": 7,
+    "fng_label": "Extreme Fear",
+    "btc_regime": "⚖️ EQUILIBRIUM",
+    "net_sync": 0.3268,
+    "dispersion": 5.4,
+    "radar_coins": [
+      {
+        "sym": "CP",
+        "imp": -1.89,
+        "vx": 14.81,
+        "ricci": -0.12,
+        "eff": 50.5,
+        "hurst": 47.8,
+        "power": 99
+      },
+      {
+        "sym": "PENGU",
+        "imp": -0.27,
+        "vx": 1.24,
+        "ricci": 0.556,
+        "eff": 26.8,
+        "hurst": 48.0,
+        "power": 85
+      },
+      {
+        "sym": "NEIRO",
+        "imp": -0.2,
+        "vx": 0.97,
+        "ricci": 0.518,
+        "eff": 22.6,
+        "hurst": 46.2,
+        "power": 76
+      },
+      {
+        "sym": "PUMP",
+        "imp": -0.04,
+        "vx": 0.6,
+        "ricci": 0.533,
+        "eff": 28.8,
+        "hurst": 43.9,
+        "power": 75
+      },
+      {
+        "sym": "DOGE",
+        "imp": -0.48,
+        "vx": 0.62,
+        "ricci": 0.514,
+        "eff": 26.9,
+        "hurst": 50.6,
+        "power": 73
+      },
+      {
+        "sym": "FLOKI",
+        "imp": -0.28,
+        "vx": 0.46,
+        "ricci": 0.487,
+        "eff": 33.3,
+        "hurst": 49.7,
+        "power": 70
+      }
+    ],
+    "msk_hour": 5
+  },
+  "trinity_shadow": {
+    "balance": 1000.0,
+    "trades": 0,
+    "wins": 0,
+    "pnl_total": 0.0,
+    "last_l2_ratio": 1.0,
+    "last_lead_lag": 0.0,
+    "recent_signals": []
+  },
+  "last_update": "2026-12-08 06:05:43 МСК"
+}
