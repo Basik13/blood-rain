@@ -3,15 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ARCHANGEL • LUX CORE 3D</title>
-    <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <title>ARCHANGEL • LUX CORE</title>
+  <script src="https://telegram.org"></script>
   <style>
     :root {
-      --bg-top: #02050e;
-      --bg-bot: #0a1830;
-      --glass-card: rgba(7, 15, 32, 0.62);
-      --glass-box: rgba(13, 27, 54, 0.72);
+      --glass-card: rgba(7, 13, 26, 0.72);
+      --glass-box: rgba(13, 24, 46, 0.80);
       --border-gold: rgba(245, 215, 142, 0.34);
       --border-gold-hi: rgba(253, 230, 138, 0.75);
       --gold: #fde68a;
@@ -23,80 +20,99 @@
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body {
-      background: radial-gradient(circle at 50% 18%, #10284e 0%, var(--bg-top) 75%);
+      background: #040812;
       color: var(--text-main);
       min-height: 100vh;
       overflow-x: hidden;
       padding: 10px 12px 92px;
       position: relative;
     }
-    #webglBg { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
-    .wrap { position: relative; z-index: 2; max-width: 480px; margin: 0 auto; }
+    /* Живой многослойный арт-фон с плавным дыханием камеры */
+    #artBg {
+      position: fixed;
+      inset: -4%;
+      width: 108%;
+      height: 108%;
+      background-size: cover;
+      background-position: center 22%;
+      z-index: 0;
+      transition: background-image 0.7s ease, transform 0.3s ease-out;
+      animation: breatheCam 16s ease-in-out infinite alternate;
+    }
+    @keyframes breatheCam {
+      0% { transform: scale(1.0) translateY(0px); }
+      100% { transform: scale(1.06) translateY(-8px); }
+    }
+    /* Мягкое затемнение снизу под карточки, оставляя верхнюю сцену кристально чистой */
+    #artVignette {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(4, 8, 18, 0.18) 0%, rgba(4, 8, 18, 0.35) 38%, rgba(4, 8, 18, 0.88) 72%, rgba(4, 8, 18, 0.96) 100%);
+    }
+    #fxCanvas { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 2; pointer-events: none; }
+    .wrap { position: relative; z-index: 3; max-width: 480px; margin: 0 auto; }
 
-    /* Открытая панорама неба сверху, чтобы храм, луна, ангелы и снег были полностью видны */
-    .sky-window {
-      height: 255px;
+    /* Открытое верхнее окно для арта (ангел с крыльями и лес видны полностью) */
+    .sky-showcase {
+      height: 270px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       align-items: center;
       text-align: center;
-      padding: 6px 4px 10px;
+      padding: 6px 4px 12px;
       position: relative;
     }
     .halo-pill {
       display: inline-block; font-size: 9px; font-weight: 800; letter-spacing: 1.8px;
-      text-transform: uppercase; color: var(--gold); background: rgba(7, 15, 32, 0.65);
+      text-transform: uppercase; color: var(--gold); background: rgba(6, 12, 24, 0.62);
       border: 1px solid var(--border-gold); padding: 4px 12px; border-radius: 999px;
       backdrop-filter: blur(8px);
     }
     .title {
-      font-size: 23px; font-weight: 900; letter-spacing: 1.5px; cursor: pointer; user-select: none;
-      background: linear-gradient(120deg, #ffffff 10%, #fde68a 52%, #7dd3fc 95%);
+      font-size: 24px; font-weight: 900; letter-spacing: 1.5px; cursor: pointer; user-select: none;
+      background: linear-gradient(120deg, #ffffff 12%, #fde68a 52%, #bae6fd 95%);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      text-shadow: 0 4px 24px rgba(253, 230, 138, 0.3);
+      filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.85));
     }
-    .subtitle { font-size: 10.5px; color: #cbd5e1; text-shadow: 0 1px 6px #000; }
-    .moon-secret-btn {
-      position: absolute; top: 38px; right: 8px; width: 34px; height: 34px;
-      border-radius: 50%; border: 1px solid var(--border-gold); background: rgba(10, 22, 46, 0.55);
-      color: #fde68a; font-size: 15px; cursor: pointer; backdrop-filter: blur(6px);
-    }
+    .subtitle { font-size: 11px; color: #e2e8f0; text-shadow: 0 1px 8px #000; }
     .card {
       background: var(--glass-card); border: 1px solid var(--border-gold); border-radius: 16px;
-      padding: 13px; margin-bottom: 10px; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      padding: 13px; margin-bottom: 10px; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
     .card-head {
       display: flex; justify-content: space-between; align-items: center; font-size: 10px;
       font-weight: 800; color: var(--gold); text-transform: uppercase; letter-spacing: 1.1px; margin-bottom: 8px;
     }
     .bal-row { display: flex; justify-content: space-between; align-items: baseline; }
-    .bal-val { font-size: 28px; font-weight: 900; color: #ffffff; letter-spacing: -0.5px; }
+    .bal-val { font-size: 29px; font-weight: 900; color: #ffffff; letter-spacing: -0.5px; }
     .pill { font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 9px; }
     .pos { color: var(--emerald); background: rgba(52, 211, 153, 0.14); border: 1px solid rgba(52, 211, 153, 0.32); }
     .neg { color: var(--rose); background: rgba(251, 113, 133, 0.14); border: 1px solid rgba(251, 113, 133, 0.32); }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 8px; }
     .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; margin-top: 8px; }
     .stat-box {
-      background: var(--glass-box); border: 1px solid rgba(245, 215, 142, 0.24);
-      border-radius: 11px; padding: 7px 5px; text-align: center; transition: transform 0.15s ease;
+      background: var(--glass-box); border: 1px solid rgba(245, 215, 142, 0.22);
+      border-radius: 11px; padding: 7px 5px; text-align: center;
     }
-    .stat-box.tap { cursor: pointer; }
-    .stat-box.tap:active { transform: scale(0.95); border-color: var(--border-gold-hi); }
     .stat-lbl { font-size: 9px; color: var(--text-soft); font-weight: 600; }
     .stat-num { font-size: 12px; font-weight: 800; margin-top: 2px; color: #ffffff; }
+    #eqChart { width: 100%; height: 78px; display: block; margin-top: 8px; }
     .cand-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
     .cand-chip {
-      background: rgba(13, 27, 54, 0.85); border: 1px solid rgba(253, 230, 138, 0.28);
-      border-radius: 11px; padding: 7px 5px; text-align: center; cursor: pointer;
+      background: rgba(13, 24, 46, 0.88); border: 1px solid rgba(253, 230, 138, 0.3);
+      border-radius: 12px; padding: 8px 5px; text-align: center; cursor: pointer; transition: transform 0.15s ease;
     }
-    .tab-page { display: none; animation: fadeIn 0.3s ease; }
+    .cand-chip:active { transform: scale(0.95); border-color: var(--border-gold-hi); }
+    .tab-page { display: none; animation: fadeIn 0.32s ease; }
     .tab-page.active { display: block; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
     .item {
       display: flex; justify-content: space-between; align-items: center; padding: 8px 0;
-      border-bottom: 1px solid rgba(245, 215, 142, 0.16); font-size: 12px; color: var(--text-main);
+      border-bottom: 1px solid rgba(245, 215, 142, 0.15); font-size: 12px; color: var(--text-main);
     }
     .item:last-child { border-bottom: none; }
     .tag { font-size: 9px; padding: 2px 6px; border-radius: 5px; font-weight: 800; margin-left: 5px; }
@@ -104,23 +120,22 @@
     .tag-short { background: rgba(251, 113, 133, 0.16); color: var(--rose); }
     .tag-src { background: rgba(253, 230, 138, 0.18); color: var(--gold); }
     .empty { text-align: center; color: var(--text-soft); font-size: 11.5px; padding: 12px 0; }
-    #radarModal, #oracleModal {
+
+    /* Модальное окно глубокого досье по выбранной монете-кандидату */
+    #coinModal {
       display: none; position: fixed; inset: 0; z-index: 65;
-      background: radial-gradient(circle at 50% 20%, #0f2547, #02050e 84%);
-      padding: 14px 12px 24px; overflow-y: auto; color: var(--text-main);
+      background: rgba(3, 6, 14, 0.86); backdrop-filter: blur(12px);
+      padding: 22px 12px; overflow-y: auto;
     }
-    .radar-frame {
-      max-width: 480px; margin: 0 auto; background: rgba(7, 15, 32, 0.88);
-      border: 1px solid var(--border-gold); border-radius: 18px; padding: 14px;
-      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.78);
+    .dossier-card {
+      max-width: 460px; margin: 20px auto; background: rgba(9, 17, 34, 0.96);
+      border: 1px solid var(--border-gold-hi); border-radius: 18px; padding: 16px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
     }
-    .coin-pills { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 10px; }
-    .coin-pill {
-      border: 1px solid rgba(245, 215, 142, 0.32); background: rgba(13, 27, 54, 0.92);
-      color: #e2e8f0; font-size: 10.5px; font-weight: 700; padding: 5px 9px; border-radius: 9px; cursor: pointer;
-    }
-    .coin-pill.active { background: linear-gradient(135deg, #fde68a, #d4af37); color: #02050e; border-color: #ffffff; }
-    .ctrl-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid rgba(245, 215, 142, 0.16); }
+    .prog-bar { width: 100%; height: 8px; background: rgba(255,255,255,0.1); border-radius: 999px; overflow: hidden; margin-top: 6px; }
+    .prog-fill { height: 100%; background: linear-gradient(90deg, #38bdf8, #fde68a); border-radius: 999px; }
+
+    .ctrl-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid rgba(245, 215, 142, 0.15); }
     .ctrl-row:last-child { border-bottom: none; }
     .toggle { width: 44px; height: 24px; border-radius: 999px; background: #1e293b; position: relative; cursor: pointer; transition: 0.25s; border: 1px solid var(--border-gold); }
     .toggle.on { background: linear-gradient(90deg, #fde68a, #b8892d); }
@@ -129,33 +144,34 @@
     .btn-gold {
       width: 100%; border: 1px solid var(--border-gold-hi);
       background: linear-gradient(135deg, #fde68a, #d4af37);
-      color: #02050e; font-weight: 800; font-size: 12px; padding: 10px; border-radius: 12px; cursor: pointer; margin-top: 8px;
+      color: #040812; font-weight: 800; font-size: 12px; padding: 10px; border-radius: 12px; cursor: pointer; margin-top: 8px;
     }
     .nav-bar {
       position: fixed; bottom: 10px; left: 50%; transform: translateX(-50%);
-      width: calc(100% - 20px); max-width: 468px; background: rgba(5, 11, 24, 0.92);
+      width: calc(100% - 20px); max-width: 468px; background: rgba(6, 12, 24, 0.92);
       border: 1px solid var(--border-gold); border-radius: 18px; padding: 5px;
       display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; z-index: 25; backdrop-filter: blur(16px);
     }
     .nav-btn { border: none; background: transparent; padding: 8px 2px; border-radius: 12px; font-size: 10.5px; font-weight: 700; color: var(--text-soft); cursor: pointer; transition: all 0.25s ease; }
-    .nav-btn.active { background: linear-gradient(135deg, #fde68a, #d4af37); color: #02050e; font-weight: 800; }
+    .nav-btn.active { background: linear-gradient(135deg, #fde68a, #d4af37); color: #040812; font-weight: 800; }
   </style>
 </head>
 <body>
-  <div id="webglBg"></div>
+  <div id="artBg" style="background-image: url('3e2c159e182bd9de0d625d37f50a9799.jpg');"></div>
+  <div id="artVignette"></div>
+  <canvas id="fxCanvas"></canvas>
 
   <div class="wrap">
-    <!-- ОТКРЫТАЯ 3D-ПАНОРАМА НЕБА, СОБОРА В ТУМАНЕ, ЛУНЫ И АНГЕЛОВ -->
-    <div class="sky-window">
-      <div class="halo-pill" id="topPill">🪽 THIRD REBIRTH • 3D ETHER ENGINE</div>
-      <button class="moon-secret-btn" onclick="openMoonOracle()" title="Тайное пророчество Луны">🌙</button>
+    <!-- ОТКРЫТАЯ ВИТРИНА С АНГЕЛОМ В ЛУЧАХ СВЕТА / ЛЕСОМ -->
+    <div class="sky-showcase">
+      <div class="halo-pill" id="topPill">🪽 THIRD REBIRTH • ABSOLUTE LIGHT ENGINE</div>
       <div style="margin-top:auto;">
-        <div class="title" onclick="triggerSeraphimCall()">ARCHANGEL • LUX CORE</div>
-        <div class="subtitle" id="lastUpd">Синхронизация 3D-ядра света...</div>
+        <div class="title" onclick="triggerSeraphimSurge()">ARCHANGEL • LUX CORE</div>
+        <div class="subtitle" id="lastUpd">Синхронизация светового ядра...</div>
       </div>
     </div>
 
-    <!-- ВКЛАДКА 1: ЯДРО СВЕТА -->
+    <!-- ВКЛАДКА 1: ЯДРО СВЕТА (ЧИСТЫЙ ЭКРАН БЕЗ ЛИШНИХ КНОПОК) -->
     <div id="tab-core" class="tab-page active">
       <div class="card">
         <div class="card-head">
@@ -171,32 +187,21 @@
           <div class="stat-box"><div class="stat-lbl">Коэф. Света</div><div class="stat-num" id="pfVal">0.00</div></div>
           <div class="stat-box"><div class="stat-lbl">Макс. откат</div><div class="stat-num" id="ddVal">0.00%</div></div>
         </div>
+        <canvas id="eqChart"></canvas>
       </div>
 
       <div class="card">
         <div class="card-head">
-          <span>✨ Ближайшие Кандидаты Резонанса</span>
-          <span>TOP-3 RADAR</span>
+          <span>✨ Кандидаты Входа (нажми для досье)</span>
+          <span id="regimeInline" style="color:#7dd3fc;">SCANNING</span>
         </div>
         <div id="candStrip" class="cand-strip">
           <div class="cand-chip"><b>СКАН...</b><br><span style="font-size:10px;color:var(--text-soft);">Ожидание</span></div>
         </div>
-      </div>
-
-      <div class="card">
-        <div class="card-head">
-          <span>🔮 Интерактивные 3D-Сферы Эфира</span>
-          <span>TOUCH 3D ↗</span>
-        </div>
-        <div class="grid-3">
-          <div class="stat-box tap" onclick="open3DRadar('field')"><div class="stat-lbl">I. Силовое Поле ↗</div><div class="stat-num" id="topCandLbl" style="color:var(--gold)">СКАН...</div></div>
-          <div class="stat-box tap" onclick="open3DRadar('crystal')"><div class="stat-lbl">II. Кристалл 5 Осей ↗</div><div class="stat-num" id="topPowerLbl" style="color:var(--gold)">СФЕРА</div></div>
-          <div class="stat-box tap" onclick="open3DRadar('ring')"><div class="stat-lbl">III. Хроно-Кольцо ↗</div><div class="stat-num" id="dispVal">0.00%</div></div>
-        </div>
-        <div class="grid-3" style="margin-top:7px;">
-          <div class="stat-box tap" onclick="open3DRadar('vortex')"><div class="stat-lbl">IV. Вихрь Потока ↗</div><div class="stat-num" id="regimeVal">SCANNING</div></div>
-          <div class="stat-box tap" onclick="open3DRadar('pendulum')"><div class="stat-lbl">V. Маятник Толпы ↗</div><div class="stat-num" id="fngVal">50</div></div>
-          <div class="stat-box tap" onclick="open3DRadar('constellation')"><div class="stat-lbl">VI. Созвездие Сети ↗</div><div class="stat-num" id="syncVal">0.00</div></div>
+        <div class="grid-3" style="margin-top:8px;">
+          <div class="stat-box"><div class="stat-lbl">Страх / Жадн.</div><div class="stat-num" id="fngVal">50</div></div>
+          <div class="stat-box"><div class="stat-lbl">Дисперсия</div><div class="stat-num" id="dispVal">0.00%</div></div>
+          <div class="stat-box"><div class="stat-lbl">Синхр. Сети</div><div class="stat-num" id="syncVal">0.00</div></div>
         </div>
       </div>
 
@@ -225,7 +230,6 @@
         <div id="trinList"><div class="empty">Сканирование стаканов в начале каждого часа...</div></div>
       </div>
     </div>
-
     <!-- ВКЛАДКА 3: ЛЕТОПИСЬ (БЕЗ РАСКРЫТИЯ СЕКРЕТНЫХ ЦИФР) -->
     <div id="tab-chronicles" class="tab-page">
       <div class="card">
@@ -253,7 +257,7 @@
       </div>
     </div>
 
-    <!-- ВКЛАДКА 4: ЗАЩИЩЁННЫЙ ПУЛЬТ (PIN: 1313, ПАСХАЛКА: 7777) -->
+    <!-- ВКЛАДКА 4: ЗАЩИЩЁННЫЙ ПУЛЬТ (PIN: 1313) -->
     <div id="tab-control" class="tab-page">
       <div id="pinLockCard" class="card" style="text-align:center;padding:22px 16px;">
         <div style="font-size:28px;margin-bottom:6px;">🔐</div>
@@ -277,26 +281,14 @@
     </div>
   </div>
 
-  <!-- ПОЛНОЭКРАННЫЙ 3D-ТЕРМИНАЛ ЭФИРА (С ВРАЩЕНИЕМ ПАЛЬЦЕМ) -->
-  <div id="radarModal">
-    <div class="radar-frame">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-        <span id="rModalTitle" style="font-size:11px;font-weight:800;letter-spacing:1.2px;color:#fde68a;">3D-СФЕРА ЭФИРА</span>
-        <button onclick="close3DRadar()" style="border:1px solid var(--border-gold);background:rgba(13,27,54,0.95);color:#fde68a;font-weight:800;padding:5px 12px;border-radius:10px;cursor:pointer;">✕ ВЫХОД</button>
+  <!-- ИНФОРМАТИВНОЕ ДОСЬЕ ПО ВЫБРАННОЙ МОНЕТЕ-КАНДИДАТУ -->
+  <div id="coinModal" onclick="if(event.target===this)this.style.display='none'">
+    <div class="dossier-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <span id="dTitle" style="font-size:14px;font-weight:900;color:#fde68a;">🪽 ДОСЬЕ АКТИВА</span>
+        <button onclick="document.getElementById('coinModal').style.display='none'" style="border:1px solid var(--border-gold);background:rgba(13,27,54,0.95);color:#fde68a;font-weight:800;padding:5px 12px;border-radius:10px;cursor:pointer;">✕</button>
       </div>
-      <div id="webglRadarBox" style="width:100%;height:310px;border-radius:12px;overflow:hidden;border:1px solid rgba(253,230,138,0.3);touch-action:none;"></div>
-      <div id="radarCoinsBar" class="coin-pills"></div>
-      <div id="radarCaption" style="margin-top:10px;padding:10px;border-radius:12px;background:rgba(13,27,54,0.88);border:1px solid rgba(253,230,138,0.25);font-size:12px;line-height:1.5;color:#e2e8f0;"></div>
-    </div>
-  </div>
-
-  <!-- ПАСХАЛКА №2: СВИТОК ПРОРОЧЕСТВА ЛУНЫ -->
-  <div id="oracleModal">
-    <div class="radar-frame" style="text-align:center;padding:24px 16px;margin-top:60px;">
-      <div style="font-size:38px;margin-bottom:8px;">🌙</div>
-      <div style="font-size:13px;font-weight:800;letter-spacing:1.5px;color:#fde68a;margin-bottom:10px;">ТАЙНОЕ ПРОРОЧЕСТВО ЛУНЫ</div>
-      <div id="oracleText" style="font-size:14px;line-height:1.6;color:#f8fafc;font-style:italic;margin-bottom:18px;"></div>
-      <button class="btn-gold" style="width:160px;" onclick="document.getElementById('oracleModal').style.display='none'">🪽 Принять Свет</button>
+      <div id="dBody"></div>
     </div>
   </div>
 
@@ -313,404 +305,115 @@
       window.Telegram.WebApp.expand();
     }
 
-    var currentTab = "core", latestState = {}, seraphimBoost = 0, supernovaMode = false;
+    var currentTab = "core", latestState = {}, surge = 0;
     var ctrlState = { live: false, c03: true, ricci: true, trin: true };
+    var tabArts = {
+      core: "3e2c159e182bd9de0d625d37f50a9799.jpg",
+      trinity: "b3ef470e38cc9372999c0d609b3aa443.jpg",
+      chronicles: "d2e6cc55cba64e50c2716b8320e101e5.jpg",
+      control: "4f439e7183ecf43d986bc12dfdc6d4c4.jpg"
+    };
 
     function switchTab(tab) {
       if (tab === currentTab) return;
       currentTab = tab;
+      document.getElementById("artBg").style.backgroundImage = "url('" + tabArts[tab] + "')";
       document.querySelectorAll(".tab-page").forEach(function(el) { el.classList.remove("active"); });
       document.querySelectorAll(".nav-btn").forEach(function(el) { el.classList.remove("active"); });
       document.getElementById("tab-" + tab).classList.add("active");
       document.getElementById("btn-" + tab).classList.add("active");
     }
 
-    // Пасхалка №1: Тройной тап по заголовку -> Зов Серафима
-    var tapCount = 0, tapTimer = null;
-    function triggerSeraphimCall() {
-      tapCount++;
-      clearTimeout(tapTimer);
-      tapTimer = setTimeout(function() { tapCount = 0; }, 700);
-      if (tapCount >= 3) {
-        tapCount = 0;
-        seraphimBoost = 1.0;
-        document.getElementById("topPill").textContent = "✨ SERAPHIM AWAKENED • LIGHT SURGE";
-        if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.HapticFeedback) {
-          window.Telegram.WebApp.HapticFeedback.notificationOccurred("success");
-        }
-        setTimeout(function() { document.getElementById("topPill").textContent = "🪽 THIRD REBIRTH • 3D ETHER ENGINE"; }, 4000);
+    var tapCnt = 0, tapT = null;
+    function triggerSeraphimSurge() {
+      tapCnt++; clearTimeout(tapT);
+      tapT = setTimeout(function() { tapCnt = 0; }, 700);
+      if (tapCnt >= 3) {
+        tapCnt = 0; surge = 1.0;
+        document.getElementById("topPill").textContent = "✨ SERAPHIM LIGHT SURGE";
+        setTimeout(function() { document.getElementById("topPill").textContent = "🪽 THIRD REBIRTH • ABSOLUTE LIGHT ENGINE"; }, 3500);
       }
     }
 
-    // Пасхалка №2: Тайное пророчество Луны
-    function openMoonOracle() {
-      var quotes = [
-        "«Когда толпа замирает в ледяном страхе, именно в тишине рождается самый чистый луч возврата.»",
-        "«Не гонись за каждым всплеском волны — жди мгновения, когда геометрия сети сойдётся в одной точке.»",
-        "«Истинная сила Ядра не в количестве ударов, а в безупречной чистоте каждого выбранного мгновения.»",
-        "«В 03:00 по Москве старые контракты растворяются в тумане, открывая путь новому рассвету.»"
-      ];
-      document.getElementById("oracleText").textContent = quotes[Math.floor(Math.random() * quotes.length)];
-      document.getElementById("oracleModal").style.display = "block";
+    // Мягкий объёмный снегопад (Depth of Field) + парящая золотая пыльца поверх арта
+    var flakes = [], sparks = [];
+    for (var i = 0; i < 65; i++) {
+      var depth = Math.random();
+      flakes.push({
+        x: Math.random(), y: Math.random(),
+        r: 1.0 + depth * 2.8,
+        vy: 0.0005 + depth * 0.0014,
+        alpha: 0.25 + depth * 0.55,
+        ph: Math.random() * 6.28
+      });
+    }
+    for (var j = 0; j < 28; j++) {
+      sparks.push({ x: Math.random(), y: Math.random(), r: 1.1 + Math.random() * 1.8, vy: 0.0004 + Math.random() * 0.0009 });
     }
 
-    // =========================================================================
-    // НАСТОЯЩИЙ 3D-МИР THREE.JS: СОБОР В ТУМАНЕ, ЛУНА, ЗВЁЗДЫ, СНЕГ И 3D-АНГЕЛЫ
-    // =========================================================================
-    var bgScene = new THREE.Scene();
-    bgScene.fog = new THREE.FogExp2(0x061024, 0.032);
-    var bgCamera = new THREE.PerspectiveCamera(52, window.innerWidth / window.innerHeight, 0.1, 120);
-    bgCamera.position.set(0, 3.2, 16);
+    function animateFx(nowMs) {
+      var cvs = document.getElementById("fxCanvas");
+      if (cvs) {
+        var ctx = cvs.getContext("2d"), dpr = window.devicePixelRatio || 1;
+        var w = window.innerWidth, h = window.innerHeight;
+        if (cvs.width !== w * dpr || cvs.height !== h * dpr) { cvs.width = w * dpr; cvs.height = h * dpr; }
+        ctx.save(); ctx.scale(dpr, dpr); ctx.clearRect(0, 0, w, h);
+        var t = nowMs * 0.001;
+        if (surge > 0) surge = Math.max(0, surge - 0.015);
 
-    var bgRenderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    bgRenderer.setSize(window.innerWidth, window.innerHeight);
-    bgRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    document.getElementById("webglBg").appendChild(bgRenderer.domElement);
+        flakes.forEach(function(f) {
+          f.y += f.vy * (1 + surge * 2.5);
+          f.x += Math.sin(t * 1.1 + f.ph) * 0.00035;
+          if (f.y > 1.02) { f.y = -0.02; f.x = Math.random(); }
+          var grad = ctx.createRadialGradient(f.x * w, f.y * h, 0, f.x * w, f.y * h, f.r * 2);
+          grad.addColorStop(0, "rgba(255, 255, 255, " + f.alpha + ")");
+          grad.addColorStop(1, "rgba(224, 242, 254, 0)");
+          ctx.fillStyle = grad;
+          ctx.beginPath(); ctx.arc(f.x * w, f.y * h, f.r * 2, 0, Math.PI * 2); ctx.fill();
+        });
 
-    var ambLight = new THREE.AmbientLight(0x93c5fd, 0.75);
-    bgScene.add(ambLight);
-    var moonLight = new THREE.PointLight(0xfde68a, 2.2, 60);
-    moonLight.position.set(6, 11, -8);
-    bgScene.add(moonLight);
-
-    // 3D-Луна в небе
-    var moonMesh = new THREE.Mesh(
-      new THREE.SphereGeometry(1.45, 24, 24),
-      new THREE.MeshBasicMaterial({ color: 0xfef3c7 })
-    );
-    moonMesh.position.set(5.2, 7.6, -14);
-    bgScene.add(moonMesh);
-
-    // 3D-Белокаменный Собор с золотыми куполами и крестами в тумане
-    var cathedralGroup = new THREE.Group();
-    var stoneMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.45, metalness: 0.1 });
-    var goldMat = new THREE.MeshStandardMaterial({ color: 0xfde047, emissive: 0xd97706, emissiveIntensity: 0.45, roughness: 0.25, metalness: 0.85 });
-
-    var mainBody = new THREE.Mesh(new THREE.BoxGeometry(2.6, 2.8, 2.4), stoneMat);
-    mainBody.position.y = 1.4;
-    cathedralGroup.add(mainBody);
-
-    var drum = new THREE.Mesh(new THREE.CylinderGeometry(0.68, 0.72, 1.1, 16), stoneMat);
-    drum.position.y = 3.3;
-    cathedralGroup.add(drum);
-
-    function addDomeWithCross(x, y, z, sc) {
-      var g = new THREE.Group();
-      var dome = new THREE.Mesh(new THREE.SphereGeometry(0.75 * sc, 18, 14), goldMat);
-      dome.scale.set(1, 1.35, 1);
-      g.add(dome);
-      var vBar = new THREE.Mesh(new THREE.BoxGeometry(0.08 * sc, 0.9 * sc, 0.08 * sc), goldMat);
-      vBar.position.y = 1.15 * sc;
-      g.add(vBar);
-      var hBar = new THREE.Mesh(new THREE.BoxGeometry(0.45 * sc, 0.07 * sc, 0.07 * sc), goldMat);
-      hBar.position.y = 1.28 * sc;
-      g.add(hBar);
-      g.position.set(x, y, z);
-      cathedralGroup.add(g);
+        sparks.forEach(function(p) {
+          p.y -= p.vy * (1 + surge * 3);
+          if (p.y < -0.02) { p.y = 1.02; p.x = Math.random(); }
+          ctx.fillStyle = "rgba(253, 230, 138, 0.65)";
+          ctx.beginPath(); ctx.arc(p.x * w, p.y * h, p.r, 0, Math.PI * 2); ctx.fill();
+        });
+        ctx.restore();
+      }
+      requestAnimationFrame(animateFx);
     }
-    addDomeWithCross(0, 4.15, 0, 1.0);
-    addDomeWithCross(-1.05, 3.05, 0.75, 0.55);
-    addDomeWithCross(1.05, 3.05, 0.75, 0.55);
-    addDomeWithCross(-1.05, 3.05, -0.75, 0.55);
-    addDomeWithCross(1.05, 3.05, -0.75, 0.55);
+    requestAnimationFrame(animateFx);
 
-    cathedralGroup.position.set(0, 1.2, -5.5);
-    bgScene.add(cathedralGroup);
-
-    // 3D-Ангелы разных размеров с подвижными золотыми крыльями и нимбами
-    var angels = [];
-    function create3DAngel(x, y, z, sc, speed, radius, phase) {
-      var ag = new THREE.Group();
-      var robe = new THREE.Mesh(new THREE.ConeGeometry(0.32 * sc, 1.1 * sc, 14), new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xbae6fd, emissiveIntensity: 0.25 }));
-      ag.add(robe);
-      var head = new THREE.Mesh(new THREE.SphereGeometry(0.16 * sc, 12, 12), stoneMat);
-      head.position.y = 0.65 * sc;
-      ag.add(head);
-      var halo = new THREE.Mesh(new THREE.TorusGeometry(0.22 * sc, 0.025 * sc, 8, 20), goldMat);
-      halo.rotation.x = Math.PI / 2;
-      halo.position.y = 0.88 * sc;
-      ag.add(halo);
-
-      var wingGeo = new THREE.PlaneGeometry(0.95 * sc, 0.42 * sc);
-      var wingMat = new THREE.MeshStandardMaterial({ color: 0xfef3c7, emissive: 0xf59e0b, emissiveIntensity: 0.35, side: THREE.DoubleSide, transparent: true, opacity: 0.88 });
-      var wL = new THREE.Mesh(wingGeo, wingMat);
-      wL.position.set(-0.52 * sc, 0.35 * sc, -0.08 * sc);
-      var wR = new THREE.Mesh(wingGeo, wingMat);
-      wR.position.set(0.52 * sc, 0.35 * sc, -0.08 * sc);
-      ag.add(wL); ag.add(wR);
-
-      ag.position.set(x, y, z);
-      bgScene.add(ag);
-      angels.push({ group: ag, wL: wL, wR: wR, bx: x, by: y, bz: z, speed: speed, radius: radius, phase: phase });
-    }
-    create3DAngel(-3.2, 5.2, -2.5, 1.05, 0.9, 1.4, 0.2);
-    create3DAngel(3.4, 5.6, -3.0, 0.95, 0.75, 1.6, 2.1);
-    create3DAngel(0.0, 6.8, -5.0, 0.65, 1.1, 2.4, 4.0);
-    create3DAngel(-1.8, 4.4, -1.5, 0.55, 1.3, 0.9, 1.3);
-    create3DAngel(2.1, 4.6, -1.8, 0.58, 1.2, 1.1, 3.4);
-
-    // 3D-Звёздное небо и объёмный 3D-снегопад
-    var snowCount = 750;
-    var snowGeo = new THREE.BufferGeometry();
-    var snowPos = new Float32Array(snowCount * 3);
-    for (var i = 0; i < snowCount; i++) {
-      snowPos[i * 3] = (Math.random() - 0.5) * 34;
-      snowPos[i * 3 + 1] = Math.random() * 20;
-      snowPos[i * 3 + 2] = (Math.random() - 0.5) * 28;
-    }
-    snowGeo.setAttribute("position", new THREE.BufferAttribute(snowPos, 3));
-    var snowPoints = new THREE.Points(snowGeo, new THREE.PointsMaterial({ color: 0xe0f2fe, size: 0.14, transparent: true, opacity: 0.85 }));
-    bgScene.add(snowPoints);
-
-    var starCount = 320;
-    var starGeo = new THREE.BufferGeometry();
-    var starPos = new Float32Array(starCount * 3);
-    for (var s = 0; s < starCount; s++) {
-      starPos[s * 3] = (Math.random() - 0.5) * 70;
-      starPos[s * 3 + 1] = 6 + Math.random() * 28;
-      starPos[s * 3 + 2] = -18 - Math.random() * 25;
-    }
-    starGeo.setAttribute("position", new THREE.BufferAttribute(starPos, 3));
-    var starPoints = new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xfde68a, size: 0.18, transparent: true, opacity: 0.9 }));
-    bgScene.add(starPoints);
-
-    // =========================================================================
-    // ИНТЕРАКТИВНЫЙ 3D-ТЕРМИНАЛ СФЕР ЭФИРА (С ВРАЩЕНИЕМ ПАЛЬЦЕМ)
-    // =========================================================================
-    var radarScene = null, radarCamera = null, radarRenderer = null, radarGroup = null;
-    var activeRadarType = null, selectedCoinIdx = 0, rotY = 0, rotX = 0.25, isDragging = false, prevTouchX = 0, prevTouchY = 0;
-
-    function getRadarCoins() {
+    function openCoinDossier(idx) {
       var list = (latestState.telemetry && latestState.telemetry.radar_coins) || [];
-      if (list.length > 0) return list;
-      return [
-        { sym: "BTC", imp: 0.85, vx: 1.42, ricci: 0.24, eff: 54, hurst: 64, power: 48 },
-        { sym: "ETH", imp: 1.15, vx: 1.65, ricci: 0.29, eff: 58, hurst: 66, power: 56 },
-        { sym: "SOL", imp: 1.45, vx: 1.90, ricci: 0.34, eff: 61, hurst: 68, power: 64 }
-      ];
+      var c = list[idx];
+      if (!c) return;
+      document.getElementById("dTitle").textContent = "🪽 ДОСЬЕ АКТИВА: " + c.sym + "-USDT";
+      var dir = c.imp >= 0 ? "ВОСХОДЯЩИЙ ИМПУЛЬС (LONG)" : "КОНТР-ОТРЫВ / ДАВЛЕНИЕ (SHORT)";
+      var ready = Math.min(99, Math.max(15, Number(c.power || 50)));
+      var reason = ready >= 85
+        ? "Актив вошёл в зону высокого резонанса: сочетание объёма и фрактальной структуры близко к точке входа."
+        : "Ядро отслеживает накопление энергии. Вход произойдёт только при подтверждении чистого импульса без шума.";
+
+      document.getElementById("dBody").innerHTML =
+        '<div style="font-size:11px;color:#7dd3fc;font-weight:700;margin-bottom:8px;">' + dir + '</div>' +
+        '<div style="font-size:11.5px;color:#cbd5e1;">Готовность сигнала к входу: <b style="color:#fde68a;">' + ready + '%</b></div>' +
+        '<div class="prog-bar"><div class="prog-fill" style="width:' + ready + '%"></div></div>' +
+        '<div class="grid-2" style="margin-top:12px;">' +
+          '<div class="stat-box"><div class="stat-lbl">Импульс (1ч)</div><div class="stat-num" style="color:' + (c.imp >= 0 ? '#34d399' : '#fb7185') + '">' + (c.imp >= 0 ? '+' : '') + c.imp + '%</div></div>' +
+          '<div class="stat-box"><div class="stat-lbl">Всплеск объёма</div><div class="stat-num" style="color:#fde68a">×' + c.vx + '</div></div>' +
+          '<div class="stat-box"><div class="stat-lbl">Ламинарность потока</div><div class="stat-num">' + c.eff + '%</div></div>' +
+          '<div class="stat-box"><div class="stat-lbl">Кривизна Риччи</div><div class="stat-num">' + (c.ricci >= 0 ? '+' : '') + c.ricci + '</div></div>' +
+        '</div>' +
+        '<div style="margin-top:12px;padding:10px;border-radius:12px;background:rgba(13,24,46,0.9);border:1px solid rgba(245,215,142,0.25);font-size:11.5px;line-height:1.5;color:#e2e8f0;">' + reason + '</div>';
+      document.getElementById("coinModal").style.display = "block";
     }
 
-    function open3DRadar(type) {
-      activeRadarType = type;
-      selectedCoinIdx = 0;
-      var titles = {
-        field: "I. 3D-СИЛОВОЕ ПОЛЕ ЗАХВАТА (КРУТИ ПАЛЬЦЕМ)",
-        crystal: "II. 3D-КРИСТАЛЛ РЕЗОНАНСА 5 ОСЕЙ",
-        ring: "III. 3D-ХРОНО-КОЛЬЦО 24 ОКОН МСК",
-        vortex: "IV. 3D-ВИХРЬ ПОТОКА ЛИКВИДНОСТИ",
-        pendulum: "V. 3D-СФЕРА СТРАХА И ЖАДНОСТИ",
-        constellation: "VI. 3D-СОЗВЕЗДИЕ СВЯЗЕЙ СЕТИ"
-      };
-      document.getElementById("rModalTitle").textContent = titles[type] || "3D-СФЕРА ЭФИРА";
-      var coins = getRadarCoins();
-      var bar = document.getElementById("radarCoinsBar");
-      if (type === "field" || type === "crystal") {
-        bar.style.display = "flex";
-        bar.innerHTML = coins.map(function(c, idx) {
-          return '<button class="coin-pill ' + (idx === 0 ? 'active' : '') + '" onclick="selectRadarCoin(' + idx + ')">🪽 ' + c.sym + ' (' + (c.imp >= 0 ? '+' : '') + c.imp + '%)</button>';
-        }).join("");
-      } else { bar.style.display = "none"; }
-
-      document.getElementById("radarModal").style.display = "block";
-      initOrRebuild3DRadar();
-    }
-
-    function selectRadarCoin(idx) {
-      selectedCoinIdx = idx;
-      document.querySelectorAll(".coin-pill").forEach(function(el, i) {
-        if (i === idx) el.classList.add("active"); else el.classList.remove("active");
-      });
-      initOrRebuild3DRadar();
-    }
-
-    function close3DRadar() {
-      activeRadarType = null;
-      document.getElementById("radarModal").style.display = "none";
-    }
-
-    function initOrRebuild3DRadar() {
-      var box = document.getElementById("webglRadarBox");
-      if (!radarRenderer) {
-        radarScene = new THREE.Scene();
-        radarCamera = new THREE.PerspectiveCamera(48, box.clientWidth / 310, 0.1, 100);
-        radarCamera.position.set(0, 1.4, 7.5);
-        radarRenderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-        radarRenderer.setSize(box.clientWidth, 310);
-        radarRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-        box.innerHTML = "";
-        box.appendChild(radarRenderer.domElement);
-
-        radarScene.add(new THREE.AmbientLight(0xffffff, 0.9));
-        var pLight = new THREE.PointLight(0xfde68a, 2.2, 30);
-        pLight.position.set(4, 6, 6);
-        radarScene.add(pLight);
-
-        box.addEventListener("pointerdown", function(e) { isDragging = true; prevTouchX = e.clientX; prevTouchY = e.clientY; });
-        window.addEventListener("pointerup", function() { isDragging = false; });
-        box.addEventListener("pointermove", function(e) {
-          if (!isDragging) return;
-          rotY += (e.clientX - prevTouchX) * 0.012;
-          rotX = Math.max(-0.8, Math.min(0.9, rotX + (e.clientY - prevTouchY) * 0.01));
-          prevTouchX = e.clientX; prevTouchY = e.clientY;
-        });
-      }
-      if (radarGroup) radarScene.remove(radarGroup);
-      radarGroup = new THREE.Group();
-      radarScene.add(radarGroup);
-
-      var coins = getRadarCoins();
-      var coin = coins[selectedCoinIdx] || coins[0];
-      var tel = latestState.telemetry || {};
-
-      if (activeRadarType === "field") {
-        // 3D-портал LUX ZONE и летящие сферы кандидатов
-        var grid = new THREE.GridHelper(7, 10, 0xfde68a, 0x1e3a8a);
-        grid.position.y = -1.4;
-        radarGroup.add(grid);
-
-        var portal = new THREE.Mesh(
-          new THREE.TorusGeometry(1.15, 0.08, 12, 32),
-          new THREE.MeshBasicMaterial({ color: 0xfde047 })
-        );
-        portal.position.set(1.6, 1.1, -0.6);
-        radarGroup.add(portal);
-
-        coins.forEach(function(c, idx) {
-          var isSel = (idx === selectedCoinIdx);
-          var sp = new THREE.Mesh(
-            new THREE.SphereGeometry(isSel ? 0.34 : 0.2, 16, 16),
-            new THREE.MeshStandardMaterial({ color: isSel ? 0xfde047 : 0x38bdf8, emissive: isSel ? 0xd97706 : 0x0284c7, emissiveIntensity: 0.6 })
-          );
-          var px = Math.min(2.6, Math.max(-2.6, (c.vx - 1.5) * 1.6));
-          var py = Math.min(1.8, Math.max(-1.0, (Math.abs(c.imp) - 1.0) * 0.9));
-          sp.position.set(px, py, (idx - 2.5) * 0.55);
-          radarGroup.add(sp);
-        });
-        document.getElementById("radarCaption").innerHTML = "🪽 <b>" + coin.sym + "</b> • Импульс: <b>" + (coin.imp >= 0 ? "+" : "") + coin.imp + "%</b> • Объём: <b>×" + coin.vx + "</b> • Сила Ядра: <b>" + coin.power + "%</b>.<br>Золотое кольцо — портал входа <b>LUX ZONE</b>. Крути 3D-сцену пальцем!";
-      } else if (activeRadarType === "crystal") {
-        // 3D-кристалл силы с орбитальным кольцом
-        var sc = 0.8 + (coin.power / 100) * 1.1;
-        var core = new THREE.Mesh(
-          new THREE.OctahedronGeometry(sc, 0),
-          new THREE.MeshStandardMaterial({ color: 0xfde68a, emissive: 0xb45309, emissiveIntensity: 0.45, wireframe: false })
-        );
-        var wire = new THREE.Mesh(
-          new THREE.OctahedronGeometry(sc * 1.25, 1),
-          new THREE.MeshBasicMaterial({ color: 0x7dd3fc, wireframe: true, transparent: true, opacity: 0.45 })
-        );
-        radarGroup.add(core); radarGroup.add(wire);
-        document.getElementById("radarCaption").innerHTML = "🔮 <b>3D-Кристалл " + coin.sym + "</b> • Чистота потока: <b>" + coin.eff + "%</b> • Кривизна Риччи: <b>" + (coin.ricci >= 0 ? "+" : "") + coin.ricci + "</b> • Индекс Силы: <b>" + coin.power + "%</b>.";
-      } else if (activeRadarType === "ring") {
-        // 3D-Хроно-кольцо 24 окон суток МСК
-        var curH = Number(tel.msk_hour || new Date().getHours());
-        for (var hr = 0; hr < 24; hr++) {
-          var a = (hr / 24) * Math.PI * 2;
-          var col = (hr === 3) ? 0x38bdf8 : ((hr === 6 || hr === 11 || hr === 15) ? 0xf59e0b : ((hr === 14 || hr === 19 || hr === 21) ? 0xfb7185 : 0x34d399));
-          var seg = new THREE.Mesh(
-            new THREE.BoxGeometry(hr === curH ? 0.34 : 0.22, hr === curH ? 0.75 : 0.42, 0.24),
-            new THREE.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: hr === curH ? 0.8 : 0.25 })
-          );
-          seg.position.set(Math.cos(a) * 2.5, 0, Math.sin(a) * 2.5);
-          seg.lookAt(0, 0, 0);
-          radarGroup.add(seg);
-        }
-        document.getElementById("radarCaption").innerHTML = "🕒 <b>3D-Хроно-Кольцо Суток (Сейчас " + curH + ":00 МСК)</b>.<br>Голубой пик — клиринг 03:00 МСК, золотые — часы максимальной энергии, красные — паузы защиты.";
-      } else if (activeRadarType === "pendulum") {
-        var fv = Number(tel.fng_val || 50);
-        var pCol = fv < 30 ? 0xfb7185 : (fv > 65 ? 0x34d399 : 0xfde047);
-        var orb = new THREE.Mesh(
-          new THREE.IcosahedronGeometry(1.35, 2),
-          new THREE.MeshStandardMaterial({ color: pCol, emissive: pCol, emissiveIntensity: 0.45, wireframe: true })
-        );
-        var inner = new THREE.Mesh(new THREE.SphereGeometry(0.75, 20, 20), new THREE.MeshBasicMaterial({ color: pCol }));
-        radarGroup.add(orb); radarGroup.add(inner);
-        document.getElementById("radarCaption").innerHTML = "😱 <b>3D-Сфера Настроения Толпы: " + fv + " / 100 (" + (tel.fng_label || "Neutral") + ")</b>.<br>Сжимается при панике рынка, открывая точки контр-трендового выкупа.";
-      } else {
-        // 3D-Созвездие связей сети Риччи и вихрь потока
-        var sy = Number(tel.net_sync || 0.34);
-        var nodes = [];
-        for (var n = 0; n < 8; n++) {
-          var ang = (n / 8) * Math.PI * 2;
-          var yOff = Math.sin(n * 1.7) * 1.1;
-          var m = new THREE.Mesh(new THREE.SphereGeometry(0.22, 14, 14), new THREE.MeshBasicMaterial({ color: 0xfde68a }));
-          m.position.set(Math.cos(ang) * 2.1, yOff, Math.sin(ang) * 2.1);
-          radarGroup.add(m);
-          nodes.push(m.position);
-        }
-        var lineMat = new THREE.LineBasicMaterial({ color: 0x7dd3fc, transparent: true, opacity: 0.55 });
-        for (var i2 = 0; i2 < nodes.length; i2++) {
-          for (var j2 = i2 + 1; j2 < nodes.length; j2++) {
-            var gLine = new THREE.BufferGeometry().setFromPoints([nodes[i2], nodes[j2]]);
-            radarGroup.add(new THREE.Line(gLine, lineMat));
-          }
-        }
-        document.getElementById("radarCaption").innerHTML = "🕸️ <b>3D-Созвездие Ликвидности • Синхронизация: " + sy.toFixed(2) + " • Вектор: " + (tel.btc_regime || "EQUILIBRIUM") + "</b>.<br>Отражает топологическую плотность кластеров OKX в реальном времени.";
-      }
-    }
-
-    // Главный цикл 3D-анимации (60 FPS)
-    function animate3D(nowMs) {
-      var t = nowMs * 0.001;
-      if (seraphimBoost > 0) seraphimBoost = Math.max(0, seraphimBoost - 0.008);
-
-      // Плавный облёт камеры по вкладкам
-      var targetX = currentTab === "core" ? 0 : (currentTab === "trinity" ? -3.2 : (currentTab === "chronicles" ? 3.2 : 0));
-      var targetY = currentTab === "control" ? 5.2 : 3.2;
-      bgCamera.position.x += (targetX + Math.sin(t * 0.25) * 0.6 - bgCamera.position.x) * 0.04;
-      bgCamera.position.y += (targetY - bgCamera.position.y) * 0.04;
-      bgCamera.lookAt(0, 3.6, -5.5);
-
-      // Анимация 3D-ангелов и их крыльев
-      angels.forEach(function(a) {
-        var spd = a.speed * (1 + seraphimBoost * 2.5);
-        a.group.position.x = a.bx + Math.cos(t * spd * 0.6 + a.phase) * a.radius;
-        a.group.position.y = a.by + Math.sin(t * spd + a.phase) * 0.45 + seraphimBoost * 0.8;
-        a.group.position.z = a.bz + Math.sin(t * spd * 0.6 + a.phase) * (a.radius * 0.6);
-        var flap = Math.sin(t * (4.2 + seraphimBoost * 5) + a.phase) * 0.55;
-        a.wL.rotation.y = 0.3 + flap;
-        a.wR.rotation.y = -0.3 - flap;
-      });
-
-      // Снегопад в 3D
-      var posAttr = snowGeo.attributes.position;
-      for (var i = 0; i < snowCount; i++) {
-        var y = posAttr.getY(i) - (0.03 + seraphimBoost * 0.05);
-        if (y < -2) y = 18;
-        posAttr.setY(i, y);
-        posAttr.setX(i, posAttr.getX(i) + Math.sin(t + i) * 0.005);
-      }
-      posAttr.needsUpdate = true;
-      starPoints.rotation.y = t * 0.015;
-      bgRenderer.render(bgScene, bgCamera);
-
-      if (activeRadarType && radarRenderer && radarGroup) {
-        if (!isDragging) rotY += 0.008;
-        radarGroup.rotation.y = rotY;
-        radarGroup.rotation.x = rotX;
-        radarRenderer.render(radarScene, radarCamera);
-      }
-      requestAnimationFrame(animate3D);
-    }
-    requestAnimationFrame(animate3D);
-
-    window.addEventListener("resize", function() {
-      bgCamera.aspect = window.innerWidth / window.innerHeight;
-      bgCamera.updateProjectionMatrix();
-      bgRenderer.setSize(window.innerWidth, window.innerHeight);
-    });
-
-    // Пульт (PIN: 1313, Пасхалка №3: 7777 — Сверхновая)
     function unlockControl() {
       var val = (document.getElementById("pinInput").value || "").trim();
-      if (val === "1313" || val === "7777") {
+      if (val === "1313") {
         document.getElementById("pinLockCard").style.display = "none";
         document.getElementById("ctrlBody").style.display = "block";
-        if (val === "7777") {
-          supernovaMode = true;
-          moonLight.intensity = 4.5;
-          ambLight.color.setHex(0xfde68a);
-          document.getElementById("topPill").textContent = "👑 SUPERNOVA MODE • GOLDEN RADIANCE";
-        }
       } else { document.getElementById("pinErr").style.display = "block"; }
     }
 
@@ -729,6 +432,27 @@
       setTimeout(function() { n.style.display = "none"; }, 2500);
     }
 
+    function drawChart(curve) {
+      var cvs = document.getElementById("eqChart");
+      if (!cvs) return;
+      var ctx = cvs.getContext("2d"), dpr = window.devicePixelRatio || 1, rect = cvs.getBoundingClientRect();
+      cvs.width = rect.width * dpr; cvs.height = rect.height * dpr;
+      ctx.scale(dpr, dpr);
+      var w = rect.width, h = rect.height;
+      ctx.clearRect(0, 0, w, h);
+      if (!curve || curve.length < 2) return;
+      var vals = curve.map(function(p) { return p.bal; });
+      var minV = Math.min.apply(null, vals) * 0.995, maxV = Math.max.apply(null, vals) * 1.005, span = Math.max(1, maxV - minV);
+      var grad = ctx.createLinearGradient(0, 0, w, 0);
+      grad.addColorStop(0, "#7dd3fc"); grad.addColorStop(1, "#fde68a");
+      ctx.strokeStyle = grad; ctx.lineWidth = 2.5; ctx.beginPath();
+      vals.forEach(function(v, idx) {
+        var x = (idx / (vals.length - 1)) * (w - 10) + 5, y = h - 10 - ((v - minV) / span) * (h - 20);
+        if (idx === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+    }
+
     async function loadData() {
       try {
         var resp = await fetch("state.json?t=" + Date.now());
@@ -740,7 +464,7 @@
         pill.textContent = (pct >= 0 ? "+" : "") + pct + "%";
         pill.className = "pill " + (pct >= 0 ? "pos" : "neg");
         document.getElementById("modeBadge").textContent = (st.mode || "PAPER") + (st.dry_run ? " • SIM" : " • LIVE");
-        document.getElementById("lastUpd").textContent = "Пульс 3D-Ядра: " + (st.last_update || "—");
+        document.getElementById("lastUpd").textContent = "Пульс Света: " + (st.last_update || "—");
 
         var wins = st.wins || 0, losses = st.losses || 0, tot = wins + losses;
         document.getElementById("wrVal").textContent = tot > 0 ? ((wins / tot) * 100).toFixed(1) + "%" : "0.0%";
@@ -748,18 +472,16 @@
         document.getElementById("ddVal").textContent = Number(st.max_dd_pct || 0).toFixed(2) + "%";
 
         var tel = st.telemetry || {};
-        document.getElementById("regimeVal").textContent = tel.btc_regime || "SCANNING";
+        document.getElementById("regimeInline").textContent = tel.btc_regime || "SCANNING";
         document.getElementById("fngVal").textContent = (tel.fng_val || 50) + " (" + (tel.fng_label || "Neutral") + ")";
-        document.getElementById("syncVal").textContent = Number(tel.net_sync || 0).toFixed(2);
         document.getElementById("dispVal").textContent = Number(tel.dispersion || 0).toFixed(2) + "%";
+        document.getElementById("syncVal").textContent = Number(tel.net_sync || 0).toFixed(2);
 
         var rCoins = Array.isArray(tel.radar_coins) ? tel.radar_coins : [];
         if (rCoins.length > 0) {
-          document.getElementById("topCandLbl").textContent = rCoins[0].sym;
-          document.getElementById("topPowerLbl").textContent = "СИЛА " + rCoins[0].power + "%";
-          document.getElementById("candStrip").innerHTML = rCoins.slice(0, 3).map(function(c) {
+          document.getElementById("candStrip").innerHTML = rCoins.slice(0, 3).map(function(c, idx) {
             var ic = c.imp >= 0 ? "#34d399" : "#fb7185";
-            return '<div class="cand-chip" onclick="open3DRadar(\'field\')"><b style="color:#fde68a">🪽 ' + c.sym + '</b><div style="font-size:11px;font-weight:800;color:' + ic + ';margin-top:2px;">' + (c.imp >= 0 ? '+' : '') + c.imp + '% • ×' + c.vx + '</div><div style="font-size:9.5px;color:#94a3b8;margin-top:2px;">Сила ' + c.power + '%</div></div>';
+            return '<div class="cand-chip" onclick="openCoinDossier(' + idx + ')"><b style="color:#fde68a">🪽 ' + c.sym + '</b><div style="font-size:11px;font-weight:800;color:' + ic + ';margin-top:2px;">' + (c.imp >= 0 ? '+' : '') + c.imp + '% • ×' + c.vx + '</div><div style="font-size:9.5px;color:#94a3b8;margin-top:2px;">Сила ' + c.power + '% ↗</div></div>';
           }).join("");
         }
 
@@ -778,7 +500,7 @@
         document.getElementById("trinLeadVal").textContent = Number(tr.last_lead_lag || 0).toFixed(3) + "%";
         document.getElementById("trinL2Val").textContent = Number(tr.last_l2_ratio || 1).toFixed(2) + "×";
 
-        var tSigs = (Array.isArray(tr.recent_signals) ? tr.recent_signals : []).slice().reverse().slice(0, 6);
+        var tSigs = (Array.isArray(tr.recent_signals) ? tr.recent_signals : new Array()).slice().reverse().slice(0, 6);
         if (tSigs.length > 0) {
           document.getElementById("trinList").innerHTML = tSigs.map(function(s) {
             var c = s.pnl >= 0 ? "#34d399" : "#fb7185";
@@ -786,7 +508,7 @@
           }).join("");
         }
 
-        var hist = (Array.isArray(st.history) ? st.history : []).slice().reverse();
+        var hist = (Array.isArray(st.history) ? st.history : new Array()).slice().reverse();
         document.getElementById("histCnt").textContent = hist.length;
         if (hist.length > 0) {
           document.getElementById("histList").innerHTML = hist.slice(0, 20).map(function(h) {
@@ -794,11 +516,9 @@
             return '<div class="item"><div><b>' + h.inst + '</b> (' + h.side + ' • ' + h.src + ')<br><span style="color:#94a3b8;font-size:10px;">' + h.ts + ' • ' + h.reason + '</span></div><div style="color:' + c + ';font-weight:800;">' + (h.pnl >= 0 ? '+' : '') + Number(h.pnl).toFixed(2) + ' $ (' + (h.pct >= 0 ? '+' : '') + h.pct + '%)</div></div>';
           }).join("");
         }
-      } catch (e) {
-        console.error(e);
-      }
+        drawChart(Array.isArray(st.equity_curve) ? st.equity_curve : new Array());
+      } catch (e) { console.error(e); }
     }
-
     loadData();
     setInterval(loadData, 15000);
   </script>
