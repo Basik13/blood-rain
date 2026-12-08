@@ -10,12 +10,11 @@
       --bg-top: #050b16;
       --bg-mid: #0b1930;
       --bg-bot: #13284a;
-      --glass-card: rgba(10, 21, 40, 0.74);
-      --glass-box: rgba(16, 33, 62, 0.78);
-      --border-gold: rgba(230, 198, 130, 0.34);
-      --border-gold-strong: rgba(245, 215, 142, 0.62);
+      --glass-card: rgba(10, 21, 40, 0.78);
+      --glass-box: rgba(16, 33, 62, 0.82);
+      --border-gold: rgba(230, 198, 130, 0.35);
+      --border-gold-strong: rgba(245, 215, 142, 0.65);
       --gold: #f5d78e;
-      --gold-deep: #d4af37;
       --sky: #7dd3fc;
       --text-main: #f8fafc;
       --text-soft: #94a3b8;
@@ -32,85 +31,45 @@
       padding: 12px 12px 90px;
       position: relative;
     }
-    #sceneCanvas {
-      position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: 100vh;
-      z-index: 0;
-      pointer-events: none;
-    }
+    #sceneCanvas { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; }
     #flashOverlay {
-      position: fixed;
-      inset: 0;
+      position: fixed; inset: 0;
       background: radial-gradient(circle at 50% 35%, rgba(255, 250, 230, 0.85), rgba(125, 211, 252, 0.35) 60%, transparent 100%);
-      z-index: 55;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.4s ease;
+      z-index: 55; opacity: 0; pointer-events: none; transition: opacity 0.4s ease;
     }
     .wrap { position: relative; z-index: 2; max-width: 480px; margin: 0 auto; }
     .header { text-align: center; padding: 8px 8px 14px; margin-bottom: 6px; }
     .halo-pill {
-      display: inline-block;
-      font-size: 9.5px;
-      font-weight: 800;
-      letter-spacing: 1.8px;
-      text-transform: uppercase;
-      color: var(--gold);
-      background: rgba(15, 29, 54, 0.78);
-      border: 1px solid var(--border-gold);
-      padding: 4px 13px;
-      border-radius: 999px;
-      box-shadow: 0 0 20px rgba(245, 215, 142, 0.22);
-      margin-bottom: 6px;
-      backdrop-filter: blur(10px);
+      display: inline-block; font-size: 9.5px; font-weight: 800; letter-spacing: 1.8px;
+      text-transform: uppercase; color: var(--gold); background: rgba(15, 29, 54, 0.78);
+      border: 1px solid var(--border-gold); padding: 4px 13px; border-radius: 999px;
+      box-shadow: 0 0 20px rgba(245, 215, 142, 0.22); margin-bottom: 6px; backdrop-filter: blur(10px);
     }
     .title {
-      font-size: 23px;
-      font-weight: 900;
-      letter-spacing: 1.4px;
+      font-size: 23px; font-weight: 900; letter-spacing: 1.4px;
       background: linear-gradient(120deg, #ffffff 12%, #fde68a 52%, #7dd3fc 95%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      text-shadow: 0 4px 24px rgba(245, 215, 142, 0.24);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
     .subtitle { font-size: 11px; color: var(--text-soft); margin-top: 3px; }
     .card {
-      background: var(--glass-card);
-      border: 1px solid var(--border-gold);
-      border-radius: 16px;
-      padding: 14px;
-      margin-bottom: 11px;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      background: var(--glass-card); border: 1px solid var(--border-gold); border-radius: 16px;
+      padding: 14px; margin-bottom: 11px; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
       box-shadow: 0 12px 32px rgba(2, 6, 18, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12);
     }
     .card-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 10.5px;
-      font-weight: 800;
-      color: var(--gold);
-      text-transform: uppercase;
-      letter-spacing: 1.1px;
-      margin-bottom: 9px;
+      display: flex; justify-content: space-between; align-items: center; font-size: 10.5px;
+      font-weight: 800; color: var(--gold); text-transform: uppercase; letter-spacing: 1.1px; margin-bottom: 9px;
     }
     .bal-row { display: flex; justify-content: space-between; align-items: baseline; }
-    .bal-val { font-size: 30px; font-weight: 900; color: #ffffff; letter-spacing: -0.5px; text-shadow: 0 0 20px rgba(245, 215, 142, 0.22); }
+    .bal-val { font-size: 30px; font-weight: 900; color: #ffffff; letter-spacing: -0.5px; }
     .pill { font-size: 12.5px; font-weight: 800; padding: 4px 10px; border-radius: 9px; }
     .pos { color: var(--emerald); background: rgba(52, 211, 153, 0.14); border: 1px solid rgba(52, 211, 153, 0.32); }
     .neg { color: var(--rose); background: rgba(251, 113, 133, 0.14); border: 1px solid rgba(251, 113, 133, 0.32); }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
     .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 8px; }
     .stat-box {
-      background: var(--glass-box);
-      border: 1px solid rgba(230, 198, 130, 0.24);
-      border-radius: 12px;
-      padding: 8px 6px;
-      text-align: center;
-      transition: transform 0.16s ease, border-color 0.2s ease;
+      background: var(--glass-box); border: 1px solid rgba(230, 198, 130, 0.24);
+      border-radius: 12px; padding: 8px 6px; text-align: center; transition: transform 0.16s ease;
     }
     .stat-box.tap { cursor: pointer; }
     .stat-box.tap:active { transform: scale(0.96); border-color: var(--border-gold-strong); }
@@ -121,13 +80,8 @@
     .tab-page.active { display: block; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
     .item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 9px 0;
-      border-bottom: 1px solid rgba(230, 198, 130, 0.16);
-      font-size: 12px;
-      color: var(--text-main);
+      display: flex; justify-content: space-between; align-items: center; padding: 9px 0;
+      border-bottom: 1px solid rgba(230, 198, 130, 0.16); font-size: 12px; color: var(--text-main);
     }
     .item:last-child { border-bottom: none; }
     .tag { font-size: 9.5px; padding: 2px 6px; border-radius: 5px; font-weight: 800; margin-left: 5px; }
@@ -136,40 +90,21 @@
     .tag-src { background: rgba(245, 215, 142, 0.18); color: var(--gold); }
     .empty { text-align: center; color: var(--text-soft); font-size: 12px; padding: 14px 0; }
     #radarModal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 65;
+      display: none; position: fixed; inset: 0; z-index: 65;
       background: radial-gradient(circle at 50% 20%, #102546, #050b16 80%);
-      padding: 14px 12px 24px;
-      overflow-y: auto;
-      color: var(--text-main);
+      padding: 14px 12px 24px; overflow-y: auto; color: var(--text-main);
     }
     .radar-frame {
-      max-width: 480px;
-      margin: 0 auto;
-      background: rgba(10, 21, 40, 0.88);
-      border: 1px solid var(--border-gold);
-      border-radius: 18px;
-      padding: 14px;
+      max-width: 480px; margin: 0 auto; background: rgba(10, 21, 40, 0.88);
+      border: 1px solid var(--border-gold); border-radius: 18px; padding: 14px;
       box-shadow: 0 18px 44px rgba(0, 0, 0, 0.7);
     }
     .coin-pills { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 10px; }
     .coin-pill {
-      border: 1px solid rgba(230, 198, 130, 0.32);
-      background: rgba(16, 33, 62, 0.9);
-      color: #e2e8f0;
-      font-size: 10.5px;
-      font-weight: 700;
-      padding: 5px 9px;
-      border-radius: 9px;
-      cursor: pointer;
+      border: 1px solid rgba(230, 198, 130, 0.32); background: rgba(16, 33, 62, 0.9);
+      color: #e2e8f0; font-size: 10.5px; font-weight: 700; padding: 5px 9px; border-radius: 9px; cursor: pointer;
     }
-    .coin-pill.active {
-      background: linear-gradient(135deg, #fde68a, #d4af37);
-      color: #050b16;
-      border-color: #ffffff;
-    }
+    .coin-pill.active { background: linear-gradient(135deg, #fde68a, #d4af37); color: #050b16; border-color: #ffffff; }
     .ctrl-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid rgba(230, 198, 130, 0.16); }
     .ctrl-row:last-child { border-bottom: none; }
     .toggle { width: 44px; height: 24px; border-radius: 999px; background: #1e293b; position: relative; cursor: pointer; transition: 0.25s; border: 1px solid var(--border-gold); }
@@ -179,58 +114,27 @@
     .btn-gold {
       width: 100%; border: 1px solid var(--border-gold-strong);
       background: linear-gradient(135deg, #f5d78e, #d4af37);
-      color: #050b16; font-weight: 800; font-size: 12.5px;
-      padding: 11px; border-radius: 12px; cursor: pointer;
-      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.28);
-      margin-top: 8px;
+      color: #050b16; font-weight: 800; font-size: 12.5px; padding: 11px; border-radius: 12px; cursor: pointer; margin-top: 8px;
     }
     .nav-bar {
-      position: fixed;
-      bottom: 10px; left: 50%;
-      transform: translateX(-50%);
-      width: calc(100% - 20px);
-      max-width: 468px;
-      background: rgba(8, 17, 34, 0.92);
-      border: 1px solid var(--border-gold);
-      border-radius: 18px;
-      padding: 5px;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 4px;
-      z-index: 25;
-      backdrop-filter: blur(16px);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+      position: fixed; bottom: 10px; left: 50%; transform: translateX(-50%);
+      width: calc(100% - 20px); max-width: 468px; background: rgba(8, 17, 34, 0.92);
+      border: 1px solid var(--border-gold); border-radius: 18px; padding: 5px;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; z-index: 25; backdrop-filter: blur(16px);
     }
-    .nav-btn {
-      border: none;
-      background: transparent;
-      padding: 8px 2px;
-      border-radius: 12px;
-      font-size: 10.5px;
-      font-weight: 700;
-      color: var(--text-soft);
-      cursor: pointer;
-      transition: all 0.25s ease;
-    }
-    .nav-btn.active {
-      background: linear-gradient(135deg, #fde68a, #d4af37);
-      color: #050b16;
-      font-weight: 800;
-      box-shadow: 0 4px 14px rgba(245, 215, 142, 0.35);
-    }
+    .nav-btn { border: none; background: transparent; padding: 8px 2px; border-radius: 12px; font-size: 10.5px; font-weight: 700; color: var(--text-soft); cursor: pointer; transition: all 0.25s ease; }
+    .nav-btn.active { background: linear-gradient(135deg, #fde68a, #d4af37); color: #050b16; font-weight: 800; }
   </style>
 </head>
 <body>
   <canvas id="sceneCanvas"></canvas>
   <div id="flashOverlay"></div>
-
   <div class="wrap">
     <div class="header">
       <div class="halo-pill">🪽 THIRD REBIRTH • ABSOLUTE LIGHT ENGINE</div>
       <div class="title">ARCHANGEL • LUX CORE</div>
       <div class="subtitle" id="lastUpd">Синхронизация светового ядра...</div>
     </div>
-
     <!-- ВКЛАДКА 1: ЯДРО СВЕТА -->
     <div id="tab-core" class="tab-page active">
       <div class="card">
@@ -243,18 +147,9 @@
           <div class="pill pos" id="pnlPct">+0.00%</div>
         </div>
         <div class="grid-3">
-          <div class="stat-box">
-            <div class="stat-lbl">Точность</div>
-            <div class="stat-num" id="wrVal">0.0%</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-lbl">Коэф. Света</div>
-            <div class="stat-num" id="pfVal">0.00</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-lbl">Макс. откат</div>
-            <div class="stat-num" id="ddVal">0.00%</div>
-          </div>
+          <div class="stat-box"><div class="stat-lbl">Точность</div><div class="stat-num" id="wrVal">0.0%</div></div>
+          <div class="stat-box"><div class="stat-lbl">Коэф. Света</div><div class="stat-num" id="pfVal">0.00</div></div>
+          <div class="stat-box"><div class="stat-lbl">Макс. откат</div><div class="stat-num" id="ddVal">0.00%</div></div>
         </div>
         <canvas id="eqChart"></canvas>
       </div>
@@ -265,211 +160,100 @@
           <span>INTERACTIVE ↗</span>
         </div>
         <div class="grid-3">
-          <div class="stat-box tap" onclick="openQuantumRadar('field')">
-            <div class="stat-lbl">I. Силовое Поле ↗</div>
-            <div class="stat-num" id="topCandLbl" style="color:var(--gold)">СКАН...</div>
-          </div>
-          <div class="stat-box tap" onclick="openQuantumRadar('spider')">
-            <div class="stat-lbl">II. Радар 5 Осей ↗</div>
-            <div class="stat-num" id="topPowerLbl" style="color:var(--gold)">СФЕРА</div>
-          </div>
-          <div class="stat-box tap" onclick="openQuantumRadar('vol')">
-            <div class="stat-lbl">III. Окна МСК ↗</div>
-            <div class="stat-num" id="dispVal">0.00%</div>
-          </div>
+          <div class="stat-box tap" onclick="openQuantumRadar('field')"><div class="stat-lbl">I. Силовое Поле ↗</div><div class="stat-num" id="topCandLbl" style="color:var(--gold)">СКАН...</div></div>
+          <div class="stat-box tap" onclick="openQuantumRadar('spider')"><div class="stat-lbl">II. Радар 5 Осей ↗</div><div class="stat-num" id="topPowerLbl" style="color:var(--gold)">СФЕРА</div></div>
+          <div class="stat-box tap" onclick="openQuantumRadar('vol')"><div class="stat-lbl">III. Окна МСК ↗</div><div class="stat-num" id="dispVal">0.00%</div></div>
         </div>
         <div class="grid-3" style="margin-top:8px;">
-          <div class="stat-box tap" onclick="openQuantumRadar('regime')">
-            <div class="stat-lbl">Эфир Потока ↗</div>
-            <div class="stat-num" id="regimeVal">SCANNING</div>
-          </div>
-          <div class="stat-box tap" onclick="openQuantumRadar('fng')">
-            <div class="stat-lbl">Страх / Жадность ↗</div>
-            <div class="stat-num" id="fngVal">50</div>
-          </div>
-          <div class="stat-box tap" onclick="openQuantumRadar('sync')">
-            <div class="stat-lbl">Синхр. Сети ↗</div>
-            <div class="stat-num" id="syncVal">0.00</div>
-          </div>
+          <div class="stat-box tap" onclick="openQuantumRadar('regime')"><div class="stat-lbl">Эфир Потока ↗</div><div class="stat-num" id="regimeVal">SCANNING</div></div>
+          <div class="stat-box tap" onclick="openQuantumRadar('fng')"><div class="stat-lbl">Страх / Жадность ↗</div><div class="stat-num" id="fngVal">50</div></div>
+          <div class="stat-box tap" onclick="openQuantumRadar('sync')"><div class="stat-lbl">Синхр. Сети ↗</div><div class="stat-num" id="syncVal">0.00</div></div>
         </div>
       </div>
 
       <div class="card">
-        <div class="card-head">
-          <span>☀️ Активные Лучи Позиций</span>
-          <span id="posCnt">0 / 4</span>
-        </div>
+        <div class="card-head"><span>☀️ Активные Лучи Позиций</span><span id="posCnt">0 / 4</span></div>
         <div id="posList"><div class="empty">Ожидание резонанса световых лучей...</div></div>
       </div>
     </div>
-    <!-- ВКЛАДКА 2: ТРИНИТИ L2 (ПОДРОБНЫЙ ЖИВОЙ АРБИТРАЖ) -->
+
+    <!-- ВКЛАДКА 2: ТРИНИТИ L2 -->
     <div id="tab-trinity" class="tab-page">
       <div class="card">
-        <div class="card-head">
-          <span>⚡ Микро-Крыло TRINITY LUX (Shadow)</span>
-          <span id="trinBal" style="font-weight:900;color:#ffffff">1000.00 $</span>
-        </div>
+        <div class="card-head"><span>⚡ Микро-Крыло TRINITY LUX</span><span id="trinBal" style="font-weight:900;color:#fff">1000.00 $</span></div>
         <div class="grid-3">
-          <div class="stat-box">
-            <div class="stat-lbl">Импульсов</div>
-            <div class="stat-num" id="trinTrades">0</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-lbl">Точность L2</div>
-            <div class="stat-num" id="trinWr">0.0%</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-lbl">Профит тени</div>
-            <div class="stat-num" id="trinPnl">+0.00 $</div>
-          </div>
+          <div class="stat-box"><div class="stat-lbl">Импульсов</div><div class="stat-num" id="trinTrades">0</div></div>
+          <div class="stat-box"><div class="stat-lbl">Точность L2</div><div class="stat-num" id="trinWr">0.0%</div></div>
+          <div class="stat-box"><div class="stat-lbl">Профит тени</div><div class="stat-num" id="trinPnl">+0.00 $</div></div>
         </div>
         <div class="grid-2">
-          <div class="stat-box">
-            <div class="stat-lbl">Пик спреда Binance ↔ OKX</div>
-            <div class="stat-num" id="trinLeadVal" style="color:var(--gold)">0.000%</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-lbl">Перекос стакана L2 (20 ур.)</div>
-            <div class="stat-num" id="trinL2Val" style="color:var(--emerald)">1.00×</div>
-          </div>
+          <div class="stat-box"><div class="stat-lbl">Пик спреда Binance ↔ OKX</div><div class="stat-num" id="trinLeadVal" style="color:var(--gold)">0.000%</div></div>
+          <div class="stat-box"><div class="stat-lbl">Перекос стакана L2 (20 ур.)</div><div class="stat-num" id="trinL2Val" style="color:var(--emerald)">1.00×</div></div>
         </div>
       </div>
-
       <div class="card">
-        <div class="card-head">
-          <span>🧬 Трёхслойная Механика Захвата</span>
-          <span>3-LAYER EDGE</span>
-        </div>
-        <div class="item">
-          <div><b>1. Опережающий импульс лидера</b><br><span style="color:var(--text-soft);font-size:11px;">Фиксация резкого сдвига спота Binance до перестановки лимитов на OKX</span></div>
-          <span class="tag tag-src">СЛОЙ I</span>
-        </div>
-        <div class="item">
-          <div><b>2. Вакуум глубины стакана L2</b><br><span style="color:var(--text-soft);font-size:11px;">Проверка 20 уровней книги заявок на отсутствие встречных плит</span></div>
-          <span class="tag tag-src">СЛОЙ II</span>
-        </div>
-        <div class="item">
-          <div><b>3. Натяжение Спот–Фьючерс Базиса</b><br><span style="color:var(--text-soft);font-size:11px;">Схлопывание ценового разрыва между спотовым и фьючерсным стаканом</span></div>
-          <span class="tag tag-src">СЛОЙ III</span>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-head">
-          <span>📡 Лента Захваченных Микро-Аномалий</span>
-          <span>LIVE FEED</span>
-        </div>
+        <div class="card-head"><span>📡 Лента Микро-Аномалий L2</span><span>LIVE FEED</span></div>
         <div id="trinList"><div class="empty">Сканирование стаканов в начале каждого часа...</div></div>
       </div>
     </div>
-
     <!-- ВКЛАДКА 3: ЛЕТОПИСЬ (БЕЗ РАСКРЫТИЯ СЕКРЕТНЫХ ЦИФР) -->
     <div id="tab-chronicles" class="tab-page">
       <div class="card">
-        <div class="card-head">
-          <span>🏛️ Летопись Четырёх Законов Света</span>
-          <span>SACRED CODEX</span>
-        </div>
+        <div class="card-head"><span>🏛️ Летопись Четырёх Законов Света</span><span>SACRED CODEX</span></div>
         <div class="item">
-          <div>
-            <b>⚡ Закон Ламинарного Потока (TREND)</b><br>
-            <span style="color:var(--text-soft);font-size:11px;line-height:1.4;">Отделяет истинный направленный вектор с фрактальной памятью от хаотичного шума толпы.</span>
-          </div>
+          <div><b>⚡ Закон Ламинарного Потока (TREND)</b><br><span style="color:var(--text-soft);font-size:11px;">Отделяет истинный направленный вектор с фрактальной памятью от рыночного шума.</span></div>
           <span class="tag tag-src">ЛУЧ I</span>
         </div>
         <div class="item">
-          <div>
-            <b>🕳️ Закон Топологического Возврата (RICCI_L)</b><br>
-            <span style="color:var(--text-soft);font-size:11px;line-height:1.4;">Измеряет искривление графа ликвидности и выкупает аномальный отрыв актива от своего кластера.</span>
-          </div>
+          <div><b>🕳️ Закон Топологического Возврата (RICCI_L)</b><br><span style="color:var(--text-soft);font-size:11px;">Измеряет искривление графа ликвидности и выкупает аномальный отрыв от кластера.</span></div>
           <span class="tag tag-src">ЛУЧ II</span>
         </div>
         <div class="item">
-          <div>
-            <b>🕒 Закон Биржевого Клиринга (CLEAR_03)</b><br>
-            <span style="color:var(--text-soft);font-size:11px;line-height:1.4;">Использует институциональный перелом ликвидности в момент ночного расчёта ставок.</span>
-          </div>
+          <div><b>🕒 Закон Биржевого Клиринга (CLEAR_03)</b><br><span style="color:var(--text-soft);font-size:11px;">Использует институциональный перелом ликвидности в момент ночного расчёта ставок.</span></div>
           <span class="tag tag-src">ЛУЧ III</span>
         </div>
         <div class="item">
-          <div>
-            <b>🔻 Закон Зеркальной Разгрузки (RICCI_S)</b><br>
-            <span style="color:var(--text-soft);font-size:11px;line-height:1.4;">Фиксирует перегрев эйфории и сжатие кластера на пике жадности участников рынка.</span>
-          </div>
+          <div><b>🔻 Закон Зеркальной Разгрузки (RICCI_S)</b><br><span style="color:var(--text-soft);font-size:11px;">Фиксирует перегрев эйфории и сжатие кластера на пике жадности участников рынка.</span></div>
           <span class="tag tag-src">ЛУЧ IV</span>
         </div>
       </div>
-
       <div class="card">
-        <div class="card-head">
-          <span>📜 Реальный Журнал Завершённых Сделок</span>
-          <span id="histCnt">0</span>
-        </div>
+        <div class="card-head"><span>📜 Реальный Журнал Сделок</span><span id="histCnt">0</span></div>
         <div id="histList"><div class="empty">Реальные сделки появятся здесь после закрытия</div></div>
       </div>
     </div>
 
-    <!-- ВКЛАДКА 4: ЗАЩИЩЁННЫЙ ПУЛЬТ УПРАВЛЕНИЯ -->
+    <!-- ВКЛАДКА 4: ЗАЩИЩЁННЫЙ ПУЛЬТ (PIN: 1313) -->
     <div id="tab-control" class="tab-page">
       <div id="pinLockCard" class="card" style="text-align:center;padding:22px 16px;">
         <div style="font-size:28px;margin-bottom:6px;">🔐</div>
-        <div style="font-size:15px;font-weight:800;color:#ffffff;margin-bottom:4px;">Доступ к Пульту Архангела</div>
-        <div style="font-size:11.5px;color:var(--text-soft);margin-bottom:14px;">Введите код доступа владельца (по умолчанию: 1313)</div>
+        <div style="font-size:15px;font-weight:800;color:#fff;margin-bottom:4px;">Доступ к Пульту Архангела</div>
+        <div style="font-size:11.5px;color:var(--text-soft);margin-bottom:14px;">Код доступа владельца (по умолчанию: 1313)</div>
         <input id="pinInput" type="password" maxlength="6" placeholder="••••" style="width:140px;text-align:center;font-size:20px;letter-spacing:6px;padding:8px;border-radius:12px;border:1px solid var(--border-gold);background:rgba(5,11,22,0.9);color:#fde68a;font-weight:800;" />
-        <br>
-        <button class="btn-gold" style="width:180px;margin-top:12px;" onclick="unlockControl()">🪽 Открыть Пульт</button>
+        <br><button class="btn-gold" style="width:180px;margin-top:12px;" onclick="unlockControl()">🪽 Открыть Пульт</button>
         <div id="pinErr" style="color:var(--rose);font-size:11px;margin-top:8px;display:none;">Неверный код доступа</div>
       </div>
-
       <div id="ctrlBody" style="display:none;">
         <div class="card">
-          <div class="card-head">
-            <span>🎛️ Управление Контурами Ядра</span>
-            <span id="ctrlModeLbl">PAPER SIM</span>
-          </div>
-          <div class="ctrl-row">
-            <div>
-              <b>Боевой контур OKX (LIVE)</b><br>
-              <span style="font-size:11px;color:var(--text-soft);">Переключение с симуляции на реальные ордера</span>
-            </div>
-            <div class="toggle" id="tgLive" onclick="toggleCtrl('live')"></div>
-          </div>
-          <div class="ctrl-row">
-            <div>
-              <b>Контур 🕒 Ночного Клиринга</b><br>
-              <span style="font-size:11px;color:var(--text-soft);">Перехват разворота на ночном расчёте OKX</span>
-            </div>
-            <div class="toggle on" id="tgC03" onclick="toggleCtrl('c03')"></div>
-          </div>
-          <div class="ctrl-row">
-            <div>
-              <b>Контур 🕳️ Топологии Риччи (L+S)</b><br>
-              <span style="font-size:11px;color:var(--text-soft);">Двусторонний граф кривизны ликвидности</span>
-            </div>
-            <div class="toggle on" id="tgRicci" onclick="toggleCtrl('ricci')"></div>
-          </div>
-          <div class="ctrl-row">
-            <div>
-              <b>Микро-крыло ⚡ TRINITY LUX L2</b><br>
-              <span style="font-size:11px;color:var(--text-soft);">Охота за межбиржевыми спредами и стаканом</span>
-            </div>
-            <div class="toggle on" id="tgTrin" onclick="toggleCtrl('trin')"></div>
-          </div>
-          <button class="btn-gold" onclick="copyConfigPreset()">📋 Скопировать пресет конфигурации для GitHub</button>
-          <div id="copyNotice" style="text-align:center;font-size:11px;color:var(--emerald);margin-top:6px;display:none;">✓ Конфигурация скопирована в буфер</div>
+          <div class="card-head"><span>🎛️ Управление Контурами Ядра</span><span id="ctrlModeLbl">PAPER SIM</span></div>
+          <div class="ctrl-row"><div><b>Боевой контур OKX (LIVE)</b><br><span style="font-size:11px;color:var(--text-soft);">Реальные ордера OKX</span></div><div class="toggle" id="tgLive" onclick="toggleCtrl('live')"></div></div>
+          <div class="ctrl-row"><div><b>Ночной Клиринг (03:00 МСК)</b></div><div class="toggle on" id="tgC03" onclick="toggleCtrl('c03')"></div></div>
+          <div class="ctrl-row"><div><b>Топология Риччи (L+S)</b></div><div class="toggle on" id="tgRicci" onclick="toggleCtrl('ricci')"></div></div>
+          <div class="ctrl-row"><div><b>Микро-крыло TRINITY L2</b></div><div class="toggle on" id="tgTrin" onclick="toggleCtrl('trin')"></div></div>
+          <button class="btn-gold" onclick="copyConfigPreset()">📋 Скопировать пресет конфигурации</button>
+          <div id="copyNotice" style="text-align:center;font-size:11px;color:var(--emerald);margin-top:6px;display:none;">✓ Скопировано</div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ПОЛНОЭКРАННЫЙ КВАНТОВЫЙ РАДАР -->
   <div id="radarModal">
     <div class="radar-frame">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-        <span id="rModalTitle" style="font-size:11px;font-weight:800;letter-spacing:1.2px;color:#fde68a;text-transform:uppercase;">КВАНТОВЫЙ РАДАР</span>
+        <span id="rModalTitle" style="font-size:11px;font-weight:800;letter-spacing:1.2px;color:#fde68a;">КВАНТОВЫЙ РАДАР</span>
         <button onclick="closeQuantumRadar()" style="border:1px solid var(--border-gold);background:rgba(16,33,62,0.95);color:#fde68a;font-weight:800;padding:5px 12px;border-radius:10px;cursor:pointer;">✕ ВЫХОД</button>
       </div>
-      <canvas id="radarCanvas" style="width:100%;height:330px;display:block;border-radius:12px;background:rgba(5,11,22,0.75);border:1px solid rgba(230,198,130,0.28);"></canvas>
+      <canvas id="radarCanvas" style="width:100%;height:320px;display:block;border-radius:12px;background:rgba(5,11,22,0.75);border:1px solid rgba(230,198,130,0.28);"></canvas>
       <div id="radarCoinsBar" class="coin-pills"></div>
       <div id="radarCaption" style="margin-top:12px;padding:10px;border-radius:12px;background:rgba(16,33,62,0.85);border:1px solid rgba(230,198,130,0.25);font-size:12px;line-height:1.5;color:#e2e8f0;"></div>
     </div>
@@ -481,23 +265,20 @@
     <button class="nav-btn" id="btn-chronicles" onclick="switchTab('chronicles')">🏛️ Летопись</button>
     <button class="nav-btn" id="btn-control" onclick="switchTab('control')">🎛️ Пульт</button>
   </div>
+
   <script>
     if (window.Telegram && window.Telegram.WebApp) {
       window.Telegram.WebApp.ready();
       window.Telegram.WebApp.expand();
     }
 
-    var currentTab = "core";
-    var latestState = {};
-    var activeRadarType = null;
-    var selectedCoinIdx = 0;
+    var currentTab = "core", latestState = {}, activeRadarType = null, selectedCoinIdx = 0;
     var ctrlState = { live: false, c03: true, ricci: true, trin: true };
 
     function switchTab(tab) {
       if (tab === currentTab) return;
       var flash = document.getElementById("flashOverlay");
-      flash.style.opacity = "1";
-      setTimeout(function() { flash.style.opacity = "0"; }, 360);
+      if (flash) { flash.style.opacity = "1"; setTimeout(function() { flash.style.opacity = "0"; }, 360); }
       currentTab = tab;
       document.querySelectorAll(".tab-page").forEach(function(el) { el.classList.remove("active"); });
       document.querySelectorAll(".nav-btn").forEach(function(el) { el.classList.remove("active"); });
@@ -509,7 +290,6 @@
       ctx.save();
       ctx.translate(x, y + Math.sin(t * 1.4 + phase) * 9);
       ctx.scale(scale, scale);
-
       var flap = Math.sin(t * 2.3 + phase) * 0.25;
 
       var aura = ctx.createRadialGradient(0, -10, 4, 0, -10, 86);
@@ -517,33 +297,20 @@
       aura.addColorStop(0.55, "rgba(212, 175, 55, 0.16)");
       aura.addColorStop(1, "rgba(255, 255, 255, 0)");
       ctx.fillStyle = aura;
-      ctx.beginPath();
-      ctx.arc(0, -10, 86, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.beginPath(); ctx.arc(0, -10, 86, 0, Math.PI * 2); ctx.fill();
 
       [-1, 1].forEach(function(dir) {
-        ctx.save();
-        ctx.scale(dir, 1);
-        ctx.rotate(-0.2 + flap);
+        ctx.save(); ctx.scale(dir, 1); ctx.rotate(-0.2 + flap);
         for (var f = 0; f < 7; f++) {
-          var ang = -0.38 + f * 0.17;
-          var len = 76 - f * 6.8;
-          ctx.save();
-          ctx.rotate(ang);
+          var ang = -0.38 + f * 0.17, len = 76 - f * 6.8;
+          ctx.save(); ctx.rotate(ang);
           var wGrad = ctx.createLinearGradient(0, 0, len, 12);
           wGrad.addColorStop(0, "rgba(255, 255, 255, 0.95)");
           wGrad.addColorStop(0.65, "rgba(253, 230, 168, 0.78)");
           wGrad.addColorStop(1, "rgba(212, 175, 55, 0.12)");
-          ctx.fillStyle = wGrad;
-          ctx.strokeStyle = "rgba(253, 224, 71, 0.42)";
-          ctx.lineWidth = 0.7;
-          ctx.beginPath();
-          ctx.moveTo(4, -2);
-          ctx.quadraticCurveTo(len * 0.55, -15, len, -2);
-          ctx.quadraticCurveTo(len * 0.65, 9, 6, 5);
-          ctx.closePath();
-          ctx.fill();
-          ctx.stroke();
+          ctx.fillStyle = wGrad; ctx.strokeStyle = "rgba(253, 224, 71, 0.42)"; ctx.lineWidth = 0.7;
+          ctx.beginPath(); ctx.moveTo(4, -2); ctx.quadraticCurveTo(len * 0.55, -15, len, -2);
+          ctx.quadraticCurveTo(len * 0.65, 9, 6, 5); ctx.closePath(); ctx.fill(); ctx.stroke();
           ctx.restore();
         }
         ctx.restore();
@@ -554,89 +321,47 @@
       robeGrad.addColorStop(0.65, "rgba(226, 238, 252, 0.78)");
       robeGrad.addColorStop(1, "rgba(255, 255, 255, 0)");
       ctx.fillStyle = robeGrad;
-      ctx.beginPath();
-      ctx.moveTo(-7, -22);
-      ctx.quadraticCurveTo(-18, 14, -23, 50);
-      ctx.lineTo(23, 50);
-      ctx.quadraticCurveTo(18, 14, 7, -22);
-      ctx.closePath();
-      ctx.fill();
+      ctx.beginPath(); ctx.moveTo(-7, -22); ctx.quadraticCurveTo(-18, 14, -23, 50);
+      ctx.lineTo(23, 50); ctx.quadraticCurveTo(18, 14, 7, -22); ctx.closePath(); ctx.fill();
 
       ctx.fillStyle = "rgba(241, 245, 249, 0.95)";
-      ctx.beginPath();
-      ctx.arc(0, -29, 9, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.beginPath(); ctx.arc(0, -29, 9, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = "rgba(15, 23, 42, 0.75)";
-      ctx.beginPath();
-      ctx.ellipse(0, -28.5, 5.4, 6.4, 0, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.beginPath(); ctx.ellipse(0, -28.5, 5.4, 6.4, 0, 0, Math.PI * 2); ctx.fill();
 
-      ctx.fillStyle = "#fef08a";
-      ctx.shadowColor = "#fde047";
-      ctx.shadowBlur = 8;
-      ctx.beginPath();
-      ctx.arc(-2.2, -29, 1.3, 0, Math.PI * 2);
-      ctx.arc(2.2, -29, 1.3, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.fillStyle = "#fef08a"; ctx.shadowColor = "#fde047"; ctx.shadowBlur = 8;
+      ctx.beginPath(); ctx.arc(-2.2, -29, 1.3, 0, Math.PI * 2); ctx.arc(2.2, -29, 1.3, 0, Math.PI * 2); ctx.fill();
       ctx.shadowBlur = 0;
 
-      ctx.strokeStyle = "#fde68a";
-      ctx.lineWidth = 2.2;
-      ctx.shadowColor = "#f59e0b";
-      ctx.shadowBlur = 12;
-      ctx.beginPath();
-      ctx.ellipse(0, -43, 11, 3.5, 0, 0, Math.PI * 2);
-      ctx.stroke();
-
+      ctx.strokeStyle = "#fde68a"; ctx.lineWidth = 2.2; ctx.shadowColor = "#f59e0b"; ctx.shadowBlur = 12;
+      ctx.beginPath(); ctx.ellipse(0, -43, 11, 3.5, 0, 0, Math.PI * 2); ctx.stroke();
       ctx.restore();
     }
 
     function drawCathedralScene(ctx, w, h, t) {
-      var cx = w * 0.5;
-      var baseY = h * 0.88;
-      for (var r = 0; r < 5; r++) {
-        var rx = w * (0.14 + r * 0.18) + Math.sin(t * 0.25 + r) * 14;
-        var ray = ctx.createLinearGradient(rx, 0, rx + 85, baseY);
-        ray.addColorStop(0, "rgba(253, 230, 168, 0.14)");
-        ray.addColorStop(1, "rgba(255, 255, 255, 0)");
-        ctx.fillStyle = ray;
-        ctx.beginPath();
-        ctx.moveTo(rx - 20, 0); ctx.lineTo(rx + 26, 0);
-        ctx.lineTo(rx + 125, baseY); ctx.lineTo(rx + 25, baseY);
-        ctx.closePath();
-        ctx.fill();
-      }
+      var cx = w * 0.5, baseY = h * 0.88;
       var glow = ctx.createRadialGradient(cx, baseY - 70, 12, cx, baseY - 70, 175);
       glow.addColorStop(0, "rgba(253, 224, 130, 0.34)");
-      glow.addColorStop(0.6, "rgba(212, 175, 55, 0.12)");
       glow.addColorStop(1, "rgba(255, 255, 255, 0)");
       ctx.fillStyle = glow;
-      ctx.beginPath();
-      ctx.arc(cx, baseY - 70, 175, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.beginPath(); ctx.arc(cx, baseY - 70, 175, 0, Math.PI * 2); ctx.fill();
 
       ctx.fillStyle = "rgba(226, 232, 240, 0.22)";
-      ctx.strokeStyle = "rgba(253, 230, 168, 0.38)";
-      ctx.lineWidth = 1.2;
+      ctx.strokeStyle = "rgba(253, 230, 168, 0.38)"; ctx.lineWidth = 1.2;
       ctx.fillRect(cx - 46, baseY - 82, 92, 82);
       ctx.strokeRect(cx - 46, baseY - 82, 92, 82);
       ctx.fillRect(cx - 18, baseY - 116, 36, 34);
 
-      var domes = [[cx, baseY - 116, 22, 34], [cx - 34, baseY - 82, 12, 20], [cx + 34, baseY - 82, 12, 20]];
-      domes.forEach(function(item) {
+      [[cx, baseY - 116, 22, 34], [cx - 34, baseY - 82, 12, 20], [cx + 34, baseY - 82, 12, 20]].forEach(function(item) {
         var dx = item[0], dy = item[1], dw = item[2], dh = item[3];
         ctx.fillStyle = "rgba(245, 215, 142, 0.58)";
-        ctx.beginPath();
-        ctx.moveTo(dx - dw, dy);
+        ctx.beginPath(); ctx.moveTo(dx - dw, dy);
         ctx.quadraticCurveTo(dx - dw * 1.15, dy - dh * 0.65, dx, dy - dh);
         ctx.quadraticCurveTo(dx + dw * 1.15, dy - dh * 0.65, dx + dw, dy);
-        ctx.closePath();
-        ctx.fill();
+        ctx.closePath(); ctx.fill();
         ctx.strokeStyle = "#fde68a";
-        ctx.beginPath();
-        ctx.moveTo(dx, dy - dh); ctx.lineTo(dx, dy - dh - 18);
-        ctx.moveTo(dx - 5, dy - dh - 12); ctx.lineTo(dx + 5, dy - dh - 12);
-        ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(dx, dy - dh); ctx.lineTo(dx, dy - dh - 18);
+        ctx.moveTo(dx - 5, dy - dh - 12); ctx.lineTo(dx + 5, dy - dh - 12); ctx.stroke();
       });
 
       drawAngel(ctx, w * 0.19, h * 0.56, 0.85, t, 0.2);
@@ -646,41 +371,196 @@
     function drawMemorialScene(ctx, w, h, t) {
       var baseY = h * 0.88;
       ctx.fillStyle = "rgba(148, 163, 184, 0.22)";
-      var crosses = [[w * 0.16, baseY - 58, 1.0], [w * 0.66, baseY - 46, 0.82], [w * 0.84, baseY - 72, 1.15]];
-      crosses.forEach(function(item) {
+      [[w * 0.16, baseY - 58, 1.0], [w * 0.66, baseY - 46, 0.82], [w * 0.84, baseY - 72, 1.15]].forEach(function(item) {
         var kx = item[0], ky = item[1], ks = item[2];
         ctx.fillRect(kx - 4 * ks, ky - 44 * ks, 8 * ks, 44 * ks);
         ctx.fillRect(kx - 16 * ks, ky - 30 * ks, 32 * ks, 8 * ks);
       });
-
       var rx = w * 0.34;
       ctx.fillStyle = "rgba(226, 232, 240, 0.24)";
       ctx.fillRect(rx - 28, baseY - 52, 56, 52);
-      ctx.beginPath();
-      ctx.arc(rx, baseY - 52, 28, Math.PI, 0);
-      ctx.fill();
-
+      ctx.beginPath(); ctx.arc(rx, baseY - 52, 28, Math.PI, 0); ctx.fill();
       drawAngel(ctx, rx, baseY - 102, 0.72, t * 0.25, 1.0);
       drawAngel(ctx, w * 0.74, h * 0.56, 0.90, t, 0.8);
     }
-        document.getElementById("radarCaption").innerHTML =
-          "🔮 <b>" + coin.sym + "</b> • Чистота потока: <b>" + coin.eff + "%</b> • Кривизна Риччи: <b>" + (coin.ricci >= 0 ? "+" : "") + coin.ricci + "</b> • Индекс Силы: <b>" + coin.power + "%</b>.";
+
+    function drawColonnadeScene(ctx, w, h, t) {
+      var topY = h * 0.44, botY = h * 0.88, cols = 4, step = w / 5;
+      ctx.fillStyle = "rgba(241, 245, 249, 0.22)";
+      ctx.strokeStyle = "rgba(253, 230, 168, 0.36)"; ctx.lineWidth = 1.6;
+      for (var i = 1; i <= cols; i++) {
+        var cx = step * i;
+        ctx.fillRect(cx - 10, topY + 38, 20, botY - (topY + 38));
+        ctx.strokeRect(cx - 10, topY + 38, 20, botY - (topY + 38));
+        if (i < cols) {
+          ctx.beginPath(); ctx.arc(cx + step * 0.5, topY + 38, step * 0.5 - 10, Math.PI, 0); ctx.stroke();
+        }
+      }
+      drawAngel(ctx, w * 0.5, h * 0.58, 0.92, t, 1.5);
+    }
+
+    var goldDust = [], snowFlakes = [];
+    for (var g = 0; g < 26; g++) goldDust.push({ x: Math.random(), y: Math.random(), r: 1.0 + Math.random() * 2.0, s: 0.0004 + Math.random() * 0.0008 });
+    for (var s = 0; s < 42; s++) snowFlakes.push({ x: Math.random(), y: Math.random(), r: 1.2 + Math.random() * 2.5, vy: 0.0006 + Math.random() * 0.0012, vx: (Math.random() - 0.5) * 0.0004, ph: Math.random() * 6.28 });
+
+    function animateBg(nowMs) {
+      var cvs = document.getElementById("sceneCanvas");
+      if (cvs) {
+        var ctx = cvs.getContext("2d");
+        var dpr = window.devicePixelRatio || 1;
+        var w = window.innerWidth, h = window.innerHeight;
+        if (cvs.width !== w * dpr || cvs.height !== h * dpr) { cvs.width = w * dpr; cvs.height = h * dpr; }
+        ctx.save(); ctx.scale(dpr, dpr); ctx.clearRect(0, 0, w, h);
+        var t = nowMs * 0.001;
+        if (currentTab === "core") drawCathedralScene(ctx, w, h, t);
+        else if (currentTab === "trinity") drawMemorialScene(ctx, w, h, t);
+        else drawColonnadeScene(ctx, w, h, t);
+
+        goldDust.forEach(function(p) {
+          p.y -= p.s; if (p.y < 0) { p.y = 1; p.x = Math.random(); }
+          ctx.fillStyle = "rgba(253, 230, 168, 0.55)";
+          ctx.beginPath(); ctx.arc(p.x * w, p.y * h, p.r, 0, Math.PI * 2); ctx.fill();
+        });
+        snowFlakes.forEach(function(f) {
+          f.y += f.vy; f.x += f.vx + Math.sin(t * 1.2 + f.ph) * 0.00025;
+          if (f.y > 1) { f.y = -0.02; f.x = Math.random(); }
+          if (f.x > 1) f.x = 0; if (f.x < 0) f.x = 1;
+          ctx.fillStyle = "rgba(224, 242, 254, 0.78)";
+          ctx.beginPath(); ctx.arc(f.x * w, f.y * h, f.r, 0, Math.PI * 2); ctx.fill();
+        });
+        ctx.restore();
+        if (activeRadarType) renderQuantumRadar(t);
+      }
+      requestAnimationFrame(animateBg);
+    }
+    requestAnimationFrame(animateBg);
+    function getRadarCoins() {
+      var list = (latestState.telemetry && latestState.telemetry.radar_coins) || [];
+      if (list.length > 0) return list;
+      return [
+        { sym: "BTC", imp: 0.85, vx: 1.42, ricci: 0.24, eff: 54, hurst: 64, power: 48 },
+        { sym: "ETH", imp: 1.15, vx: 1.65, ricci: 0.29, eff: 58, hurst: 66, power: 56 },
+        { sym: "SOL", imp: 1.45, vx: 1.90, ricci: 0.34, eff: 61, hurst: 68, power: 64 }
+      ];
+    }
+
+    function openQuantumRadar(type) {
+      activeRadarType = type;
+      selectedCoinIdx = 0;
+      var titles = {
+        field: "I. СИЛОВОЕ ПОЛЕ ЗАХВАТА (ОБЪЁМ × ИМПУЛЬС)",
+        spider: "II. ПЯТИОСЕВОЙ КВАНТОВЫЙ РАДАР СФЕРЫ",
+        vol: "III. ТЕРМИНАЛ ДИСПЕРСИИ И 24 ОКНА МСК",
+        regime: "IV. ВЕКТОР ЭФИРА И ПОТОК ЛИКВИДНОСТИ",
+        fng: "V. БАРОМЕТР СТРАХА И ЖАДНОСТИ СФЕРЫ",
+        sync: "VI. ТОПОЛОГИЧЕСКАЯ СИНХРОНИЗАЦИЯ СЕТИ"
+      };
+      document.getElementById("rModalTitle").textContent = titles[type] || "КВАНТОВЫЙ РАДАР";
+      var coins = getRadarCoins();
+      var bar = document.getElementById("radarCoinsBar");
+      if (type === "field" || type === "spider") {
+        bar.style.display = "flex";
+        bar.innerHTML = coins.map(function(c, idx) {
+          return '<button class="coin-pill ' + (idx === 0 ? 'active' : '') + '" onclick="selectRadarCoin(' + idx + ')">🪽 ' + c.sym + ' (' + (c.imp >= 0 ? '+' : '') + c.imp + '%)</button>';
+        }).join("");
+      } else {
+        bar.style.display = "none";
+      }
+      document.getElementById("radarModal").style.display = "block";
+    }
+
+    function selectRadarCoin(idx) {
+      selectedCoinIdx = idx;
+      document.querySelectorAll(".coin-pill").forEach(function(el, i) {
+        if (i === idx) el.classList.add("active"); else el.classList.remove("active");
+      });
+    }
+
+    function closeQuantumRadar() {
+      activeRadarType = null;
+      document.getElementById("radarModal").style.display = "none";
+    }
+
+    function renderQuantumRadar(t) {
+      var cvs = document.getElementById("radarCanvas");
+      var ctx = cvs.getContext("2d");
+      var dpr = window.devicePixelRatio || 1;
+      var rect = cvs.getBoundingClientRect();
+      cvs.width = rect.width * dpr; cvs.height = rect.height * dpr;
+      ctx.save(); ctx.scale(dpr, dpr);
+      var w = rect.width, h = rect.height;
+      ctx.clearRect(0, 0, w, h);
+
+      var coins = getRadarCoins();
+      var coin = coins[selectedCoinIdx] || coins[0];
+      var tel = latestState.telemetry || {};
+
+      if (activeRadarType === "field") {
+        ctx.strokeStyle = "rgba(245, 215, 142, 0.16)"; ctx.lineWidth = 1;
+        for (var g = 1; g < 6; g++) {
+          ctx.beginPath(); ctx.moveTo((w / 6) * g, 0); ctx.lineTo((w / 6) * g, h); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(0, (h / 6) * g); ctx.lineTo(w, (h / 6) * g); ctx.stroke();
+        }
+        var zx = w * 0.58, zy = 18, zw = w * 0.38, zh = h * 0.28;
+        ctx.fillStyle = "rgba(245, 215, 142, 0.22)"; ctx.strokeStyle = "#fde68a";
+        ctx.fillRect(zx, zy, zw, zh); ctx.strokeRect(zx, zy, zw, zh);
+        ctx.fillStyle = "#fde68a"; ctx.font = "bold 10px sans-serif";
+        ctx.fillText("LUX ZONE (РЕЗОНАНС)", zx + 8, zy + 16);
+
+        var px = Math.min(w - 28, Math.max(28, (Math.min(3.2, coin.vx) / 3.2) * (w - 40) + 20));
+        var py = Math.min(h - 32, Math.max(28, h - (Math.min(4.5, Math.abs(coin.imp)) / 4.5) * (h - 50) - 25));
+        ctx.setLineDash([4, 4]); ctx.strokeStyle = "rgba(253, 230, 168, 0.55)";
+        ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(zx + zw * 0.5, zy + zh * 0.5); ctx.stroke();
+        ctx.setLineDash([]);
+
+        var pulse = 10 + Math.sin(t * 4) * 3;
+        ctx.strokeStyle = "#fde68a"; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(px, py, pulse, 0, Math.PI * 2); ctx.stroke();
+        ctx.fillStyle = "#fde68a"; ctx.beginPath(); ctx.arc(px, py, 4.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#ffffff"; ctx.font = "bold 11px sans-serif";
+        ctx.fillText(coin.sym + " (" + (coin.imp >= 0 ? "+" : "") + coin.imp + "%)", px + 14, py + 4);
+
+        document.getElementById("radarCaption").innerHTML = "🪽 <b>" + coin.sym + "</b> • Импульс: <b>" + (coin.imp >= 0 ? "+" : "") + coin.imp + "%</b> • Объём: <b>×" + coin.vx + "</b> • Сила Ядра: <b>" + coin.power + "%</b>.<br>Когда вектор входит в золотую область <b>LUX ZONE</b>, открывается луч входа.";
+      } else if (activeRadarType === "spider") {
+        var cx = w * 0.5, cy = h * 0.52, maxR = Math.min(w, h) * 0.34;
+        var labels = ["ИМПУЛЬС", "ОБЪЁМ", "ПОТОК", "СИЛА ЯДРА", "КЛАСТЕР"];
+        var vals = [Math.min(1, Math.abs(coin.imp) / 3.5), Math.min(1, coin.vx / 2.6), Math.min(1, coin.eff / 85), Math.min(1, coin.power / 100), Math.min(1, Math.abs(coin.ricci) / 0.55)];
+        for (var ring = 1; ring <= 4; ring++) {
+          var r = (maxR / 4) * ring;
+          ctx.strokeStyle = "rgba(245, 215, 142, 0.22)"; ctx.beginPath();
+          for (var a = 0; a < 5; a++) {
+            var ang = -Math.PI / 2 + (a * 2 * Math.PI) / 5;
+            var x = cx + Math.cos(ang) * r, y = cy + Math.sin(ang) * r;
+            if (a === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          ctx.closePath(); ctx.stroke();
+        }
+        ctx.fillStyle = "rgba(253, 224, 130, 0.28)"; ctx.strokeStyle = "#fde68a"; ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        for (var a2 = 0; a2 < 5; a2++) {
+          var ang2 = -Math.PI / 2 + (a2 * 2 * Math.PI) / 5;
+          var r2 = maxR * Math.max(0.18, vals[a2]);
+          var x2 = cx + Math.cos(ang2) * r2, y2 = cy + Math.sin(ang2) * r2;
+          if (a2 === 0) ctx.moveTo(x2, y2); else ctx.lineTo(x2, y2);
+        }
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = "#f8fafc"; ctx.font = "bold 10px sans-serif";
+        for (var a3 = 0; a3 < 5; a3++) {
+          var ang3 = -Math.PI / 2 + (a3 * 2 * Math.PI) / 5;
+          ctx.fillText(labels[a3], cx + Math.cos(ang3) * (maxR + 22) - 24, cy + Math.sin(ang3) * (maxR + 16) + 4);
+        }
+        document.getElementById("radarCaption").innerHTML = "🔮 <b>" + coin.sym + "</b> • Чистота потока: <b>" + coin.eff + "%</b> • Кривизна Риччи: <b>" + (coin.ricci >= 0 ? "+" : "") + coin.ricci + "</b> • Индекс Силы: <b>" + coin.power + "%</b>.";
       } else {
         var disp = Number(tel.dispersion || 0.85);
         var curH = Number(tel.msk_hour || new Date().getHours());
-        ctx.strokeStyle = "#34d399";
-        ctx.lineWidth = 2.4;
-        ctx.beginPath();
+        ctx.strokeStyle = "#34d399"; ctx.lineWidth = 2.4; ctx.beginPath();
         for (var x3 = 14; x3 < w - 14; x3 += 4) {
           var y3 = h * 0.28 + Math.sin(x3 * 0.035 + t * 2.5) * (10 + disp * 8);
           if (x3 === 14) ctx.moveTo(x3, y3); else ctx.lineTo(x3, y3);
         }
         ctx.stroke();
-
-        ctx.fillStyle = "#fde68a";
-        ctx.font = "bold 11px sans-serif";
+        ctx.fillStyle = "#fde68a"; ctx.font = "bold 11px sans-serif";
         ctx.fillText("ДИСПЕРСИЯ СФЕРЫ: " + disp.toFixed(2) + "% • РЕЖИМ: " + (tel.btc_regime || "EQUILIBRIUM"), 14, 24);
-
         var barY = h * 0.66, barH = 26, boxW = (w - 28) / 24;
         for (var hr = 0; hr < 24; hr++) {
           var bx = 14 + hr * boxW;
@@ -690,20 +570,13 @@
           else if (hr < 6) ctx.fillStyle = "rgba(148, 163, 184, 0.28)";
           else ctx.fillStyle = "rgba(52, 211, 153, 0.55)";
           ctx.fillRect(bx + 1, barY, boxW - 2, barH);
-          if (hr === curH) {
-            ctx.strokeStyle = "#ffffff";
-            ctx.lineWidth = 2;
-            ctx.strokeRect(bx, barY - 3, boxW, barH + 6);
-          }
+          if (hr === curH) { ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 2; ctx.strokeRect(bx, barY - 3, boxW, barH + 6); }
         }
-        ctx.fillStyle = "#f8fafc";
-        ctx.font = "bold 10px sans-serif";
+        ctx.fillStyle = "#f8fafc"; ctx.font = "bold 10px sans-serif";
         ctx.fillText("КАРТА 24 ОКОН СУТОК (СЕЙЧАС " + curH + ":00 МСК)", 14, barY - 10);
         ctx.fillStyle = "#94a3b8";
         ctx.fillText("🔵 03:00 Клиринг   🟡 Золотые часы   🔴 Токсичные паузы", 14, barY + 44);
-
-        document.getElementById("radarCaption").innerHTML =
-          "⚡ <b>Фаза суток: " + curH + ":00 МСК</b> • Страх/Жадность: <b>" + (tel.fng_val || 50) + "</b> • Синхронизация сети: <b>" + Number(tel.net_sync || 0).toFixed(2) + "</b>.";
+        document.getElementById("radarCaption").innerHTML = "⚡ <b>Фаза суток: " + curH + ":00 МСК</b> • Страх/Жадность: <b>" + (tel.fng_val || 50) + "</b> • Синхронизация сети: <b>" + Number(tel.net_sync || 0).toFixed(2) + "</b>.";
       }
       ctx.restore();
     }
@@ -713,62 +586,41 @@
       if (val === "1313") {
         document.getElementById("pinLockCard").style.display = "none";
         document.getElementById("ctrlBody").style.display = "block";
-      } else {
-        document.getElementById("pinErr").style.display = "block";
-      }
+      } else { document.getElementById("pinErr").style.display = "block"; }
     }
 
     function toggleCtrl(key) {
       ctrlState[key] = !ctrlState[key];
       var mapId = { live: "tgLive", c03: "tgC03", ricci: "tgRicci", trin: "tgTrin" };
       var el = document.getElementById(mapId[key]);
-      if (ctrlState[key]) el.classList.add("on");
-      else el.classList.remove("on");
-      if (key === "live") {
-        document.getElementById("ctrlModeLbl").textContent = ctrlState.live ? "LIVE READY" : "PAPER SIM";
-      }
+      if (ctrlState[key]) el.classList.add("on"); else el.classList.remove("on");
+      if (key === "live") document.getElementById("ctrlModeLbl").textContent = ctrlState.live ? "LIVE READY" : "PAPER SIM";
     }
 
     function copyConfigPreset() {
-      var preset = JSON.stringify({
-        BOT_MODE: ctrlState.live ? "LIVE" : "PAPER",
-        DRY_RUN: ctrlState.live ? "0" : "1",
-        ENABLE_CLEAR_03: ctrlState.c03,
-        ENABLE_RICCI: ctrlState.ricci,
-        ENABLE_TRINITY_L2: ctrlState.trin
-      });
+      var preset = JSON.stringify({ BOT_MODE: ctrlState.live ? "LIVE" : "PAPER", DRY_RUN: ctrlState.live ? "0" : "1", ENABLE_CLEAR_03: ctrlState.c03, ENABLE_RICCI: ctrlState.ricci, ENABLE_TRINITY_L2: ctrlState.trin });
       if (navigator.clipboard) navigator.clipboard.writeText(preset);
-      var n = document.getElementById("copyNotice");
-      n.style.display = "block";
+      var n = document.getElementById("copyNotice"); n.style.display = "block";
       setTimeout(function() { n.style.display = "none"; }, 2500);
     }
 
     function drawChart(curve) {
       var cvs = document.getElementById("eqChart");
-      var ctx = cvs.getContext("2d");
-      var dpr = window.devicePixelRatio || 1;
-      var rect = cvs.getBoundingClientRect();
-      cvs.width = rect.width * dpr;
-      cvs.height = rect.height * dpr;
+      if (!cvs) return;
+      var ctx = cvs.getContext("2d"), dpr = window.devicePixelRatio || 1, rect = cvs.getBoundingClientRect();
+      cvs.width = rect.width * dpr; cvs.height = rect.height * dpr;
       ctx.scale(dpr, dpr);
       var w = rect.width, h = rect.height;
       ctx.clearRect(0, 0, w, h);
       if (!curve || curve.length < 2) return;
       var vals = curve.map(function(p) { return p.bal; });
-      var minV = Math.min.apply(null, vals) * 0.995;
-      var maxV = Math.max.apply(null, vals) * 1.005;
-      var span = Math.max(1, maxV - minV);
+      var minV = Math.min.apply(null, vals) * 0.995, maxV = Math.max.apply(null, vals) * 1.005, span = Math.max(1, maxV - minV);
       var grad = ctx.createLinearGradient(0, 0, w, 0);
-      grad.addColorStop(0, "#7dd3fc");
-      grad.addColorStop(1, "#f5d78e");
-      ctx.strokeStyle = grad;
-      ctx.lineWidth = 2.6;
-      ctx.beginPath();
+      grad.addColorStop(0, "#7dd3fc"); grad.addColorStop(1, "#f5d78e");
+      ctx.strokeStyle = grad; ctx.lineWidth = 2.6; ctx.beginPath();
       vals.forEach(function(v, idx) {
-        var x = (idx / (vals.length - 1)) * (w - 10) + 5;
-        var y = h - 10 - ((v - minV) / span) * (h - 20);
-        if (idx === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
+        var x = (idx / (vals.length - 1)) * (w - 10) + 5, y = h - 10 - ((v - minV) / span) * (h - 20);
+        if (idx === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
       });
       ctx.stroke();
     }
@@ -778,8 +630,7 @@
         var resp = await fetch("state.json?t=" + Date.now());
         var st = await resp.json();
         latestState = st;
-        var bal = Number(st.balance || 1000);
-        var pct = ((bal - 1000) / 10).toFixed(2);
+        var bal = Number(st.balance || 1000), pct = ((bal - 1000) / 10).toFixed(2);
         document.getElementById("balVal").textContent = bal.toFixed(2) + " $";
         var pill = document.getElementById("pnlPct");
         pill.textContent = (pct >= 0 ? "+" : "") + pct + "%";
@@ -787,11 +638,9 @@
         document.getElementById("modeBadge").textContent = (st.mode || "PAPER") + (st.dry_run ? " • SIM" : " • LIVE");
         document.getElementById("lastUpd").textContent = "Пульс Света: " + (st.last_update || "—");
 
-        var wins = st.wins || 0, losses = st.losses || 0;
-        var tot = wins + losses;
+        var wins = st.wins || 0, losses = st.losses || 0, tot = wins + losses;
         document.getElementById("wrVal").textContent = tot > 0 ? ((wins / tot) * 100).toFixed(1) + "%" : "0.0%";
-        var pf = (st.gross_loss || 0) > 0 ? ((st.gross_win || 0) / st.gross_loss).toFixed(2) : (wins > 0 ? "∞" : "0.00");
-        document.getElementById("pfVal").textContent = pf;
+        document.getElementById("pfVal").textContent = (st.gross_loss || 0) > 0 ? ((st.gross_win || 0) / st.gross_loss).toFixed(2) : (wins > 0 ? "∞" : "0.00");
         document.getElementById("ddVal").textContent = Number(st.max_dd_pct || 0).toFixed(2) + "%";
 
         var tel = st.telemetry || {};
@@ -806,33 +655,22 @@
           document.getElementById("topPowerLbl").textContent = "СИЛА " + rCoins[0].power + "%";
         }
 
-        var posObj = st.positions || {};
-        var posKeys = Object.keys(posObj);
+        var posObj = st.positions || {}, posKeys = Object.keys(posObj);
         document.getElementById("posCnt").textContent = posKeys.length + " / 4";
-        var posBox = document.getElementById("posList");
-        if (posKeys.length === 0) {
-          posBox.innerHTML = '<div class="empty">Ожидание резонанса световых лучей...</div>';
-        } else {
-          posBox.innerHTML = posKeys.map(function(k) {
-            var p = posObj[k];
-            var clean = k.replace("-USDT-SWAP", "");
-            var cls = p.side === "LONG" ? "tag-long" : "tag-short";
-            return '<div class="item"><div><b>' + clean + '</b><span class="tag ' + cls + '">' + p.side + '</span><span class="tag tag-src">' + p.src + '</span><br><span style="color:#94a3b8;font-size:10px;">Вход: ' + p.entry + ' • ' + (p.opened_at || '') + '</span></div><div style="text-align:right;"><b>' + Number(p.size).toFixed(2) + ' $</b><br><span style="color:#f5d78e;font-size:10px;">' + (p.partial ? '50% Фикс + БУ' : 'Активен') + '</span></div></div>';
-          }).join("");
-        }
+        document.getElementById("posList").innerHTML = posKeys.length === 0 ? '<div class="empty">Ожидание резонанса световых лучей...</div>' : posKeys.map(function(k) {
+          var p = posObj[k], clean = k.replace("-USDT-SWAP", ""), cls = p.side === "LONG" ? "tag-long" : "tag-short";
+          return '<div class="item"><div><b>' + clean + '</b><span class="tag ' + cls + '">' + p.side + '</span><span class="tag tag-src">' + p.src + '</span><br><span style="color:#94a3b8;font-size:10px;">Вход: ' + p.entry + ' • ' + (p.opened_at || '') + '</span></div><div style="text-align:right;"><b>' + Number(p.size).toFixed(2) + ' $</b><br><span style="color:#f5d78e;font-size:10px;">' + (p.partial ? '50% Фикс + БУ' : 'Активен') + '</span></div></div>';
+        }).join("");
 
-        var tr = st.trinity_shadow || {};
+        var tr = st.trinity_shadow || {}, tTot = tr.trades || 0, tpnl = Number(tr.pnl_total || 0);
         document.getElementById("trinBal").textContent = Number(tr.balance || 1000).toFixed(2) + " $";
-        var tTot = tr.trades || 0;
         document.getElementById("trinTrades").textContent = tTot;
         document.getElementById("trinWr").textContent = tTot > 0 ? (((tr.wins || 0) / tTot) * 100).toFixed(1) + "%" : "0.0%";
-        var tpnl = Number(tr.pnl_total || 0);
         document.getElementById("trinPnl").textContent = (tpnl >= 0 ? "+" : "") + tpnl.toFixed(2) + " $";
         document.getElementById("trinLeadVal").textContent = Number(tr.last_lead_lag || 0).toFixed(3) + "%";
         document.getElementById("trinL2Val").textContent = Number(tr.last_l2_ratio || 1).toFixed(2) + "×";
 
-        var rawSigs = Array.isArray(tr.recent_signals) ? tr.recent_signals : [];
-        var tSigs = rawSigs.slice().reverse().slice(0, 6);
+        var tSigs = (Array.isArray(tr.recent_signals) ? tr.recent_signals : []).slice().reverse().slice(0, 6);
         if (tSigs.length > 0) {
           document.getElementById("trinList").innerHTML = tSigs.map(function(s) {
             var c = s.pnl >= 0 ? "#34d399" : "#fb7185";
@@ -840,24 +678,17 @@
           }).join("");
         }
 
-        var rawHist = Array.isArray(st.history) ? st.history : [];
-        var hist = rawHist.slice().reverse();
+        var hist = (Array.isArray(st.history) ? st.history : []).slice().reverse();
         document.getElementById("histCnt").textContent = hist.length;
-        var hBox = document.getElementById("histList");
         if (hist.length > 0) {
-          hBox.innerHTML = hist.slice(0, 20).map(function(h) {
+          document.getElementById("histList").innerHTML = hist.slice(0, 20).map(function(h) {
             var c = h.pnl >= 0 ? "#34d399" : "#fb7185";
             return '<div class="item"><div><b>' + h.inst + '</b> (' + h.side + ' • ' + h.src + ')<br><span style="color:#94a3b8;font-size:10px;">' + h.ts + ' • ' + h.reason + '</span></div><div style="color:' + c + ';font-weight:800;">' + (h.pnl >= 0 ? '+' : '') + Number(h.pnl).toFixed(2) + ' $ (' + (h.pct >= 0 ? '+' : '') + h.pct + '%)</div></div>';
           }).join("");
         }
-
-        var curve = Array.isArray(st.equity_curve) ? st.equity_curve : [];
-        drawChart(curve);
-      } catch (e) {
-        console.error(e);
-      }
+        drawChart(Array.isArray(st.equity_curve) ? st.equity_curve : []);
+      } catch (e) { console.error(e); }
     }
-
     loadData();
     setInterval(loadData, 15000);
   </script>
