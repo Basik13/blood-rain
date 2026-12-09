@@ -559,7 +559,7 @@ def run_macro_seraphim_cycle(st):
         corr_lim = 0.85 if src in ("RICCI_L", "RICCI_S", "CLEAR_03") else 0.70
         if any(o in market_map and pearson_corr(ar48, market_map[o]["ret"][-48:]) > corr_lim for o in st["positions"]):
             continue
-        slot_cap = 1.45 if src in ("RICCI_L", "RICCI_S", "CLEAR_03") else 0.95
+        slot_cap = 2.90 if src in ("RICCI_L", "RICCI_S", "CLEAR_03") else 1.90
         notional = min(st["balance"] * slot_cap, st["balance"] * (0.022 / abs(d_stop)) * mult * k_mult)
         if notional < 15.0:
             continue
