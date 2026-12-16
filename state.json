@@ -804,7 +804,7 @@
         "power": 70
       }
     ],
-    "msk_hour": 1
+    "msk_hour": 2
   },
   "trinity_shadow": {
     "balance": 1000.0,
@@ -815,5 +815,5 @@
     "last_lead_lag": 0.358,
     "recent_signals": []
   },
-  "last_update": "2026-12-17 01:59:19 МСК"
+  "last_update": "2026-12-17 02:38:48 МСК"
 }
