@@ -23,7 +23,7 @@
       "stop": -0.034,
       "trail": 0.022,
       "partial": false,
-      "hours_open": 16,
+      "hours_open": 17,
       "max_h": 24,
       "opened_at": "16.12 23:36"
     }
@@ -721,6 +721,10 @@
     {
       "ts": "17.12 14:12",
       "bal": 931.62
+    },
+    {
+      "ts": "17.12 14:55",
+      "bal": 931.62
     }
   ],
   "prev_ricci": {
@@ -868,5 +872,5 @@
     "last_lead_lag": 0.358,
     "recent_signals": []
   },
-  "last_update": "2026-12-17 14:22:36 МСК"
+  "last_update": "2026-12-17 15:05:33 МСК"
 }
