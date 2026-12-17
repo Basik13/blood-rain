@@ -23,7 +23,7 @@
       "stop": -0.01755844155844158,
       "trail": 0.01187776928953401,
       "partial": false,
-      "hours_open": 6,
+      "hours_open": 7,
       "max_h": 24,
       "opened_at": "17.12 18:25"
     },
@@ -36,7 +36,7 @@
       "stop": -0.02325441887187806,
       "trail": 0.015730930413329278,
       "partial": false,
-      "hours_open": 3,
+      "hours_open": 4,
       "max_h": 24,
       "opened_at": "17.12 20:34"
     }
@@ -796,6 +796,10 @@
     {
       "ts": "17.12 23:01",
       "bal": 957.98
+    },
+    {
+      "ts": "17.12 23:53",
+      "bal": 957.98
     }
   ],
   "prev_ricci": {
@@ -945,5 +949,5 @@
     "last_lead_lag": 0.358,
     "recent_signals": []
   },
-  "last_update": "2026-12-17 23:11:56 МСК"
+  "last_update": "2026-12-18 00:03:31 МСК"
 }
